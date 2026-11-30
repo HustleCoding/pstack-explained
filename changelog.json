@@ -1,9 +1,41 @@
 {
   "source": "https://github.com/cursor/plugins/tree/main/pstack",
   "sourceUrl": "https://github.com/cursor/plugins/tree/main/pstack",
-  "lastUpdatedAt": "2026-11-22T15:05:32+00:00",
-  "lastCommitSha": "0b46ec399d55f2829e88822998f53b84944837d3",
+  "lastUpdatedAt": "2026-11-30T21:52:56+00:00",
+  "lastCommitSha": "eb55343ae3a4756eb49fee9367d1e870992414b4",
   "entries": [
+    {
+      "sha": "eb55343ae3a4756eb49fee9367d1e870992414b4",
+      "date": "2026-11-30T20:23:52Z",
+      "title": "docs(pstack): tighten statechart skill prose (#1389)",
+      "author": "poteto",
+      "authorUrl": "https://github.com/poteto",
+      "url": "https://github.com/cursor/plugins/commit/eb55343ae3a4756eb49fee9367d1e870992414b4"
+    },
+    {
+      "sha": "4d5593ed7f5d978ab643800443aad3d8c131d289",
+      "date": "2026-11-29T05:18:32Z",
+      "title": "feat(pstack): add Lean 4 proof compilation to /statechart (#1366)",
+      "author": "poteto",
+      "authorUrl": "https://github.com/poteto",
+      "url": "https://github.com/cursor/plugins/commit/4d5593ed7f5d978ab643800443aad3d8c131d289"
+    },
+    {
+      "sha": "9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc",
+      "date": "2026-11-24T00:41:29Z",
+      "title": "feat(pstack): have /reframe list the problems a vague description could be (#1326)",
+      "author": "poteto",
+      "authorUrl": "https://github.com/poteto",
+      "url": "https://github.com/cursor/plugins/commit/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc"
+    },
+    {
+      "sha": "2dd5c0ccc5b207dc23a69759871a35954082cbf7",
+      "date": "2026-11-23T22:32:44Z",
+      "title": "feat(pstack): add /reframe to learn the expert words for what you're building (#1324)",
+      "author": "poteto",
+      "authorUrl": "https://github.com/poteto",
+      "url": "https://github.com/cursor/plugins/commit/2dd5c0ccc5b207dc23a69759871a35954082cbf7"
+    },
     {
       "sha": "0b46ec399d55f2829e88822998f53b84944837d3",
       "date": "2026-11-19T22:12:08Z",
@@ -771,38 +803,6 @@
       "author": "poteto",
       "authorUrl": "https://github.com/poteto",
       "url": "https://github.com/cursor/plugins/commit/7314f723a487ec406b6369fe5865ba034cfed166"
-    },
-    {
-      "sha": "efa2a531985e0a8084d36ff3cf87233be8a9f34b",
-      "date": "2026-09-02T04:38:22Z",
-      "title": "feat(pstack): add plugin logo (#303)",
-      "author": "poteto",
-      "authorUrl": "https://github.com/poteto",
-      "url": "https://github.com/cursor/plugins/commit/efa2a531985e0a8084d36ff3cf87233be8a9f34b"
-    },
-    {
-      "sha": "23a56e2dac2efd54788056db8eced26e371d7b5e",
-      "date": "2026-09-01T20:06:07Z",
-      "title": "docs(pstack): port forge-neutral playbooks and Fable 5.1 defaults",
-      "author": "poteto",
-      "authorUrl": "https://github.com/poteto",
-      "url": "https://github.com/cursor/plugins/commit/23a56e2dac2efd54788056db8eced26e371d7b5e"
-    },
-    {
-      "sha": "73f8be4873ea4ba2b7378243a036d3360c69e04d",
-      "date": "2026-09-01T19:15:40Z",
-      "title": "fix(pstack): disable model invocation for five skills (#300)",
-      "author": "poteto",
-      "authorUrl": "https://github.com/poteto",
-      "url": "https://github.com/cursor/plugins/commit/73f8be4873ea4ba2b7378243a036d3360c69e04d"
-    },
-    {
-      "sha": "6fecddba65801f9b9c08b8b328d998ee5b09d290",
-      "date": "2026-08-27T17:33:06Z",
-      "title": "fix(pstack): register make-bot-ui at skills root (#275)",
-      "author": "poteto",
-      "authorUrl": "https://github.com/poteto",
-      "url": "https://github.com/cursor/plugins/commit/6fecddba65801f9b9c08b8b328d998ee5b09d290"
     }
   ]
 }

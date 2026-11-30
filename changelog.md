@@ -1,11 +1,15 @@
 # pstack upstream changelog
 
 Source: https://github.com/cursor/plugins/tree/main/pstack
-Last synced: 2026-11-22T15:05:32+00:00
-Last commit: 0b46ec399d55f2829e88822998f53b84944837d3
+Last synced: 2026-11-30T21:52:56+00:00
+Last commit: eb55343ae3a4756eb49fee9367d1e870992414b4
 
 ## Recent changes
 
+- [2026-11-30] [docs(pstack): tighten statechart skill prose (#1389)](https://github.com/cursor/plugins/commit/eb55343ae3a4756eb49fee9367d1e870992414b4) (eb55343) by poteto
+- [2026-11-29] [feat(pstack): add Lean 4 proof compilation to /statechart (#1366)](https://github.com/cursor/plugins/commit/4d5593ed7f5d978ab643800443aad3d8c131d289) (4d5593e) by poteto
+- [2026-11-24] [feat(pstack): have /reframe list the problems a vague description could be (#1326)](https://github.com/cursor/plugins/commit/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc) (9e278fe) by poteto
+- [2026-11-23] [feat(pstack): add /reframe to learn the expert words for what you're building (#1324)](https://github.com/cursor/plugins/commit/2dd5c0ccc5b207dc23a69759871a35954082cbf7) (2dd5c0c) by poteto
 - [2026-11-19] [fix(pstack): run /statechart on native Windows and read TLC's \r\n line ends (#1292)](https://github.com/cursor/plugins/commit/0b46ec399d55f2829e88822998f53b84944837d3) (0b46ec3) by poteto
 - [2026-11-19] [chore(pstack): run the Gemini panel seat at gemini-4-neon-xhigh (#1284)](https://github.com/cursor/plugins/commit/dd24b6707267cd89c6621c4efc6fa91a1d0666ec) (dd24b67) by poteto
 - [2026-11-19] [chore(pstack): route the Gemini seat to Gemini 4 Neon (#1283)](https://github.com/cursor/plugins/commit/e58dd043600587dbaf58ba315e7f2b38373eeb43) (e58dd04) by poteto
@@ -102,7 +106,3 @@ Last commit: 0b46ec399d55f2829e88822998f53b84944837d3
 - [2026-09-08] [pstack: replace semicolons, em dashes, and connector colons in skill prose with periods or commas (#331)](https://github.com/cursor/plugins/commit/d7cde2b84eadbcd6fd890302c876f4436ccb6d82) (d7cde2b) by poteto
 - [2026-09-07] [pstack: density and mannered-prose pass across the skills, two new principle leaves (#329)](https://github.com/cursor/plugins/commit/e8d856f0273b42ebafe0ec3546bd645709e7c1b0) (e8d856f) by poteto
 - [2026-09-03] [fix(pstack): shrink logo under 512KiB (#309)](https://github.com/cursor/plugins/commit/7314f723a487ec406b6369fe5865ba034cfed166) (7314f72) by poteto
-- [2026-09-02] [feat(pstack): add plugin logo (#303)](https://github.com/cursor/plugins/commit/efa2a531985e0a8084d36ff3cf87233be8a9f34b) (efa2a53) by poteto
-- [2026-09-01] [docs(pstack): port forge-neutral playbooks and Fable 5.1 defaults](https://github.com/cursor/plugins/commit/23a56e2dac2efd54788056db8eced26e371d7b5e) (23a56e2) by poteto
-- [2026-09-01] [fix(pstack): disable model invocation for five skills (#300)](https://github.com/cursor/plugins/commit/73f8be4873ea4ba2b7378243a036d3360c69e04d) (73f8be4) by poteto
-- [2026-08-27] [fix(pstack): register make-bot-ui at skills root (#275)](https://github.com/cursor/plugins/commit/6fecddba65801f9b9c08b8b328d998ee5b09d290) (6fecddb) by poteto

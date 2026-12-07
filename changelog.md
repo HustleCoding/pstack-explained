@@ -1,11 +1,12 @@
 # pstack upstream changelog
 
 Source: https://github.com/cursor/plugins/tree/main/pstack
-Last synced: 2026-11-30T21:52:56+00:00
-Last commit: eb55343ae3a4756eb49fee9367d1e870992414b4
+Last synced: 2026-12-07T22:23:50+00:00
+Last commit: aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb
 
 ## Recent changes
 
+- [2026-12-04] [feat(pstack): add /no-prose skill, eval playbook controls, and /reframe recipe (#1422)](https://github.com/cursor/plugins/commit/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb) (aa9d1df) by poteto
 - [2026-11-30] [docs(pstack): tighten statechart skill prose (#1389)](https://github.com/cursor/plugins/commit/eb55343ae3a4756eb49fee9367d1e870992414b4) (eb55343) by poteto
 - [2026-11-29] [feat(pstack): add Lean 4 proof compilation to /statechart (#1366)](https://github.com/cursor/plugins/commit/4d5593ed7f5d978ab643800443aad3d8c131d289) (4d5593e) by poteto
 - [2026-11-24] [feat(pstack): have /reframe list the problems a vague description could be (#1326)](https://github.com/cursor/plugins/commit/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc) (9e278fe) by poteto
@@ -105,4 +106,3 @@ Last commit: eb55343ae3a4756eb49fee9367d1e870992414b4
 - [2026-09-08] [chore(pstack): bump to 0.15.0 and sync README/docs counts (#333)](https://github.com/cursor/plugins/commit/71ed0d1076fec562c1b74ee353121a8d00f75382) (71ed0d1) by poteto
 - [2026-09-08] [pstack: replace semicolons, em dashes, and connector colons in skill prose with periods or commas (#331)](https://github.com/cursor/plugins/commit/d7cde2b84eadbcd6fd890302c876f4436ccb6d82) (d7cde2b) by poteto
 - [2026-09-07] [pstack: density and mannered-prose pass across the skills, two new principle leaves (#329)](https://github.com/cursor/plugins/commit/e8d856f0273b42ebafe0ec3546bd645709e7c1b0) (e8d856f) by poteto
-- [2026-09-03] [fix(pstack): shrink logo under 512KiB (#309)](https://github.com/cursor/plugins/commit/7314f723a487ec406b6369fe5865ba034cfed166) (7314f72) by poteto

@@ -9,10 +9,10 @@ pstack is poteto's set of engineering skills for coding agents. This site is an 
 
 ## AI-readable endpoints
 
-- `llms-full.txt` — complete pstack guide (playbooks, skills, principles, model roles) plus the latest upstream changelog
-- `changelog.md` — plain Markdown changelog of changes to `cursor/plugins/pstack`
-- `changelog.json` — machine-readable JSON changelog with the same entries
-- `changelog.html` — rendered HTML changelog
+- `llms-full.txt` — complete pstack guide (latest releases, playbooks, skills, principles, model roles)
+- `changelog.md` — plain Markdown versioned release log of changes to `cursor/plugins/pstack`
+- `changelog.json` — machine-readable JSON with versioned `releases` and raw `entries`
+- `changelog.html` — rendered HTML versioned release log
 - Official guide: https://github.com/cursor/plugins/blob/main/pstack/docs/guide/README.md
 
 ## How to use this site

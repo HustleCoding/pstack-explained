@@ -1,0 +1,590 @@
+{
+  "0.15.51": {
+    "headline": "New /no-prose skill to cut bloated agent docs + stronger skill tests",
+    "summary": "Helps you trim long instruction files (like AGENTS.md or rules) by turning enforceable rules into real code, types, lints, or tests — and deleting leftover text that doesn't actually improve agent behavior.",
+    "tags": ["New skill", "Playbooks"],
+    "newSkills": ["/no-prose"],
+    "tryPrompt": "/no-prose",
+    "bullets": [
+      "New /no-prose skill: scans your agent instructions, moves rules into automated checks where possible, and cuts dead text.",
+      "Upgraded Eval playbook: compares before/after skill changes fairly with control tasks and real automated checks before asking an AI judge.",
+      "Added /no-prose to /poteto-help and added the missing /reframe prompt recipe."
+    ]
+  },
+  "0.15.50": {
+    "headline": "Cleaner, shorter /statechart instructions",
+    "summary": "Trimmed extra wording from /statechart so agents run visual state checks faster and use fewer tokens.",
+    "tags": ["Verification", "Polish"],
+    "tryPrompt": "/statechart",
+    "bullets": [
+      "Shortened /statechart instructions while keeping the exact same capabilities."
+    ]
+  },
+  "0.15.49": {
+    "headline": "Mathematical proofs (Lean 4) added to /statechart",
+    "summary": "/statechart can now compile formal Lean 4 proofs in addition to drawing state diagrams — useful when you want hard mathematical proof that a tricky flow cannot break.",
+    "tags": ["Verification"],
+    "tryPrompt": "/statechart",
+    "bullets": [
+      "Added Lean 4 proof compilation directly inside /statechart.",
+      "Lets high-stakes workflows verify critical rules with real proofs instead of only sample tests."
+    ]
+  },
+  "0.15.48": {
+    "headline": "/reframe handles vague ideas better",
+    "summary": "When your rough description could mean two or three different engineering problems, /reframe now lists the options and explains how to tell them apart before teaching you the right vocabulary.",
+    "tags": ["Update"],
+    "tryPrompt": "/reframe",
+    "bullets": [
+      "Lists 2–3 possible problem shapes when a prompt is ambiguous, with the exact name and clue for each.",
+      "Picks the most likely one, explains why, and rewrites your brief with expert terms."
+    ]
+  },
+  "0.15.47": {
+    "headline": "New /reframe skill — learn the expert words for what you're building",
+    "summary": "Describe your idea in plain everyday language and /reframe tells you the real technical terms, similar solved problems from other fields, and blind spots — then rewrites your prompt so agents build much better solutions.",
+    "tags": ["New skill"],
+    "newSkills": ["/reframe"],
+    "tryPrompt": "/reframe",
+    "bullets": [
+      "Gives you 8–12 high-leverage technical terms based on your actual code and description.",
+      "Points out 2–3 neighboring domains that already solved the same pattern and rewrites your prompt using them."
+    ]
+  },
+  "0.15.46": {
+    "headline": "Windows fix for /statechart",
+    "summary": "Fixed /statechart so it works cleanly on native Windows without needing Unix shells or breaking on Windows line endings.",
+    "tags": ["Verification", "Fix"],
+    "bullets": [
+      "Removed Unix /bin/sh dependency so process cleanup works natively on Windows.",
+      "Fixed Windows line-ending parsing so broken rules are never silently skipped."
+    ]
+  },
+  "0.15.45": {
+    "headline": "Higher reasoning effort for Gemini in review panels",
+    "summary": "Multi-model reviews (/arena, /interrogate, /poteto-mode) now run the Gemini reviewer at higher reasoning effort (gemini-4-neon-xhigh) by default.",
+    "tags": ["Models"],
+    "tryPrompt": "/setup-pstack",
+    "bullets": [
+      "Upgraded the default Gemini panel model from high to xhigh effort.",
+      "Re-running /setup-pstack automatically updates older saved Gemini defaults."
+    ]
+  },
+  "0.15.44": {
+    "headline": "Switched Gemini review seat to Gemini 4 Neon",
+    "summary": "Multi-model panels now use Gemini 4 Neon as the default Gemini model.",
+    "tags": ["Models"],
+    "tryPrompt": "/setup-pstack",
+    "bullets": [
+      "Updated /arena, /poteto-mode, and /setup-pstack to default the Gemini seat to Gemini 4 Neon."
+    ]
+  },
+  "0.15.43": {
+    "headline": "Faster skills, unified worker rules, and Opus-first model defaults",
+    "summary": "A big cleanup that saves tokens and improves consistency: 14 principle skills were shortened, subagent worker rules were unified, and default model routing moved to Opus-first (capped at xhigh effort).",
+    "tags": ["Models", "Playbooks", "Polish"],
+    "tryPrompt": "/setup-pstack",
+    "bullets": [
+      "Shortened 14 principle skills plus /unslop and /technical-writing without losing any checks.",
+      "Unified background subagent instructions into one worker.md guide.",
+      "Switched default routing to Opus-first capped at xhigh so costs and latency stay predictable."
+    ]
+  },
+  "0.15.42": {
+    "headline": "Simpler /how & /why, updated model defaults, and prototype-first /sharpen",
+    "summary": "Streamlined /how and /why into simpler single-file skills, refreshed model defaults, and taught /sharpen to make agents test choices with quick prototypes instead of asking you unnecessary questions.",
+    "tags": ["Models", "Playbooks", "Verification"],
+    "bullets": [
+      "Simplified /how and /why into single-file skills for faster answers.",
+      "/sharpen now nudges agents to prototype uncertain choices and recommend the best option.",
+      "Added clearer line-and-column error messages in /statechart when a model file has a syntax error."
+    ]
+  },
+  "0.15.36": {
+    "headline": "Simpler multi-PR Orchestrate (no external scripts needed)",
+    "summary": "Removed the custom orchestration shell scripts — the Orchestrate playbook now coordinates multi-PR projects directly using the agent's built-in tools.",
+    "tags": ["Playbooks"],
+    "bullets": [
+      "Deleted custom orchestration scripts in favor of native subagents and project tracking.",
+      "Much easier to set up and less fragile on long multi-day projects."
+    ]
+  },
+  "0.15.35": {
+    "headline": "Agents now restate your goal upfront and carry it to the PR",
+    "summary": "/poteto-mode now echoes your goal in its first message, subagent briefs, PR descriptions, and final report so long runs never lose sight of what you actually asked for.",
+    "tags": ["Playbooks"],
+    "bullets": [
+      "Goal restatement across opening messages, delegated tasks, PRs, and final summaries.",
+      "Smoother mid-run steering and resuming of background tasks."
+    ]
+  },
+  "0.15.34": {
+    "headline": "Clearer bug traces in /statechart",
+    "summary": "Kept full action names in /statechart failure traces so you can immediately see which exact step broke a rule.",
+    "tags": ["Verification", "Fix"],
+    "bullets": [
+      "Preserved full qualified action names in counterexample traces."
+    ]
+  },
+  "0.15.33": {
+    "headline": "Faster /statechart + 8 reliability fixes across swarm, PR watching, and /reflect",
+    "summary": "Ported the /statechart compiler and fixed several real-world rough edges when running parallel swarms, watching PRs, cleaning worktrees, or saving lessons with /reflect.",
+    "tags": ["Verification", "Fix"],
+    "bullets": [
+      "Ported the /statechart compiler for faster diagram generation.",
+      "Fixed /reflect so saved edits always go to your repo instead of the read-only plugin cache.",
+      "Fixed PR watching for forks/timeouts, /swarm step numbering, and Linux disk-audit dates."
+    ]
+  },
+  "0.15.32": {
+    "headline": "New /ketchup-video skill for quick video recaps",
+    "summary": "Turn the screenshots and artifacts from a long agent run into a short subtitled recap video so you can review visual work in seconds.",
+    "tags": ["New skill", "Verification"],
+    "newSkills": ["/ketchup-video"],
+    "tryPrompt": "/ketchup-video",
+    "bullets": [
+      "Added /ketchup-video to stitch agent screenshots into a short subtitled video update.",
+      "Project verification skills now inspect formal model checks through /statechart."
+    ]
+  },
+  "0.15.31": {
+    "headline": "Upgraded diagram renderer & 6 fixes for /statechart",
+    "summary": "Switched /statechart to an improved diagram renderer and fixed six stability bugs.",
+    "tags": ["Verification", "Fix"],
+    "bullets": [
+      "Added an upgraded diagram renderer for cleaner statecharts.",
+      "Fixed six edge-case bugs and cleaned up internal helper code."
+    ]
+  },
+  "0.15.30": {
+    "headline": "New /statechart skill — visualize complex flows and spot edge-case bugs",
+    "summary": "Draws a clear visual state diagram of your app's logic from a formal model and automatically highlights the shortest sequence of events that breaks your rules.",
+    "tags": ["New skill", "Verification"],
+    "newSkills": ["/statechart"],
+    "tryPrompt": "/statechart",
+    "bullets": [
+      "Added /statechart to check complex state logic and render Mermaid diagrams of valid states and failing paths."
+    ]
+  },
+  "0.15.29": {
+    "headline": "/sharpen now strictly returns your improved prompt",
+    "summary": "Fixed /sharpen so it only hands back a clearer, stronger prompt for you to review — without jumping ahead and starting the coding task on its own.",
+    "tags": ["Fix"],
+    "tryPrompt": "/sharpen",
+    "bullets": [
+      "Ensured /sharpen returns only the rewritten prompt and leaves open choices for you."
+    ]
+  },
+  "0.15.28": {
+    "headline": "New /maintain-formal-verification-skill + simpler defaults",
+    "summary": "Completed the formal verification toolkit: keeps your formal checks up to date as your code changes, uses TLA+ as the default checker, and offers setup right inside /setup-pstack.",
+    "tags": ["New skill", "Verification"],
+    "newSkills": ["/maintain-formal-verification-skill"],
+    "tryPrompt": "/maintain-formal-verification-skill",
+    "bullets": [
+      "Added /maintain-formal-verification-skill to keep formal models synced with code edits.",
+      "Added a safe fallback when no formal verification tool is installed locally."
+    ]
+  },
+  "0.15.27": {
+    "headline": "Fixed /sharpen output behavior",
+    "summary": "Removed an overly strict rule that prevented /sharpen from outputting the rewritten prompt cleanly.",
+    "tags": ["Fix"],
+    "bullets": [
+      "Fixed /sharpen so it always shows the full improved prompt."
+    ]
+  },
+  "0.15.26": {
+    "headline": "Official Claude Code support + /create-formal-verification-skill",
+    "summary": "You can now install pstack directly in Claude Code! Also added a skill that builds formal checks for tricky race conditions normal tests miss, and improved /ketchup so it never hides waiting decisions.",
+    "tags": ["New skill", "Verification"],
+    "newSkills": ["/create-formal-verification-skill"],
+    "tryPrompt": "/create-formal-verification-skill",
+    "bullets": [
+      "Added official Claude Code installation support via Cursor's plugin marketplace.",
+      "Added /create-formal-verification-skill to catch subtle concurrency and ordering bugs.",
+      "Guaranteed /ketchup lists every pending decision without cutting items short."
+    ]
+  },
+  "0.15.25": {
+    "headline": "Screenshots, videos, and diagrams inside /ketchup",
+    "summary": "Instead of walls of text, /ketchup now shows you what changed using real screenshots, short clips, and diagrams.",
+    "tags": ["Update"],
+    "tryPrompt": "/ketchup",
+    "bullets": [
+      "Upgraded /ketchup summaries to lead with visual proof of changes."
+    ]
+  },
+  "0.15.24": {
+    "headline": "New /sharpen skill + smarter model effort per task",
+    "summary": "Added /sharpen to turn a rough idea into a crisp, verifiable prompt before running an agent, wired /ketchup into autopilot loops, and matched subagent effort to each job's difficulty.",
+    "tags": ["New skill", "Playbooks", "Models"],
+    "newSkills": ["/sharpen"],
+    "tryPrompt": "/sharpen",
+    "bullets": [
+      "Added /sharpen to upgrade your task prompt with clear finish checks before spending agent tokens.",
+      "Autopilot runs now catch you up automatically using /ketchup.",
+      "Matched subagent thinking effort to task difficulty and removed the hard Graphite requirement from Orchestrate."
+    ]
+  },
+  "0.15.23": {
+    "headline": "Clearer goal check in /in-your-own-words",
+    "summary": "Focused /in-your-own-words strictly on restating your goals and the core problem so misunderstandings get caught immediately.",
+    "tags": ["Polish"],
+    "tryPrompt": "/in-your-own-words",
+    "bullets": [
+      "Refined /in-your-own-words around your goals and the problem you're trying to solve."
+    ]
+  },
+  "0.15.22": {
+    "headline": "New /in-your-own-words skill + always-on debug signals",
+    "summary": "Ask the agent to explain your goal back to you before writing code, and after hard debugging sessions pstack now suggests a cheap automated check so the same bug stays caught.",
+    "tags": ["New skill", "Update"],
+    "newSkills": ["/in-your-own-words"],
+    "tryPrompt": "/in-your-own-words",
+    "bullets": [
+      "Added /in-your-own-words to confirm the agent understood your goal before touching code.",
+      "After deep bug hunts, pstack proposes a lightweight check to catch future regressions.",
+      "Shortened /ketchup replies and grounded them in visuals."
+    ]
+  },
+  "0.15.21": {
+    "headline": "Fixed agents finding bundled helper skills",
+    "summary": "Made sure agents reliably locate pstack's internal helper skills without guessing file paths.",
+    "tags": ["Fix"],
+    "bullets": [
+      "Added clear paths so agents always find bundled sub-skills on the first try."
+    ]
+  },
+  "0.15.20": {
+    "headline": "Better app-readiness checks in generated verification skills",
+    "summary": "Clarified that an app is only 'ready' to test when a real user can actually use it — not just when the server port opens.",
+    "tags": ["Verification", "Fix"],
+    "bullets": [
+      "Updated /create-verification-skill so readiness checks verify real usability, not just process startup."
+    ]
+  },
+  "0.15.19": {
+    "headline": "Standard plugin manifest + smoother /poteto-mode and PR review fixes",
+    "summary": "Added the standard Agent Plugins v1 manifest, made /poteto-mode run directly in your main chat while delegating heavy work, and fixed 6 bugs across PR reviews, worktrees, and Comment Sicko.",
+    "tags": ["Playbooks", "Fix"],
+    "bullets": [
+      "Added root plugin.json (Agent Plugins v1 standard) for broader tool compatibility.",
+      "Your /poteto-mode chat now stays in charge and delegates cleanly instead of losing context.",
+      "Fixed PR review pagination past 100 comments, default-branch worktree checks, and shorter prompts across 7 skills."
+    ]
+  },
+  "0.15.18": {
+    "headline": "Before-and-after visuals in /ketchup",
+    "summary": "Every decision waiting on you in /ketchup now shows a side-by-side before and after so you can approve or reject in seconds.",
+    "tags": ["Update"],
+    "tryPrompt": "/ketchup",
+    "bullets": [
+      "Added side-by-side before/after screenshots or comparisons to /ketchup action items."
+    ]
+  },
+  "0.15.17": {
+    "headline": "New /ketchup skill — catch up on any long chat in seconds",
+    "summary": "Coming back to a busy thread or overnight run? Type /ketchup to see what happened and every decision still waiting on you.",
+    "tags": ["New skill"],
+    "newSkills": ["/ketchup"],
+    "tryPrompt": "/ketchup",
+    "bullets": [
+      "Added /ketchup for quick human catch-ups and a clear list of pending decisions."
+    ]
+  },
+  "0.15.16": {
+    "headline": "Lighter skill prompts to save tokens",
+    "summary": "Trimmed repetitive phrasing across skill prompts so every pstack run uses less context window and costs fewer tokens.",
+    "tags": ["Polish"],
+    "bullets": [
+      "Distilled skill instructions to reduce prompt overhead without changing behavior."
+    ]
+  },
+  "0.15.15": {
+    "headline": "Model default update: Opus xhigh and Grok",
+    "summary": "Replaced Sol in default model routing with Opus (xhigh) and Grok.",
+    "tags": ["Models"],
+    "bullets": [
+      "Dropped Sol from default routes and switched defaults to Opus xhigh and Grok."
+    ]
+  },
+  "0.15.14": {
+    "headline": "/poteto-help reminds you to run /setup-pstack",
+    "summary": "If you haven't configured your models yet, /poteto-help now gently offers to walk you through /setup-pstack.",
+    "tags": ["Update"],
+    "bullets": [
+      "/poteto-help detects missing model config and suggests running /setup-pstack."
+    ]
+  },
+  "0.15.13": {
+    "headline": "Updated guide with /correct, benchmarks, and prompting tips",
+    "summary": "Refreshed the official 10-chapter guide to cover /correct, benchmark vetting, and practical prompting patterns.",
+    "tags": ["Polish"],
+    "bullets": [
+      "Added documentation for /correct, performance checklists, and better prompting habits."
+    ]
+  },
+  "0.15.12": {
+    "headline": "Built-in prompting tips inside /poteto-help",
+    "summary": "/poteto-help can now share concrete prompting advice and examples directly in chat.",
+    "tags": ["Update"],
+    "bullets": [
+      "Added prompting reference guides to /poteto-help."
+    ]
+  },
+  "0.15.11": {
+    "headline": "/poteto-help only runs when you explicitly type it",
+    "summary": "Stopped agents from accidentally triggering /poteto-help on their own during normal coding tasks.",
+    "tags": ["Fix"],
+    "bullets": [
+      "Restricted /poteto-help to explicit user invocation."
+    ]
+  },
+  "0.15.10": {
+    "headline": "New /poteto-help skill — ask how to use pstack anytime",
+    "summary": "Not sure which playbook or skill fits your task? Type /poteto-help with a question to get an answer and a ready-to-paste prompt without starting an expensive coding run.",
+    "tags": ["New skill"],
+    "newSkills": ["/poteto-help"],
+    "tryPrompt": "/poteto-help",
+    "bullets": [
+      "Added /poteto-help to answer setup and workflow questions safely without touching your code."
+    ]
+  },
+  "0.15.9": {
+    "headline": "Clearer performance diagnosis step",
+    "summary": "Simplified the performance-issue playbook so agents focus directly on finding the real bottleneck.",
+    "tags": ["Playbooks", "Polish"],
+    "bullets": [
+      "Streamlined step 2 of the Perf issue playbook."
+    ]
+  },
+  "0.15.8": {
+    "headline": "/architect designs code that prevents future agent mistakes",
+    "summary": "Upgraded /architect to design cleaner boundaries and types so future AI agents working in the repo are much less likely to misuse your APIs.",
+    "tags": ["Update"],
+    "tryPrompt": "/architect",
+    "bullets": [
+      "/architect now prioritizes mistake-proof interfaces and clear module boundaries."
+    ]
+  },
+  "0.15.7": {
+    "headline": "New /correct skill — stop agents from repeating the same mistake",
+    "summary": "Tired of correcting an agent twice for the same issue? Run /correct and it fixes the repo itself (architecture, types, lint rule, or test) so the mistake becomes impossible.",
+    "tags": ["New skill"],
+    "newSkills": ["/correct"],
+    "tryPrompt": "/correct",
+    "bullets": [
+      "Added /correct to turn repeated human corrections into permanent structural guardrails."
+    ]
+  },
+  "0.15.6": {
+    "headline": "New Explain-the-Number principle, fresher subagents & hourly progress ticks",
+    "summary": "Added the Explain-the-Number principle (never report a metric without context), fresher subagents for cleaner context windows, hourly status ticks during long autopilot runs, and clearer PR headings.",
+    "tags": ["Playbooks", "Verification"],
+    "bullets": [
+      "Added Explain the Number principle so benchmark and latency claims include units and baselines.",
+      "Improved subagent freshness, hourly autopilot status updates, and PR formatting."
+    ]
+  },
+  "0.15.5": {
+    "headline": "Consistent model-rule reading across all skills",
+    "summary": "Fixed rule conflicts so every pstack skill reads your /setup-pstack model configuration the exact same way.",
+    "tags": ["Models", "Fix"],
+    "bullets": [
+      "Resolved conflicting rule behavior and standardized how skills load your model overrides."
+    ]
+  },
+  "0.15.4": {
+    "headline": "Cut 19 instructions modern models no longer need",
+    "summary": "Removed outdated hand-holding instructions that Opus 5.5 handles natively, keeping prompts lean and focused.",
+    "tags": ["Polish"],
+    "bullets": [
+      "Deleted 19 unnecessary instructions and cleaned old model names out of upgrade help."
+    ]
+  },
+  "0.15.3": {
+    "headline": "Budget picker in /setup-pstack + Opus 5.5 & Grok 4.7 defaults",
+    "summary": "/setup-pstack now lets you pick a reasoning budget (max / xhigh / high / medium) and updated default models to Opus 5.5 and Grok 4.7.",
+    "tags": ["Models"],
+    "tryPrompt": "/setup-pstack",
+    "bullets": [
+      "Added a reasoning budget choice during /setup-pstack.",
+      "Updated default models to Opus 5.5 and Grok 4.7."
+    ]
+  },
+  "0.15.2": {
+    "headline": "Live in-chat status updates during long runs",
+    "summary": "Added clean in-chat status ticks so you can tell at a glance what a long run is doing, plus neutral phrasing.",
+    "tags": ["Update"],
+    "bullets": [
+      "Added periodic in-chat progress ticks and operator-neutral language."
+    ]
+  },
+  "0.15.1": {
+    "headline": "Every claim must show proof or say it's an assumption",
+    "summary": "Tightened verification across pstack so agents never state guesses as facts — every claim is backed by evidence or clearly labeled.",
+    "tags": ["Verification"],
+    "bullets": [
+      "Required agents to attach real evidence to claims or explicitly label unverified assumptions."
+    ]
+  },
+  "0.15.0": {
+    "headline": "Major 0.15.0 release: two new principles and cleaner skill prose",
+    "summary": "Added two new engineering principles, tightened wording across all skills for better clarity, and synced documentation counts.",
+    "tags": ["Playbooks", "Polish"],
+    "bullets": [
+      "Added two new principle skills and ran a density pass across the entire skill library.",
+      "Replaced heavy punctuation with simpler, clearer sentences across skill prompts."
+    ]
+  },
+  "0.14.8": {
+    "headline": "Optimized plugin logo size",
+    "summary": "Compressed the pstack plugin icon under 512 KiB for faster installs.",
+    "tags": ["Fix"],
+    "bullets": [
+      "Shrank plugin logo asset under 512 KiB."
+    ]
+  },
+  "0.14.7": {
+    "headline": "Added official pstack plugin logo",
+    "summary": "Added the visual icon shown in Cursor's plugin marketplace.",
+    "tags": ["Polish"],
+    "bullets": [
+      "Added plugin logo asset."
+    ]
+  },
+  "0.14.6": {
+    "headline": "Git-host neutral playbooks & safer skill triggers",
+    "summary": "Playbooks now work cleanly regardless of git host (not tied to a single forge), updated Fable 5.1 defaults, and stopped five utility skills from firing accidentally.",
+    "tags": ["Playbooks", "Models", "Fix"],
+    "bullets": [
+      "Made shipping and PR playbooks forge-neutral and updated Fable 5.1 defaults.",
+      "Disabled accidental auto-invocation on five skills meant to be run manually."
+    ]
+  },
+  "0.14.5": {
+    "headline": "Fixed /make-bot-ui skill registration",
+    "summary": "Moved /make-bot-ui to the top-level skills directory so slash-command autocomplete picks it up properly.",
+    "tags": ["Fix"],
+    "bullets": [
+      "Registered /make-bot-ui at the skills root."
+    ]
+  },
+  "0.14.4": {
+    "headline": "New /make-bot-ui skill for webhook dashboards",
+    "summary": "Generates a clean web UI whose buttons trigger a bot over a webhook.",
+    "tags": ["New skill"],
+    "newSkills": ["/make-bot-ui"],
+    "tryPrompt": "/make-bot-ui",
+    "bullets": [
+      "Added /make-bot-ui to scaffold webhook-connected control pages."
+    ]
+  },
+  "0.14.3": {
+    "headline": "Multi-PR plans now use a verified checklist",
+    "summary": "Multi-phase work now tracks each PR in an explicit checklist where every unit must pass checks before the next starts.",
+    "tags": ["Playbooks"],
+    "bullets": [
+      "Turned multi-PR plans into a step-by-step verified checklist."
+    ]
+  },
+  "0.14.2": {
+    "headline": "Stronger workflow and system-boundary guidance",
+    "summary": "Improved guidance on validating inputs at system edges while keeping internal business logic clean and pure.",
+    "tags": ["Playbooks"],
+    "bullets": [
+      "Updated workflow and boundary discipline documentation."
+    ]
+  },
+  "0.14.1": {
+    "headline": "Updated Grok default to 4.6 & refreshed guide",
+    "summary": "Bumped the default Grok model from 4.5 to 4.6 and brought the official guide up to date with new playbooks and skills.",
+    "tags": ["Models", "Polish"],
+    "bullets": [
+      "Bumped Grok default from 4.5 to 4.6.",
+      "Updated the official guide to cover recent skills and playbooks."
+    ]
+  },
+  "0.14.0": {
+    "headline": "Added /bro + Babysit, Shipping, Orchestrate, and Worktree cleanup playbooks",
+    "summary": "A big everyday productivity release: added /bro to simplify dense replies, plus dedicated playbooks for getting PRs green, landing stacks, coordinating big projects, and freeing disk space.",
+    "tags": ["New skill", "Playbooks"],
+    "newSkills": ["/bro"],
+    "tryPrompt": "/bro",
+    "bullets": [
+      "Added /bro to translate jargon-heavy replies into plain English.",
+      "Added Babysit, Shipping, Orchestrate, and Worktree cleanup playbooks."
+    ]
+  },
+  "0.13.0": {
+    "headline": "Added Autopilot playbooks, /no-comments (Comment Sicko), and /technical-writing",
+    "summary": "Introduced hands-off Autopilot PR queues, the Comment Sicko reviewer to hunt noisy comments, and /technical-writing for crisp docs.",
+    "tags": ["New skill", "Playbooks"],
+    "newSkills": ["/no-comments", "/technical-writing"],
+    "tryPrompt": "/no-comments",
+    "bullets": [
+      "Added Autopilot-full and Autopilot-stack playbooks for managing PR queues.",
+      "Added /no-comments (powered by the Comment Sicko agent) and /technical-writing."
+    ]
+  },
+  "0.12.0": {
+    "headline": "Refreshed official guide for 0.12.0",
+    "summary": "Brought the pstack guide up to date with /swarm and verification workflows.",
+    "tags": ["Polish"],
+    "bullets": [
+      "Refreshed official guide documentation for v0.12.0."
+    ]
+  },
+  "0.11.15": {
+    "headline": "New /swarm skill — run parallel workers and combine into one report",
+    "summary": "Fan out independent slices of work (like auditing every package in a monorepo) across parallel subagents and collect one clean summary.",
+    "tags": ["New skill"],
+    "newSkills": ["/swarm"],
+    "tryPrompt": "/swarm",
+    "bullets": [
+      "Added /swarm for parallel slice-by-slice execution with a single aggregated report."
+    ]
+  },
+  "0.11.14": {
+    "headline": "Polished /swarm + feature maps in verification skills",
+    "summary": "Refined /swarm after initial feedback and added feature maps to generated verification skills so agents know every user flow to check.",
+    "tags": ["Verification", "Polish"],
+    "bullets": [
+      "Refined /swarm behavior from review feedback.",
+      "Added feature-map references to /create-verification-skill."
+    ]
+  },
+  "0.11.13": {
+    "headline": "Deeper interface design guidance in /architect",
+    "summary": "Improved /architect so it focuses even more on how callers actually use your APIs before writing implementation code.",
+    "tags": ["Update"],
+    "bullets": [
+      "Expanded /architect interface and caller-first design guidance."
+    ]
+  },
+  "0.11.12": {
+    "headline": "Constructive type modeling guidance",
+    "summary": "Taught pstack how to use types to make invalid states impossible instead of sprinkling defensive runtime checks everywhere.",
+    "tags": ["Update"],
+    "bullets": [
+      "Added constructive type-modeling guidance to type-system principles."
+    ]
+  },
+  "0.11.10": {
+    "headline": "Clearer handling of surprises during overnight runs",
+    "summary": "Clarified how autonomous runs should log and handle unexpected issues they discover while you are away.",
+    "tags": ["Playbooks"],
+    "bullets": [
+      "Clarified ownership of discoveries made during autonomous runs."
+    ]
+  },
+  "0.11.9": {
+    "headline": "Added Opus 5 to multi-model review panels",
+    "summary": "Included Opus 5 in pstack's multi-model review and design panels.",
+    "tags": ["Models"],
+    "bullets": [
+      "Added Opus 5 as a seat in multi-model panels."
+    ]
+  }
+}

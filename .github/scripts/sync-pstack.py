@@ -311,6 +311,44 @@ def parse_version_tuple(v):
         return (0, 0, 0)
 
 
+def build_release_record(ver, rel_commits, curated_notes):
+    """Build one release dict from its commits and current curated overrides."""
+    primary = next((c for c in rel_commits if not is_pure_bump_title(c.get("title", ""))), rel_commits[0])
+    date = rel_commits[0].get("date", "")
+    new_skills = extract_new_skills_from_commits(rel_commits)
+    bullets = extract_bullets_from_commits(rel_commits)
+    tags = detect_tags(rel_commits, new_skills)
+
+    headline = strip_commit_prefix(primary.get("title", ""))
+    summary = bullets[0] if bullets else headline
+    if summary == headline and len(bullets) > 1:
+        summary = bullets[1]
+    try_prompt = new_skills[0] if new_skills else ""
+
+    curated = curated_notes.get(ver, {})
+    return {
+        "version": ver,
+        "date": date,
+        "headline": curated.get("headline") or headline,
+        "summary": curated.get("summary") or summary,
+        "tags": curated.get("tags") or tags,
+        "newSkills": curated.get("newSkills", new_skills),
+        "tryPrompt": curated.get("tryPrompt", try_prompt),
+        "bullets": curated.get("bullets") or bullets,
+        "commits": [
+            {
+                "sha": c.get("sha", ""),
+                "date": c.get("date", ""),
+                "title": c.get("title", ""),
+                "author": c.get("author", ""),
+                "authorUrl": c.get("authorUrl", ""),
+                "url": c.get("url", ""),
+            }
+            for c in rel_commits
+        ],
+    }
+
+
 def build_releases(entries, curated_notes):
     """Group chronological commits (newest first) into versioned releases."""
     # Entries are sorted newest-first.
@@ -345,46 +383,7 @@ def build_releases(entries, curated_notes):
             order.append(ver)
         merged[ver].extend(rel_commits)
 
-    releases = []
-    for ver in order:
-        rel_commits = merged[ver]
-        # Primary commit is the newest non-pure-bump commit, or newest overall
-        primary = next((c for c in rel_commits if not is_pure_bump_title(c.get("title", ""))), rel_commits[0])
-        date = rel_commits[0].get("date", "")
-        new_skills = extract_new_skills_from_commits(rel_commits)
-        bullets = extract_bullets_from_commits(rel_commits)
-        tags = detect_tags(rel_commits, new_skills)
-
-        headline = strip_commit_prefix(primary.get("title", ""))
-        summary = bullets[0] if bullets else headline
-        if summary == headline and len(bullets) > 1:
-            summary = bullets[1]
-        try_prompt = new_skills[0] if new_skills else ""
-
-        # Apply curated human-friendly notes if available
-        curated = curated_notes.get(ver, {})
-        rel = {
-            "version": ver,
-            "date": date,
-            "headline": curated.get("headline") or headline,
-            "summary": curated.get("summary") or summary,
-            "tags": curated.get("tags") or tags,
-            "newSkills": curated.get("newSkills", new_skills),
-            "tryPrompt": curated.get("tryPrompt", try_prompt),
-            "bullets": curated.get("bullets") or bullets,
-            "commits": [
-                {
-                    "sha": c.get("sha", ""),
-                    "date": c.get("date", ""),
-                    "title": c.get("title", ""),
-                    "author": c.get("author", ""),
-                    "authorUrl": c.get("authorUrl", ""),
-                    "url": c.get("url", ""),
-                }
-                for c in rel_commits
-            ],
-        }
-        releases.append(rel)
+    releases = [build_release_record(ver, merged[ver], curated_notes) for ver in order]
 
     releases.sort(
         key=lambda r: (
@@ -395,6 +394,47 @@ def build_releases(entries, curated_notes):
         reverse=True,
     )
     return releases
+
+
+def merge_preserved_releases(new_releases, old_releases, curated_notes):
+    """Preserve previously published releases that aged out of MAX_ENTRIES while recomputing defaults from their commits."""
+    old_by_ver = {
+        r["version"]: r
+        for r in old_releases
+        if r.get("version") and r.get("version") != "next"
+    }
+    merged_releases = {}
+    for r in new_releases:
+        ver = r["version"]
+        prev = old_by_ver.get(ver)
+        if prev and len(prev.get("commits", [])) > len(r.get("commits", [])):
+            # Merge commit lists (preserving all commits from the archived release) and recompute fresh notes
+            by_sha = {c["sha"]: c for c in prev.get("commits", []) if c.get("sha")}
+            for c in r.get("commits", []):
+                if c.get("sha"):
+                    by_sha[c["sha"]] = c
+            full_commits = sorted(by_sha.values(), key=lambda c: c.get("date", ""), reverse=True)
+            merged_releases[ver] = build_release_record(ver, full_commits, curated_notes)
+        else:
+            merged_releases[ver] = r
+
+    for ver, prev in old_by_ver.items():
+        if ver not in merged_releases:
+            prev_commits = prev.get("commits", [])
+            if prev_commits:
+                merged_releases[ver] = build_release_record(ver, prev_commits, curated_notes)
+            else:
+                merged_releases[ver] = dict(prev)
+
+    return sorted(
+        merged_releases.values(),
+        key=lambda r: (
+            1 if r["version"] == "next" else 0,
+            parse_version_tuple(r["version"]) if r["version"] != "next" else (9999, 9999, 9999),
+            r.get("date", ""),
+        ),
+        reverse=True,
+    )
 
 
 def load_json_optional(path, default):
@@ -489,46 +529,7 @@ def main():
         sys.exit(0)
 
     new_releases = build_releases(combined, curated_notes)
-    # Preserve previously archived releases whose commits aged out of the rolling MAX_ENTRIES window
-    # (and avoid shrinking commit lists on older versions when commits fall off the tail).
-    old_by_ver = {
-        r["version"]: r
-        for r in old.get("releases", [])
-        if r.get("version") and r.get("version") != "next"
-    }
-    merged_releases = {}
-    for r in new_releases:
-        ver = r["version"]
-        prev = old_by_ver.get(ver)
-        if prev and len(prev.get("commits", [])) > len(r.get("commits", [])):
-            # Keep the fuller commit list from the archived release while refreshing curated notes
-            preserved = dict(prev)
-            curated = curated_notes.get(ver, {})
-            for field in ("headline", "summary", "tags", "newSkills", "tryPrompt", "bullets"):
-                if field in curated:
-                    preserved[field] = curated[field]
-            merged_releases[ver] = preserved
-        else:
-            merged_releases[ver] = r
-
-    for ver, prev in old_by_ver.items():
-        if ver not in merged_releases:
-            preserved = dict(prev)
-            curated = curated_notes.get(ver, {})
-            for field in ("headline", "summary", "tags", "newSkills", "tryPrompt", "bullets"):
-                if field in curated:
-                    preserved[field] = curated[field]
-            merged_releases[ver] = preserved
-
-    releases = sorted(
-        merged_releases.values(),
-        key=lambda r: (
-            1 if r["version"] == "next" else 0,
-            parse_version_tuple(r["version"]) if r["version"] != "next" else (9999, 9999, 9999),
-            r.get("date", ""),
-        ),
-        reverse=True,
-    )
+    releases = merge_preserved_releases(new_releases, old.get("releases", []), curated_notes)
     latest_version = next((r["version"] for r in releases if r["version"] != "next"), "")
     latest = combined[0]
 

@@ -1,43 +1,135 @@
 # pstack explained
 
 pstack is poteto's set of engineering skills for coding agents, available in Cursor and through the Codex port.
-This site is an unofficial reading aid at https://hustlecoding.github.io/pstack-explained/.
+Current upstream version: v0.15.51
+This site is an unofficial minimalist reading aid at https://hustlecoding.github.io/pstack-explained/.
+
+## Recent releases
+
+### v0.15.51 (2026-12-04) — New /no-prose skill to cut bloated agent docs + stronger skill tests
+Helps you trim long instruction files (like AGENTS.md or rules) by turning enforceable rules into real code, types, lints, or tests — and deleting leftover text that doesn't actually improve agent behavior.
+- New /no-prose skill: scans your agent instructions, moves rules into automated checks where possible, and cuts dead text.
+- Upgraded Eval playbook: compares before/after skill changes fairly with control tasks and real automated checks before asking an AI judge.
+- Added /no-prose to /poteto-help and added the missing /reframe prompt recipe.
+
+### v0.15.50 (2026-11-30) — Cleaner, shorter /statechart instructions
+Trimmed extra wording from /statechart so agents run visual state checks faster and use fewer tokens.
+- Shortened /statechart instructions while keeping the exact same capabilities.
+
+### v0.15.49 (2026-11-29) — Mathematical proofs (Lean 4) added to /statechart
+/statechart can now compile formal Lean 4 proofs in addition to drawing state diagrams — useful when you want hard mathematical proof that a tricky flow cannot break.
+- Added Lean 4 proof compilation directly inside /statechart.
+- Lets high-stakes workflows verify critical rules with real proofs instead of only sample tests.
+
+### v0.15.48 (2026-11-24) — /reframe handles vague ideas better
+When your rough description could mean two or three different engineering problems, /reframe now lists the options and explains how to tell them apart before teaching you the right vocabulary.
+- Lists 2–3 possible problem shapes when a prompt is ambiguous, with the exact name and clue for each.
+- Picks the most likely one, explains why, and rewrites your brief with expert terms.
+
+### v0.15.47 (2026-11-23) — New /reframe skill — learn the expert words for what you're building
+Describe your idea in plain everyday language and /reframe tells you the real technical terms, similar solved problems from other fields, and blind spots — then rewrites your prompt so agents build much better solutions.
+- Gives you 8–12 high-leverage technical terms based on your actual code and description.
+- Points out 2–3 neighboring domains that already solved the same pattern and rewrites your prompt using them.
+
+### v0.15.46 (2026-11-19) — Windows fix for /statechart
+Fixed /statechart so it works cleanly on native Windows without needing Unix shells or breaking on Windows line endings.
+- Removed Unix /bin/sh dependency so process cleanup works natively on Windows.
+- Fixed Windows line-ending parsing so broken rules are never silently skipped.
+
+### v0.15.45 (2026-11-19) — Higher reasoning effort for Gemini in review panels
+Multi-model reviews (/arena, /interrogate, /poteto-mode) now run the Gemini reviewer at higher reasoning effort (gemini-4-neon-xhigh) by default.
+- Upgraded the default Gemini panel model from high to xhigh effort.
+- Re-running /setup-pstack automatically updates older saved Gemini defaults.
+
+### v0.15.44 (2026-11-19) — Switched Gemini review seat to Gemini 4 Neon
+Multi-model panels now use Gemini 4 Neon as the default Gemini model.
+- Updated /arena, /poteto-mode, and /setup-pstack to default the Gemini seat to Gemini 4 Neon.
+
+### v0.15.43 (2026-11-16) — Faster skills, unified worker rules, and Opus-first model defaults
+A big cleanup that saves tokens and improves consistency: 14 principle skills were shortened, subagent worker rules were unified, and default model routing moved to Opus-first (capped at xhigh effort).
+- Shortened 14 principle skills plus /unslop and /technical-writing without losing any checks.
+- Unified background subagent instructions into one worker.md guide.
+- Switched default routing to Opus-first capped at xhigh so costs and latency stay predictable.
+
+### v0.15.42 (2026-11-15) — Simpler /how & /why, updated model defaults, and prototype-first /sharpen
+Streamlined /how and /why into simpler single-file skills, refreshed model defaults, and taught /sharpen to make agents test choices with quick prototypes instead of asking you unnecessary questions.
+- Simplified /how and /why into single-file skills for faster answers.
+- /sharpen now nudges agents to prototype uncertain choices and recommend the best option.
+- Added clearer line-and-column error messages in /statechart when a model file has a syntax error.
+
+### v0.15.36 (2026-10-27) — Simpler multi-PR Orchestrate (no external scripts needed)
+Removed the custom orchestration shell scripts — the Orchestrate playbook now coordinates multi-PR projects directly using the agent's built-in tools.
+- Deleted custom orchestration scripts in favor of native subagents and project tracking.
+- Much easier to set up and less fragile on long multi-day projects.
+
+### v0.15.35 (2026-10-27) — Agents now restate your goal upfront and carry it to the PR
+/poteto-mode now echoes your goal in its first message, subagent briefs, PR descriptions, and final report so long runs never lose sight of what you actually asked for.
+- Goal restatement across opening messages, delegated tasks, PRs, and final summaries.
+- Smoother mid-run steering and resuming of background tasks.
+
+### v0.15.34 (2026-10-27) — Clearer bug traces in /statechart
+Kept full action names in /statechart failure traces so you can immediately see which exact step broke a rule.
+- Preserved full qualified action names in counterexample traces.
+
+### v0.15.33 (2026-10-27) — Faster /statechart + 8 reliability fixes across swarm, PR watching, and /reflect
+Ported the /statechart compiler and fixed several real-world rough edges when running parallel swarms, watching PRs, cleaning worktrees, or saving lessons with /reflect.
+- Ported the /statechart compiler for faster diagram generation.
+- Fixed /reflect so saved edits always go to your repo instead of the read-only plugin cache.
+- Fixed PR watching for forks/timeouts, /swarm step numbering, and Linux disk-audit dates.
+
+### v0.15.32 (2026-10-23) — New /ketchup-video skill for quick video recaps
+Turn the screenshots and artifacts from a long agent run into a short subtitled recap video so you can review visual work in seconds.
+- Added /ketchup-video to stitch agent screenshots into a short subtitled video update.
+- Project verification skills now inspect formal model checks through /statechart.
+
+### v0.15.31 (2026-10-23) — Upgraded diagram renderer & 6 fixes for /statechart
+Switched /statechart to an improved diagram renderer and fixed six stability bugs.
+- Added an upgraded diagram renderer for cleaner statecharts.
+- Fixed six edge-case bugs and cleaned up internal helper code.
+
+### v0.15.30 (2026-10-22) — New /statechart skill — visualize complex flows and spot edge-case bugs
+Draws a clear visual state diagram of your app's logic from a formal model and automatically highlights the shortest sequence of events that breaks your rules.
+- Added /statechart to check complex state logic and render Mermaid diagrams of valid states and failing paths.
+
+### v0.15.29 (2026-10-20) — /sharpen now strictly returns your improved prompt
+Fixed /sharpen so it only hands back a clearer, stronger prompt for you to review — without jumping ahead and starting the coding task on its own.
+- Ensured /sharpen returns only the rewritten prompt and leaves open choices for you.
+
+### v0.15.28 (2026-10-19) — New /maintain-formal-verification-skill + simpler defaults
+Completed the formal verification toolkit: keeps your formal checks up to date as your code changes, uses TLA+ as the default checker, and offers setup right inside /setup-pstack.
+- Added /maintain-formal-verification-skill to keep formal models synced with code edits.
+- Added a safe fallback when no formal verification tool is installed locally.
+
+### v0.15.27 (2026-10-18) — Fixed /sharpen output behavior
+Removed an overly strict rule that prevented /sharpen from outputting the rewritten prompt cleanly.
+- Fixed /sharpen so it always shows the full improved prompt.
 
 ## Overview
 
 Start in a Cursor chat with `/add-plugin pstack`, then `/setup-pstack`, then one real task via `/poteto-mode`.
-For Codex, clone [pstack-codex](https://github.com/HustleCoding/pstack-codex), run `./scripts/install.sh`, and start a new task. Ask Codex to use `setup-pstack` or `poteto-mode`.
-Type `/poteto-mode` and describe a task. pstack matches the task to a playbook, then runs the appropriate skills as the steps fire.
-Twenty-four principles apply across every playbook, biasing the work toward small diffs and real verification. The [official guide](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/README.md) covers setup, routing, design, building, verification, overnight work, principles, customization, and recipes.
-This site is unofficial and is not affiliated with poteto, pstack, or Cursor.
+For Codex, clone [pstack-codex](https://github.com/HustleCoding/pstack-codex), run `./scripts/install.sh`, and start a new task.
 
 ## What to type
 
-Pick the situation and copy the prompt. Swap in your own paths and finish condition.
+### Learn the expert words first (Understand)
+Turn a vague idea into expert terminology before building.
+Prompt: /reframe we want tabs to stay synced across windows without fighting over edits
 
 ### Understand before I edit (Understand)
 Mechanics first, history second.
 Prompt: use /how first to understand how this works. then use /why to figure out why it broke recently.
 
 ### Catch me up (Understand)
-Your own recent context. Not someone else's branch.
-Prompt: /recall catch me up on the export work from last week
+Pending decisions and visuals in one short view.
+Prompt: /ketchup
 
 ### Plain words (Understand)
 The whole prompt is /bro.
 Prompt: /bro
 
-### Switch tasks (Understand)
-Say new task, or the previous playbook keeps going.
-Prompt: /poteto-mode new task. figure out why the cache entry survives logout. don't change any code yet.
-
 ### Fix a bug I can repro (Build)
 Bug fix. Repro first is a real constraint.
 Prompt: /poteto-mode users get two notifications after a retry. repro first, then fix and verify.
-
-### Fix through a failing test (Build)
-Only when a local test is cheap. Otherwise run the real command.
-Prompt: /poteto-mode repro the duplicate write first. if there's a cheap test path, /tdd it. then fix and rerun.
 
 ### Add a small feature (Build)
 Name the check. This routes to Feature.
@@ -47,17 +139,17 @@ Prompt: /poteto-mode add a --json flag to this command. text output stays byte-i
 Arena. Same brief, several attempts, then graft the best parts.
 Prompt: /arena take my prompt to the arena verbatim. i want to compare their proposals with yours.
 
-### Check many slices (Review)
-Swarm. One worker per slice, one report. Not a design bakeoff.
-Prompt: /swarm check every package under packages/ against its check.sh. one worker per package. one report.
+### Audit bloated agent docs (Review)
+Replace prose rules with checks and prune the rest.
+Prompt: /no-prose
 
-### Review a branch (Review)
-Interrogate. Read-only, and skip the nitpicks.
+### Review a branch skeptically (Review)
+Interrogate. Read-only, skip nitpicks.
 Prompt: /interrogate the whole branch, but skeptically. don't change anything yet. no nitpicks unless it's an actual bug or regression in behavior.
 
-### What else could this break? (Review)
-Blast radius, proven by running code.
-Prompt: /blast-radius this change. prove what else it could break by running code.
+### Check many slices (Review)
+Swarm. One worker per slice, one report.
+Prompt: /swarm check every package under packages/ against its check.sh. one worker per package. one report.
 
 ### Get a PR green (Ship)
 Babysit. Stop when it is merge-ready.
@@ -68,619 +160,373 @@ Shipping. Verify each PR, then land only the contiguous verified run.
 Prompt: /poteto-mode the stack is green. verify each PR independently, then land the contiguous verified run.
 
 ### Leave it overnight (Away)
-One task, a check that can pass or fail, and a decision log.
+One task, a checkable finish, and a decision log.
 Prompt: im going to bed, keep going autonomously until every fixture passes. do not stop. keep a decision log i can audit in the morning.
 
 ### Take over a branch (Away)
 Session pickup. Do not redo finished work.
 Prompt: /poteto-mode take over this branch. read the decision log, figure out what's done, and continue from there. don't redo finished work.
 
-### Free the disk (Away)
-Worktree cleanup pauses if a tree still has uncommitted work.
-Prompt: /poteto-mode what's eating my disk? prune the worktrees that are safe to prune.
-
 ## Which one
 
-Pairs that are easy to mix up. Use the side that matches the job.
-
 ### Do I name a skill, or just describe the task?
-- /poteto-mode: Any non-trivial task. Say the goal and how you will know it is done. The playbook sequences the skills.
-- One skill: You want that move only. A walkthrough, a skeptical review, or the last reply in plain words.
+- /poteto-mode: Any non-trivial task. Say the goal and finish check; the playbook sequences the skills.
+- One skill: You want that move only — a walkthrough, a skeptical review, or /reframe.
 
-### I have a question. Do I read, or build a sketch?
-- Investigation: The answer is in the code or the record. The deliverable is a cited answer, and you do not change code.
-- Prototype: The answer is a fact you could observe by running something. Build the throwaway and look. Do not ask the human.
+### Rough idea vs. sharpening a task prompt?
+- /reframe: You don't know the expert words yet and want to learn the real domain terms first.
+- /sharpen: You know the task and want a tighter, testable brief before launching an agent.
 
 ### Something is slow. One fix, or a loop?
-- Perf issue: One measured slowness. Trace it, improve it against a baseline, and stop.
-- Hillclimb: You will keep beating one metric. Each accepted win is its own commit, with a before and after.
-
-### I have a symptom. Is the evidence live, or already captured?
-- Runtime forensics: Instrument the running system. Leak, spin, or glitch. Diagnosis, not a fix.
-- Trace forensics: Someone handed you a cpuprofile, trace, spindump, or heap snapshot. Read that artifact.
+- Perf issue: One measured slowness. Trace it, improve against a baseline, and stop.
+- Hillclimb: Keep beating one metric. One commit per accepted win.
 
 ### Several agents. Same brief, or different slices?
-- /arena: Every attempt gets the same design or code brief. Pick a base and graft the best parts.
-- /swarm: Each worker owns a different slice or a declared race. You get one aggregated report.
-
-### I'm coming back. My memory, or their branch?
-- /recall: Rebuild your own recent context on a topic from chats and the shared record.
-- Session pickup: Take over one in-flight branch, transcript, or cloud agent. Do not redo finished work.
+- /arena: Every attempt gets the same brief. Pick a base and graft the best parts.
+- /swarm: Each worker owns a different slice or race. One aggregated report.
 
 ### I'm leaving. One task, or a multi-day program?
-- Autonomous run: One task, a checkable finish, and a decision log you can audit when you return.
-- Orchestrate: A standing program. Many stacked PRs, one coordinator, over more than this session.
-
-### A queue of PRs. Merge them, or hand me a stack?
-- Autopilot-full: Independent PRs. One owner each, through merge, after a root swarm verdict.
-- Autopilot-stack: Build and verify one linear stack. You land it. The agent does not ship it.
+- Autonomous run: One task, a checkable finish, and a decision log you audit when back.
+- Orchestrate: A standing program. Many stacked PRs, one coordinator, over days.
 
 ### The PR exists. Get it green, or land the stack?
 - Babysit: Conflicts, review threads, and CI. Stop at a merge-ready verdict.
-- Shipping: The stack is already green. Verify each PR, then land only the contiguous verified run.
-
-### The change is big. A feature, or figure it out?
-- Feature: New behavior with a nameable data shape, finished in this session.
-- Figure it out: No bundled playbook fits, or you will step away from a cross-cutting change and want to trust it later.
+- Shipping: Stack is green. Verify each PR, then land the contiguous verified run.
 
 ## If it drifts, say this
 
-- When: It started fixing before it reproduced
-  Say: i said the goal is to repro. i did not ask for a fix yet.
-- When: It calls success because the build passed
-  Say: apply prove it works. show me the real output, not the build log.
-- When: It bolted a new requirement onto the old design
-  Say: use subtract before you add. delete the obsolete path first, then design what's left.
-- When: Two attempts are about to share a branch
-  Say: separate before serializing shared state. give each attempt its own worktree, no locks.
-- When: Two fixes failed and it is writing a third
-  Say: attack the premise. write down what those fixes assumed, and census the actors before the next fix.
-- When: The reply is dense and I still don't get it
-  Say: /bro
-- When: The writing sounds like a model
-  Say: /unslop that, no emdashes
-- When: It asked me something it could just run
-  Say: don't ask me. prototype it and show me the result.
-- When: I listed skills and the steps came out wrong
-  Say: drop the skill list. state the goal and the check. let the playbook sequence the steps.
-- When: Done means make it better
-  Say: done means this command exits 0. paste the check. a vague finish gives the loop nothing to test.
-- When: I'm changing subjects in a long chat
-  Say: /poteto-mode new task. <goal>. <the constraint that must hold>.
+- When: It started fixing before reproducing -> Say: i said the goal is to repro. i did not ask for a fix yet.
+- When: It calls success because the build passed -> Say: apply prove it works. show me the real output, not the build log.
+- When: It bolted a requirement onto the old design -> Say: use subtract before you add. delete the obsolete path first, then design what's left.
+- When: Two fixes failed and it's writing a third -> Say: attack the premise. write down what those fixes assumed before the next fix.
+- When: The reply is dense and unclear -> Say: /bro
+- When: Agents keep making the same repo mistake -> Say: /correct
+- When: It asked something it could just test -> Say: don't ask me. prototype it and show me the result.
 
 ## Playbooks
 
-A playbook is a step-by-step recipe for one kind of task. `/poteto-mode` copies the matched one in full before any work starts.
-
 ### Investigation
-Group: understand
 Trigger: A read-only question. How does X work, why was Y built this way, are we sure about Z, should we do X or Y.
 Detail: Read-only. The deliverable is a cited answer, not a change. Stay in the evidence instead of building a sketch to settle an empirical fork.
 Try: /poteto-mode how do we cancel runs? do we have an n+1 when we look up every run to cancel? don't change any code yet.
-Skills often nearby: /how, /why, /teach
 
 ### Bug fix
-Group: fix
 Trigger: A reported defect to reproduce, root-cause, and fix with runtime evidence.
 Detail: Reproduce first on the same surface yourself. Trace each symptom to its root cause. Fix there, then verify against the real artifact.
 Try: /poteto-mode this PR has a subtle bug where scroll drifts every 750ms when idle. repro first, then fix and verify.
-Skills often nearby: /tdd, /blast-radius
 
 ### Perf issue
-Group: fix
 Trigger: A measured slowness to trace and improve against a baseline.
 Detail: One-off fix against a measured baseline, not a sustained loop. That distinguishes it from Hillclimb.
 Try: /poteto-mode a big list takes a second to load even though we virtualize. run a cpu trace and tell me why.
-Skills often nearby: /how
 
 ### Hillclimb
-Group: fix
 Trigger: Sustained, scientific improvement of one metric against a target. Loop hypotheses with before/after measurement and one commit per accepted win.
 Detail: Distinct from Perf issue, which is a one-off. Here you keep looping, logging each accepted win as its own commit.
 Try: /poteto-mode keep improving the p95 of this import against 400ms. one commit per accepted win. log the decisions.
-Skills often nearby: /show-me-your-work
 
 ### Runtime forensics
-Group: fix
 Trigger: Diagnose a runtime symptom like a leak, idle-CPU spin, or glitch from live instrumentation.
 Detail: The deliverable is a diagnosis, not a fix. Instrument the live system and read the symptom.
 Try: /poteto-mode diagnose the idle-CPU spin. instrument it live. diagnosis only, no fix yet.
-Skills often nearby: /how
 
 ### Trace forensics
-Group: fix
 Trigger: Diagnose a captured profiling artifact like a cpuprofile, trace, spindump, or heap snapshot handed to you after the fact.
 Detail: The deliverable is a diagnosis, not a fix. The artifact is already captured; you read it.
 Try: /poteto-mode read this cpuprofile and tell me why the list hitch is 200ms. diagnosis only.
-Skills often nearby: /how
 
 ### Feature
-Group: build
 Trigger: New or changed behavior, built from a named data shape.
 Detail: Name the data shape first. Build the lever. Verify it works against the real artifact, not a proxy.
 Try: /poteto-mode add a --json flag to this command. text output stays byte-identical. verify both.
-Skills often nearby: /architect, /tdd
 
 ### Refactoring
-Group: build
 Trigger: A behavior-preserving change to structure or shape. Rename, extract, inline, dedupe, or move.
 Detail: Behavior must stay identical. Bias to deletion and the smallest diff. Remove dead weight before restructuring.
 Try: /poteto-mode rename this helper across the whole codebase without changing behavior.
-Skills often nearby: /blast-radius, /tdd
 
 ### Prototype
-Group: build
 Trigger: A throwaway sketch to make a design or behavioral decision cheaply, or to settle an empirical fork by observing it instead of asking.
 Detail: Built to decide, not to ship. The throwaway probe answers faster than a question to the human and hands back a result to react to.
 Try: /poteto-mode build two prototypes of the markdown renderer so we can compare. spawn an agent for each.
-Skills often nearby: /arena
 
 ### Visual parity
-Group: build
 Trigger: Pixel-exact UI equivalence. Matching two implementations or migrating a styling system.
 Detail: Reproduce the drift first. Fix until it matches the reference, measured on the real surface.
 Try: /poteto-mode the row spacing is too tall when this flag is on. the second image is correct. fix until it matches.
 
 ### Authoring a skill
-Group: meta
 Trigger: Writing or editing a SKILL.md.
 Detail: Shape the trigger, the steps, and the reply contract. Encode lessons in structure rather than more text.
 Try: /poteto-mode write a skill that reviews migration PRs for leftover sync-store callers.
-Skills often nearby: /unslop, /automate-me
 
 ### Eval
-Group: meta
 Trigger: Testing how a skill, structure, or prompt change affects agent behavior before promoting it.
-Detail: Blinded comparison against a baseline. Measure behavior change before you promote the new version.
+Detail: Blinded comparison with change-scaled sizing, paired control tasks, deterministic checks before cross-vendor judging, and swapped-order pairwise evaluation.
 Try: /poteto-mode eval this skill change against the last three tasks before we promote it.
 
 ### Babysit
-Group: ship
 Trigger: Driving a PR or stack to merge-ready: conflicts, review threads, and CI.
 Detail: Own the merge frontier one PR at a time. Clear conflicts and review threads before CI, then stop at a merge-ready verdict.
 Try: /poteto-mode check on pr 123. anything outstanding?
 
 ### Shipping
-Group: ship
 Trigger: Landing a green stack after independent verification.
-Detail: Verify every PR from the root, land only the contiguous verified run, then let Graphite drain it without touching the queue.
+Detail: Verify every PR from the root, land only the contiguous verified run, then let the queue drain cleanly.
 Try: /poteto-mode the stack is green. verify each PR independently, then land the contiguous verified run.
-Skills often nearby: /interrogate
 
 ### Autonomous run
-Group: scale
 Trigger: A long task to drive to completion without stopping. Run until done, /loop until X, going to bed.
 Detail: Keep a decision trail via show-me-your-work so the human can audit it when they return. Commit the trail when stakes need a record.
 Try: /poteto-mode i'm going to bed. keep going until every fixture passes. log your decisions.
-Skills often nearby: /show-me-your-work, /figure-it-out
 
 ### Orchestrate
-Group: scale
 Trigger: A standing project for many stacked PRs and agents, run by one coordinator over multiple days.
-Detail: Run a program, not one task. Frame the finish predicate, pilot the unit, scale workers, drain the queue, and keep the frontier green.
+Detail: Runs directly via coordinator tools (no external orch scripts). Frame the finish predicate, pilot the unit, scale workers, drain the queue, and keep the frontier green.
 Try: /poteto-mode own this migration until it lands. many stacked PRs, one coordinator, keep the frontier green.
-Skills often nearby: /swarm, /show-me-your-work
 
 ### Autopilot-full
-Group: scale
 Trigger: A queue of independent PRs run to merged with one owner per PR.
 Detail: Owners build through merge. The root swarm-verifies every merge-ready head before the owner merges.
 Try: /poteto-mode autopilot this queue. one owner per PR, merge when the root swarm-verifies.
-Skills often nearby: /swarm
 
 ### Autopilot-stack
-Group: scale
 Trigger: A queue built and verified as one linear reviewed stack for the operator to land.
-Detail: Owners build and prove each PR, while the root owns topology. Deliver one verified Graphite chain and never auto-ship it.
+Detail: Owners build and prove each PR, while the root owns topology. Deliver one verified chain and never auto-ship it.
 Try: /poteto-mode autopilot-stack these changes. build the stack, I'll land it.
-Skills often nearby: /swarm
 
 ### Session pickup
-Group: scale
 Trigger: Resuming or taking over a prior agent's in-flight work from a transcript, cloud-agent URL, or pushed branch.
 Detail: Reconstruct state from the record. Fire a fresh subagent with consolidated scope rather than trusting a done summary.
 Try: /poteto-mode take over this branch. read the decision log, figure out what's done, and continue. don't redo finished work.
-Skills often nearby: /recall, /show-me-your-work
 
 ### Pause safely
-Group: scale
 Trigger: Suspending in-flight work cleanly so it can be resumed. On an explicit pause, going offline, a restart, or imminent compaction.
 Detail: The complement to Session pickup. Leave the work in a state another agent can pick up without guessing.
 Try: /poteto-mode pause this cleanly so another agent can resume from the decision log.
-Skills often nearby: /show-me-your-work
 
 ### Multi-phase plan
-Group: scale
 Trigger: Work that spans phases or stacked PRs.
 Detail: Break the work into verifiable units. Order delivery so the sequence proves itself, each unit green before the next.
 Try: /poteto-mode this spans three PRs. sequence them so each one is green before the next starts.
-Skills often nearby: /show-me-your-work
 
 ### Worktree and simulator cleanup
-Group: meta
 Trigger: Reclaiming local disk by pruning safe worktrees and stale iOS simulators.
 Detail: Audit usage, uncommitted work, and pinned chats before deleting. Recheck disk space and report what stayed behind.
 Try: /poteto-mode what's eating my disk? prune the worktrees that are safe to prune.
 
 ### Figure it out
-Group: meta
 Trigger: No bundled playbook fits. Design a bespoke, rigorous playbook for the task.
 Detail: Used for large or cross-cutting efforts like a migration across many call sites, or work the user steps away from to trust later.
 Try: /poteto-mode i'm stepping away. migrate every caller from the synchronous store to the new async one, keeping behavior identical.
-Skills often nearby: /figure-it-out, /show-me-your-work
 
 ### Opening a PR (meta playbook)
-Group: ship
 Trigger: Invoked at the end of every other playbook.
 Detail: Not a task shape of its own. It fires once the matched playbook's work is done, to package and ship the result.
 Try: Usually not typed. It runs at the end of the matched playbook to open a focused PR.
-Skills often nearby: /technical-writing, /unslop
 
 ## Skills
 
-Skills are the individual moves. Reach for one directly when you want a specific result instead of the full route.
-
 ### /poteto-mode
-Group: start
-When to use: Default entry point for any non-trivial task. Routes through poteto-agent, picks a playbook, and calls the other skills as the steps fire.
+When to use: Default entry point for any non-trivial task. Restates your goal, picks a playbook, and runs skills as steps fire.
 Try: /poteto-mode the export writes duplicate rows when a retry lands mid-run. repro first, then fix and verify.
-Related playbooks: bug-fix, feature, investigation
 
 ### /setup-pstack
-Group: start
-When to use: You want to pick which models pstack uses per role. Detects your models and writes a config rule.
+When to use: Detect your available models and write your pstack model routing config.
 Try: /setup-pstack
 
+### /poteto-help
+When to use: Ask how to use pstack and get a copyable prompt plus official doc links without starting a coding run.
+Try: /poteto-help which playbook should I use for an overnight migration?
+
+### /reframe
+When to use: Learn the expert vocabulary and neighboring fields for what you are building, then rewrite your rough prompt with them.
+Try: /reframe we want tabs to stay synced across windows without fighting over edits
+
 ### /sharpen
-Group: start
-When to use: Rewrite a task prompt with expert methods and an outside check before sending it.
+When to use: Rewrite a task prompt with expert methods, prototype-first choices, and an outside check before sending it.
 Try: /sharpen make this migration brief testable
 
+### /in-your-own-words
+When to use: Have the agent restate your goals and problem in its own words before writing code.
+Try: /in-your-own-words
+
 ### /ketchup
-Group: understand
-When to use: Catch up on this chat and see every decision still waiting on you.
+When to use: Catch up on a chat or long run with visuals and see every decision still waiting on you.
 Try: /ketchup
 
 ### /ketchup-video
-Group: understand
-When to use: Catch up from the work's screenshots and artifacts in a short subtitled video.
+When to use: Catch up from the work's screenshots and artifacts in a short subtitled recap video.
 Try: /ketchup-video
 
 ### /how
-Group: understand
-When to use: You want a walkthrough of how a subsystem works.
+When to use: Get a cited walkthrough of how a subsystem works.
 Try: /how do we dedupe notifications? is there an n+1 when we look up subscribers?
-Related playbooks: investigation
 
 ### /why
-Group: understand
-When to use: You want to know why something was built this way. Discovers MCPs at runtime and queries each evidence category in parallel.
+When to use: Discover why something was built this way by querying code, git history, and MCPs in parallel.
 Try: /why was the retry limit set to five? does the reason still hold?
-Related playbooks: investigation
 
 ### /teach
-Group: understand
-When to use: Explain a body of work plainly so a person actually understands it. Runs `how` and `why` and weaves what they find into one clear explanation.
+When to use: Explain a body of work plainly so a person actually understands it. Weaves /how and /why into one clear explanation.
 Try: /teach me how this PR changes retries. convince me it fixes the cause and not the symptom.
-Related playbooks: investigation
 
 ### /recall
-Group: understand
-When to use: You are starting or resuming work and want your recent context on a topic rebuilt from your chat history and the shared record.
+When to use: Rebuild your recent context on a topic from your chat history and the shared record.
 Try: /recall catch me up on the export work from last week
-Related playbooks: session-pickup
 
 ### /bro
-Group: understand
 When to use: The last message is dense or full of jargon and you want it restated plainly.
 Try: /bro
 
 ### /architect
-Group: design
-When to use: About to write code that crosses a function boundary and want the caller's usage, types, and module shape settled first.
+When to use: About to write code crossing a function boundary — settle caller usage, types, and module shape first.
 Try: /architect design the import pipeline before writing any code. i care most about how callers use it.
-Related playbooks: feature
 
 ### /arena
-Group: design
-When to use: You want N parallel attempts at the same thing, then grab the best parts of each.
+When to use: Run N parallel model attempts at the same brief, then graft the best parts of each.
 Try: /arena take my prompt to the arena verbatim. i want to compare their proposals with yours.
-Related playbooks: prototype
 
 ### /swarm
-Group: design
-When to use: You want N parallel workers over slices or races, drained into one aggregated report.
+When to use: Run N parallel workers over slices or races, drained into one aggregated report.
 Try: /swarm check every package under packages/ against its check.sh. one worker per package. one report.
-Related playbooks: orchestrate, autopilot-full
 
 ### /interrogate
-Group: design
-When to use: You have a diff and want four different models to try to break it, including a strict code-quality lens.
+When to use: Have a multi-model review panel skeptically try to break your diff before shipping.
 Try: /interrogate the whole branch, but skeptically. don't change anything yet. no nitpicks unless it's an actual bug.
-Related playbooks: shipping
 
 ### /blast-radius
-Group: prove
-When to use: A small-looking change and you want to know what else it could break, proven by running code rather than asserted.
+When to use: Prove what else a small-looking change could break by running code rather than guessing.
 Try: /blast-radius this helper rename. prove what else it could break by running code.
-Related playbooks: refactoring, bug-fix
 
 ### /tdd
-Group: prove
-When to use: You are fixing a bug and there is a cheap local test path. Write the failing test first, then the fix.
+When to use: Write the failing test first when there is a cheap local test path, then implement the fix.
 Try: /tdd implement
-Related playbooks: bug-fix, feature
+
+### /benchmark-checklist
+When to use: Vet a performance claim (limiter, repeatability, relevance, and actual work done) before reporting a speedup.
+Try: /benchmark-checklist vet this export latency benchmark before we put it in the PR
 
 ### /create-verification-skill
-Group: prove
-When to use: Generate a project-local verification skill that drives your app the way a user does — any language, framework, or platform.
+When to use: Generate a project-local verification skill that drives your app the way a real user does.
 Try: /create-verification-skill
 
 ### /maintain-verification-skill
-Group: prove
 When to use: Periodic pass that keeps a project's verification skill and feature map honest.
 Try: /maintain-verification-skill
 
 ### /create-formal-verification-skill
-Group: prove
-When to use: Choose a verifier for a race or invariant that ordinary tests rarely reach.
+When to use: Choose and generate a formal verifier (TLA+ default) for races or invariants that normal tests miss.
 Try: /create-formal-verification-skill prove retries cannot double-charge
 
 ### /maintain-formal-verification-skill
-Group: prove
 When to use: Update a formal check when the code it models changes.
 Try: /maintain-formal-verification-skill
 
 ### /statechart
-Group: prove
-When to use: Check a TLA+ model and draw its states or shortest paths to violated rules.
+When to use: Check a TLA+ model, compile Lean 4 proofs, and draw states or shortest counterexample paths as diagrams.
 Try: /statechart model the retry flow
 
+### /no-prose
+When to use: Audit agent-facing markdown (AGENTS.md, rules, skills), turn enforceable rules into code/checks, and prune remaining prose by blinded ablation.
+Try: /no-prose
+
 ### /unslop
-Group: write
-When to use: You are cleaning up writing. Removes AI tells.
+When to use: Clean up writing and strip AI tells.
 Try: /unslop that, no emdashes
-Related playbooks: opening-a-pr
 
 ### /no-comments
-Group: write
-When to use: You want Comment Sicko to hunt comments, then fix accepted findings at the root cause.
+When to use: Have Comment Sicko hunt unnecessary comments and fix accepted findings at the root cause.
 Try: /no-comments
 
 ### /typescript-best-practices
-Group: write
-When to use: You are reading or editing TypeScript. Grounds the type-system-discipline principle in syntax.
+When to use: Ground type-system-discipline in concrete TypeScript syntax while reading or editing TS.
 Try: /typescript-best-practices
 
 ### /technical-writing
-Group: write
-When to use: You are writing docs and need Diátaxis, Google style, STE, and Global English applied together.
+When to use: Write docs with Diátaxis, Google style, STE, and Global English applied together.
 Try: /technical-writing
-Related playbooks: opening-a-pr
 
 ### /figure-it-out
-Group: run
-When to use: No bundled playbook fits. Designs a rigorous, auditable playbook for the task.
+When to use: No bundled playbook fits — design a rigorous, auditable custom playbook for the task.
 Try: /figure-it-out migrate every caller, keep behavior identical, and leave a decision log.
-Related playbooks: figure-it-out, autonomous-run
 
 ### /show-me-your-work
-Group: run
-When to use: You want a reviewable decision trail. Logs decisions to a TSV you can commit.
+When to use: Log decisions to a reviewable TSV trail you can audit or commit.
 Try: /show-me-your-work keep a decision trail i can review when i'm back.
-Related playbooks: autonomous-run, session-pickup
 
 ### /reflect
-Group: run
-When to use: A long task landed and you want the recipe captured as a skill edit so the next run does not repeat it.
+When to use: Capture what worked on a hard task as a skill edit so the next run does not repeat mistakes.
 Try: /reflect that took too long. capture what we learned so the next run doesn't repeat it.
-Related playbooks: authoring-a-skill
+
+### /correct
+When to use: Find mistakes agents keep repeating in your repo and make them impossible via architecture, types, lints, or tests.
+Try: /correct
 
 ### /automate-me
-Group: yours
-When to use: You want your own -mode skill, drafted from how you have actually worked.
+When to use: Draft your own personal -mode skill from how you actually work.
 Try: /automate-me
-Related playbooks: authoring-a-skill
 
 ### /make-bot-ui
-Group: yours
-When to use: You want a page or dashboard whose buttons wake a Grok Bot over a webhook, including the sender-key handoff and Tailscale.
+When to use: Build a dashboard whose buttons wake a Grok Bot over a webhook.
 Try: /make-bot-ui
 
 ## Principles
 
-Twenty-four rules in five families. Each principle has a name, when it applies, the rule to follow, and a phrase you can say to steer.
-
 ### Core
-How to sequence work and scope it. The bias to delete before you add.
-
-- **Laziness Protocol**
-  - Applies when: Refactoring, sizing a diff, or tempted to add abstractions, layers, or signal threading.
-  - Rule: Bias to deletion and the smallest change that solves the problem. If a human maintainer would find it exhausting, it is a bad solution.
-  - Say this to steer: use laziness protocol. delete first. the smallest change that solves it.
-
-- **Foundational Thinking**
-  - Applies when: Before writing logic. Core types and data structures, scaffold-vs-feature sequencing, what concurrent actors share.
-  - Rule: Get the data shape right before writing logic. The right shape makes downstream code obvious.
-  - Say this to steer: foundational thinking. name the data shape before any logic.
-
-- **Redesign From First Principles**
-  - Applies when: Integrating a new requirement into an existing design.
-  - Rule: Do not bolt it on. Redesign as if the requirement had been there from day one.
-  - Say this to steer: redesign from first principles. treat this requirement as if it had always been there.
-
-- **Attack the Premise**
-  - Applies when: Two or more fixes that share one premise have failed the same gate.
-  - Rule: Write the premise down. Take a census of which actors hold the imbalance. Then question the premise instead of writing another fix that assumes it.
-  - Say this to steer: attack the premise. the last two fixes assumed the same thing. write that premise down and census the actors before the next fix.
-
-- **Subtract Before You Add**
-  - Applies when: Sequencing an addition, refactor, or rewrite.
-  - Rule: Remove complexity first, then build. Deletion gives a simpler base, which makes the next addition smaller and less brittle.
-  - Say this to steer: use subtract before you add. delete the obsolete adapters first, then design what's left.
-
-- **Minimize Reader Load**
-  - Applies when: Reviewing or shaping code that is hard to trace.
-  - Rule: Count layers and hidden state. Collapse one-caller wrappers and shrink mutable scope.
-  - Say this to steer: minimize reader load. collapse the one-caller wrappers.
-
-- **Outcome-Oriented Execution**
-  - Applies when: Planned rewrites and migrations with explicit phase boundaries.
-  - Rule: Optimize for the intended, verifiable end state. Do not preserve smooth intermediate states.
-  - Say this to steer: outcome-oriented execution. converge on the target design, no throwaway compatibility.
-
-- **Experience First**
-  - Applies when: Product, UX, or feature-scope tradeoffs.
-  - Rule: Choose user delight over implementation convenience. Ship fewer polished features over more rough ones.
-  - Say this to steer: experience first. optimize for the person using this, not the easy implementation.
-
-- **Exhaust the Design Space**
-  - Applies when: A novel interaction or architectural decision with no precedent.
-  - Rule: Build 2 to 3 competing prototypes and compare before committing.
-  - Say this to steer: exhaust the design space. two or three prototypes before we commit.
-
-- **Build the Lever**
-  - Applies when: Any non-trivial work.
-  - Rule: Build the tool that does or proves it. The tool is the artifact a reviewer reruns.
-  - Say this to steer: build the lever. write the script a reviewer can rerun, don't do it by hand.
+- **Laziness Protocol**: Bias to deletion and the smallest change that solves the problem. If a human maintainer would find it exhausting, it is a bad solution. (Applies: Refactoring, sizing a diff, or tempted to add abstractions, layers, or signal threading.)
+- **Foundational Thinking**: Get the data shape right before writing logic. The right shape makes downstream code obvious. (Applies: Before writing logic. Core types and data structures, scaffold-vs-feature sequencing, what concurrent actors share.)
+- **Redesign From First Principles**: Do not bolt it on. Redesign as if the requirement had been there from day one. (Applies: Integrating a new requirement into an existing design.)
+- **Attack the Premise**: Write the premise down. Take a census of which actors hold the imbalance. Then question the premise instead of writing another fix that assumes it. (Applies: Two or more fixes that share one premise have failed the same gate.)
+- **Subtract Before You Add**: Remove complexity first, then build. Deletion gives a simpler base, which makes the next addition smaller and less brittle. (Applies: Sequencing an addition, refactor, or rewrite.)
+- **Minimize Reader Load**: Count layers and hidden state. Collapse one-caller wrappers and shrink mutable scope. (Applies: Reviewing or shaping code that is hard to trace.)
+- **Outcome-Oriented Execution**: Optimize for the intended, verifiable end state. Do not preserve smooth intermediate states. (Applies: Planned rewrites and migrations with explicit phase boundaries.)
+- **Experience First**: Choose user delight over implementation convenience. Ship fewer polished features over more rough ones. (Applies: Product, UX, or feature-scope tradeoffs.)
+- **Exhaust the Design Space**: Build 2 to 3 competing prototypes and compare before committing. (Applies: A novel interaction or architectural decision with no precedent.)
+- **Build the Lever**: Build the tool that does or proves it. The tool is the artifact a reviewer reruns. (Applies: Any non-trivial work.)
 
 ### Architecture
-Boundaries, types, and shared state across concurrent actors.
-
-- **Boundary Discipline**
-  - Applies when: Wiring validation, error handling, or framework adapters.
-  - Rule: Guards at system boundaries. Trust internal types. Keep business logic in pure functions.
-  - Say this to steer: boundary discipline. validate at the edge, trust internal types.
-
-- **Type System Discipline**
-  - Applies when: Designing types or a signature in any typed language.
-  - Rule: Make illegal states unrepresentable. The type checker is a proof assistant.
-  - Say this to steer: type system discipline. make the illegal state unrepresentable.
-
-- **Make Operations Idempotent**
-  - Applies when: Designing commands, lifecycle steps, or loops that run amid crashes and retries.
-  - Rule: Converge to the same end state regardless of partial prior runs.
-  - Say this to steer: make operations idempotent. a retry should land on the same end state.
-
-- **Migrate Callers Then Delete Legacy APIs**
-  - Applies when: Introducing a new internal API while old callers exist.
-  - Rule: Migrate callers and remove the old API in the same wave. No compatibility layers.
-  - Say this to steer: migrate callers then delete legacy APIs. no compatibility layer.
-
-- **Separate Before Serializing Shared State**
-  - Applies when: Concurrent actors might write the same file, branch, key, or object.
-  - Rule: Eliminate the sharing first. When sharing is real, enforce serialization structurally.
-  - Say this to steer: separate before serializing shared state. give each attempt its own worktree, no locks.
-
-- **Model the Domain**
-  - Applies when: When writing stateful logic, or when code branches a lot or repeats a shape assumption across files.
-  - Rule: Encode the real domain in a data structure instead of scattering it across conditionals. Reach for state machines, typed models, lookup tables, reducers, or small module boundaries that gather repeated behavior. Don't force an abstraction if the current shape is already clear and local.
-  - Say this to steer: model the domain. put the repeated rule in one structure, not more ifs.
+- **Boundary Discipline**: Guards at system boundaries. Trust internal types. Keep business logic in pure functions. (Applies: Wiring validation, error handling, or framework adapters.)
+- **Type System Discipline**: Make illegal states unrepresentable. The type checker is a proof assistant. (Applies: Designing types or a signature in any typed language.)
+- **Make Operations Idempotent**: Converge to the same end state regardless of partial prior runs. (Applies: Designing commands, lifecycle steps, or loops that run amid crashes and retries.)
+- **Migrate Callers Then Delete Legacy APIs**: Migrate callers and remove the old API in the same wave. No compatibility layers. (Applies: Introducing a new internal API while old callers exist.)
+- **Separate Before Serializing Shared State**: Eliminate the sharing first. When sharing is real, enforce serialization structurally. (Applies: Concurrent actors might write the same file, branch, key, or object.)
+- **Model the Domain**: Encode the real domain in a data structure instead of scattering it across conditionals. Reach for state machines, typed models, lookup tables, or reducers. (Applies: When writing stateful logic, or when code branches a lot or repeats a shape assumption across files.)
 
 ### Verification
-Proving it works against the real artifact, and ordering the work so each step can be checked.
-
-- **Explain the Number**
-  - Applies when: Reporting a measurement or threshold that someone will use to decide.
-  - Rule: Name what was counted, the units, and the comparison that makes the result meaningful.
-  - Say this to steer: explain the number. what did you count and why does it matter?
-
-- **Prove It Works**
-  - Applies when: After a task, before declaring done.
-  - Rule: Verify against the real artifact. Not a proxy. Not that it compiles.
-  - Say this to steer: apply prove it works. run the real flow and show me the written records.
-
-- **Fix Root Causes**
-  - Applies when: Debugging.
-  - Rule: Trace each symptom to its root cause. Reproduce first. Ask why until you reach it.
-  - Say this to steer: fix root causes. i said the goal is to repro. i did not ask for a fix yet.
-
-- **Sequence Work into Verifiable Units**
-  - Applies when: Multi-step work and how you stack commits and PRs.
-  - Rule: Order work as small units, each ending in a state you can check. Do not advance until the current one is green.
-  - Say this to steer: sequence work into verifiable units. this unit isn't green yet.
-
-- **Test Behavior, Not Implementation**
-  - Applies when: Writing, changing, or keeping a test.
-  - Rule: Call the code the way its users do and assert a literal expected value. If the test would still pass when every imported function returns undefined, rewrite the assertion or delete the test.
-  - Say this to steer: test behavior, not implementation. assert the result a user would see, not which functions were called.
+- **Explain the Number**: Name what was counted, the units, and the comparison that makes the result meaningful. (Applies: Reporting a measurement or threshold that someone will use to decide.)
+- **Prove It Works**: Verify against the real artifact. Not a proxy. Not that it compiles. (Applies: After a task, before declaring done.)
+- **Fix Root Causes**: Trace each symptom to its root cause. Reproduce first. Ask why until you reach it. (Applies: Debugging.)
+- **Sequence Work into Verifiable Units**: Order work as small units, each ending in a state you can check. Do not advance until the current one is green. (Applies: Multi-step work and how you stack commits and PRs.)
+- **Test Behavior, Not Implementation**: Call the code the way its users do and assert a literal expected value. (Applies: Writing, changing, or keeping a test.)
 
 ### Delegation
-Keeping context lean and staying unblocked on the human.
-
-- **Guard the Context Window**
-  - Applies when: Context fills up. Large outputs, long files, repeated reads, fan-out planning.
-  - Rule: Route bulk to subagents. Keep summaries in the main thread, not raw payloads.
-  - Say this to steer: guard the context window. send the bulk read to a subagent and keep the summary here.
-
-- **Never Block on the Human**
-  - Applies when: Tempted to ask should I do X on reversible work.
-  - Rule: Proceed. Present the result. Let the human course-correct after the fact.
-  - Say this to steer: never block on the human. this is reversible. do it and show me.
+- **Guard the Context Window**: Route bulk to subagents. Keep summaries in the main thread, not raw payloads. (Applies: Context fills up. Large outputs, long files, repeated reads, fan-out planning.)
+- **Never Block on the Human**: Proceed. Present the result. Let the human course-correct after the fact. (Applies: Tempted to ask should I do X on reversible work.)
 
 ### Meta
-Turning repeated corrections into structure that enforces itself.
-
-- **Encode Lessons in Structure**
-  - Applies when: You catch yourself writing the same instruction a second time.
-  - Rule: Encode it as a lint, metadata flag, runtime check, or script instead of more text.
-  - Say this to steer: encode lessons in structure. don't add another paragraph. make it a check.
+- **Encode Lessons in Structure**: Encode it as a lint, metadata flag, runtime check, or script instead of more text. (Applies: You catch yourself writing the same instruction a second time.)
 
 ## Codex model defaults
 
-The Codex port tracks upstream 0.15.46. Choose the parent in Codex. Child overrides come from `~/.codex/pstack/config.md` when the active runtime supports them.
-
-- **Parent, complex work, and synthesis** gpt-6.2-sol@high
-- **Routine implementation** gpt-6.2-sol@medium
-- **Hardest design and review** gpt-6.2-astra@high
-- **Focused exploration and swarm workers** gpt-6-luna@high
-- **Review panels** GPT-6 Luna High, GPT-6.2 Sol High, GPT-6.2 Astra High
+- **Parent, complex work, and synthesis**: gpt-6.2-sol@high
+- **Routine implementation**: gpt-6.2-sol@medium
+- **Hardest design and review**: gpt-6.2-astra@high
+- **Focused exploration and swarm workers**: gpt-6-luna@high
+- **Review panels**: GPT-6 Luna High, GPT-6.2 Sol High, GPT-6.2 Astra High
 
 ## Cursor model roles
-
-pstack can use a different model for each role. Some roles run several models in parallel so the reviews come from different angles.
-Run `/setup-pstack` to detect your models and write the rule. Skills read it and fall back to their own defaults when a line is missing, so you override only what you want.
 
 - **feature, refactoring** (single) — Code work that builds or restructures.
 - **bug-fix** (single) — Reproduce, root-cause, and fix with evidence.
 - **perf-issue** (single) — Trace measured slowness against a baseline.
 - **hillclimb** (single) — Loop hypotheses against a target metric.
 - **judgment and prose** (single) — Where judgment and writing quality matter most.
-- **hardest tasks** (single) — The default model for the hardest tasks.
-- **how explorer** (single) — Maps the subsystem inside the /how skill.
-- **how explainer** (single) — Writes the /how walkthrough.
-- **why investigators** (single) — Queries one evidence category inside /why.
-- **why synthesizer** (single) — Combines the evidence into the cited answer.
-- **reflect tooling** (single) — Captures the tooling recipe in /reflect.
-- **reflect judgment, divergent, synthesizer** (single) — Captures the judgment recipe in /reflect.
-- **arena runners** (panel) — One subagent per model produces a competing attempt.
-- **arena cross-judge pool** (panel) — Arena picks a judge from a different model family than the parent when possible.
-- **swarm workers** (single) — The default model for every swarm worker.
+- **hardest tasks** (single) — Opus-first routing capped at xhigh for the hardest tasks.
+- **how / why** (single) — One-file explorer, investigator, and synthesizer roles.
+- **reflect** (single) — Tooling, judgment, divergent, and synthesizer passes in /reflect.
+- **arena runners** (panel) — One subagent per model produces a competing attempt (Gemini seat at gemini-4-neon-xhigh).
+- **arena cross-judge pool** (panel) — Picks a judge from a different model family than the parent when possible.
+- **swarm workers** (single) — Default model for every swarm worker.
 - **architect runners** (panel) — One subagent per model explores a design.
-- **interrogate reviewers** (panel) — One subagent per model tries to break the diff.
-
-## Recent upstream changelog
-
-Source: https://github.com/cursor/plugins/tree/main/pstack
-Last synced: 2026-12-07T22:23:50+00:00
-
-- [2026-12-04] feat(pstack): add /no-prose skill, eval playbook controls, and /reframe recipe (#1422) (aa9d1df) by poteto
-- [2026-11-30] docs(pstack): tighten statechart skill prose (#1389) (eb55343) by poteto
-- [2026-11-29] feat(pstack): add Lean 4 proof compilation to /statechart (#1366) (4d5593e) by poteto
-- [2026-11-24] feat(pstack): have /reframe list the problems a vague description could be (#1326) (9e278fe) by poteto
-- [2026-11-23] feat(pstack): add /reframe to learn the expert words for what you're building (#1324) (2dd5c0c) by poteto
-- [2026-11-19] fix(pstack): run /statechart on native Windows and read TLC's \r\n line ends (#1292) (0b46ec3) by poteto
-- [2026-11-19] chore(pstack): run the Gemini panel seat at gemini-4-neon-xhigh (#1284) (dd24b67) by poteto
-- [2026-11-19] chore(pstack): route the Gemini seat to Gemini 4 Neon (#1283) (e58dd04) by poteto
-- [2026-11-16] feat(pstack): shorter skill texts, worker.md, and Opus-first routing capped at xhigh (#1249) (2f87c85) by poteto
-- [2026-11-15] feat(pstack): new default models, one-file why and how, statechart fixes, sharpen and reflect text (#1236) (bf0c7cd) by poteto
-- [2026-10-27] feat(pstack): make Orchestrate agentic and delete the orch scripts (#1043) (c742dd6) by poteto
-- [2026-10-27] feat(pstack): port recent skill updates (#986) (ab1f702) by poteto
-- [2026-10-27] test(pstack): wait for the reap in the statechart SIGKILL view test (#981) (519d36a) by poteto
-- [2026-10-27] chore(pstack): bump to 0.15.34 (#983) (164ced1) by poteto
-- [2026-10-27] fix(pstack): keep qualified action names in property traces (#982) (740d2c0) by poteto
-- [2026-10-27] chore(pstack): bump to 0.15.33 (#978) (7c7bde7) by poteto
-- [2026-10-27] feat(pstack): port the statechart compiler (#977) (34b1b7c) by poteto
-- [2026-10-23] fix(pstack): renumber swarm's Phase A and fix its dangling table reference (#807) (e73df47) by poteto
-- [2026-10-23] docs(pstack): note Claude Code auto-update is off for third-party marketplaces (#806) (a0b0ad9) by poteto
-- [2026-10-23] fix(pstack): read transcript mtimes with GNU stat and date in worktree-audit (#805) (f83fbe6) by poteto
+- **interrogate reviewers** (panel) — One subagent per model skeptically tries to break the diff.

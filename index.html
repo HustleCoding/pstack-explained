@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>pstack explained</title>
-<meta name="description" content="An unofficial reading aid for pstack. What it is, when to use it, how playbooks and skills fit together, and what to type next.">
-<meta property="og:title" content="pstack explained · start here">
-<meta property="og:description" content="An unofficial reading aid for pstack. What it is, when to use it, how playbooks and skills fit together, and what to type next.">
+<meta name="description" content="Minimalist guide and plain-English release tracker for pstack — see what every new version adds, compare versions, and browse playbooks, skills, and principles.">
+<meta property="og:title" content="pstack explained · releases &amp; guide">
+<meta property="og:description" content="Minimalist guide and plain-English release tracker for pstack — see what every new version adds, compare versions, and browse playbooks, skills, and principles.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hustlecoding.github.io/pstack-explained/">
 <meta property="og:image" content="https://hustlecoding.github.io/pstack-explained/og.png">
@@ -20,510 +20,905 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="shortcut icon" href="favicon.ico">
-<meta name="theme-color" content="#e6e1d6">
+<meta name="theme-color" content="#0A0C0B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-@font-face{
-  font-family:"IBM VGA";
-  src:url("fonts/WebPlus_IBM_VGA_8x16.woff") format("woff");
-  font-weight:400; font-style:normal; font-display:swap;
-}
 :root{
-  --bg:#e6e1d6;
-  --paper:#f7f4ee;
-  --ink:#1c1915;
-  --soft:#3d3832;
-  --dim:#6a635a;
-  --faint:#8d867c;
-  --line:#e0d9cc;
-  --mark:#7f2d22;
-  --navw:176px;
-  --navh:0px;
-  --ff:"IBM VGA", ui-monospace, monospace;
-  --ff-serif:"IBM VGA", ui-monospace, monospace;
-  --ff-mono:"IBM VGA", ui-monospace, monospace;
+  color-scheme:dark;
+  --bg:#0A0C0B;
+  --surface:#101311;
+  --surface-2:#141816;
+  --surface-overlay:#161B18;
+  --code-bg:#111513;
+  --ink:#F4F7EE;
+  --soft:#E8EDE2;
+  --dim:#8E9790;
+  --faint:#6E7871;
+  --line:#1D231F;
+  --input-line:#252D28;
+  --accent:#B7FF3C;
+  --accent-hover:#C8FF66;
+  --accent-on:#0A0C0B;
+  --accent-bg:#161E11;
+  --accent-fg:#D8FF8C;
+  --tag-skill-bg:#161E11; --tag-skill-fg:#D8FF8C;
+  --tag-play-bg:#0F2026;  --tag-play-fg:#7CE2FC;
+  --tag-model-bg:#1B172A; --tag-model-fg:#C7B8FF;
+  --tag-verif-bg:#2B210E; --tag-verif-fg:#FFD066;
+  --tag-fix-bg:#141816;   --tag-fix-fg:#E8EDE2;
+  --maxw:760px;
+  --radius:0.625rem;
+  --ff:"Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+  --ff-mono:"CommitMono", "MesloLGS NF", ui-monospace, SFMono-Regular, monospace;
 }
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#F6F7F2;
+  --surface:#FFFFFF;
+  --surface-2:#EFF2EA;
+  --surface-overlay:#FFFFFF;
+  --code-bg:#F0F2EC;
+  --ink:#141713;
+  --soft:#2F352E;
+  --dim:#5F675E;
+  --faint:#757E74;
+  --line:#DFE3DA;
+  --input-line:#CFD5C9;
+  --accent:#176B4D;
+  --accent-hover:#135940;
+  --accent-on:#FFFFFF;
+  --accent-bg:#E6F2EC;
+  --accent-fg:#11523A;
+  --tag-skill-bg:#E6F2EC; --tag-skill-fg:#11523A;
+  --tag-play-bg:#ECEBFF;  --tag-play-fg:#4B45BD;
+  --tag-model-bg:#F2EDFD; --tag-model-fg:#5B33A8;
+  --tag-verif-bg:#FDF3E3; --tag-verif-fg:#A86200;
+  --tag-fix-bg:#EFF2EA;   --tag-fix-fg:#3F473E;
+}
+::-webkit-scrollbar{width:6px; height:6px}
+::-webkit-scrollbar-thumb{background:var(--input-line); border-radius:999px}
+::-webkit-scrollbar-thumb:hover{background:var(--faint)}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth; scroll-padding-top:24px; -webkit-text-size-adjust:100%}
+[hidden]{display:none !important}
+html{scroll-behavior:smooth; scroll-padding-top:76px; -webkit-text-size-adjust:100%}
 body{
   margin:0; background:var(--bg); color:var(--ink);
-  font-family:var(--ff); font-size:16px; line-height:24px; font-weight:400;
-  letter-spacing:0; font-synthesis:none;
-  -webkit-font-smoothing:none; font-smooth:never;
+  font-family:var(--ff); font-size:15px; line-height:1.6;
+  overflow-x:clip;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
 }
-button,input,textarea,select{font-family:inherit; font-weight:400; letter-spacing:0; font-synthesis:none; appearance:none; -webkit-appearance:none}
-button:focus,button:focus-visible{outline:none}
-button:focus-visible{color:var(--mark)}
-h1,h2,h3{font-family:var(--ff-serif); font-weight:400; letter-spacing:0; line-height:40px}
-code{font-family:var(--ff-mono); font-size:16px}
-a{color:var(--mark)}
-.skip{position:absolute; left:-999px; top:8px; background:var(--ink); color:var(--paper); padding:8px 12px; z-index:80}
+a{color:var(--accent); text-decoration:none}
+a:hover{text-decoration:underline; text-underline-offset:3px}
+code{
+  font-family:var(--ff-mono); font-size:0.86em;
+  background:var(--code-bg); padding:2px 6px; border-radius:5px; color:var(--ink);
+}
+button,input,select{font-family:inherit; color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
+  outline:2px solid var(--accent); outline-offset:2px; border-radius:4px;
+}
+.skip{
+  position:absolute; left:-999px; top:8px; background:var(--ink); color:var(--bg);
+  padding:8px 14px; border-radius:6px; z-index:90; font-size:13px;
+}
 .skip:focus{left:16px}
 
-.sheet{
-  max-width:1080px; margin:28px auto; background:var(--paper);
-  border:1px solid #d4ccbe; min-height:calc(100vh - 56px);
-}
-.top{
-  display:flex; justify-content:space-between; gap:16px; align-items:baseline;
-  padding:22px 32px 0; 
-}
-.brand{font-family:var(--ff-serif); font-size:16px; color:var(--ink); text-decoration:none; letter-spacing:0}
-.brand:hover{color:var(--mark)}
-.disclaimer{margin:0; color:var(--dim); font-size:16px; max-width:42ch; text-align:right; line-height:24px}
-.disclaimer a{color:var(--dim)}
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 20px}
 
-.frame{display:grid; grid-template-columns:var(--navw) minmax(0,1fr); gap:8px; padding:12px 32px 48px 20px}
-nav.bar{
-  position:sticky; top:20px; align-self:start;
-  display:flex; flex-direction:column; gap:2px; padding:28px 12px 0 12px;
-  background:transparent; border:0; z-index:2;
+/* Sticky top bar */
+.topbar{
+  position:sticky; top:0; z-index:40;
+  background:color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
 }
-nav.bar a, nav.bar .find-btn{
-  display:block; width:100%; text-align:left;
-  color:var(--dim); text-decoration:none; background:transparent; border:0;
-  font-family:var(--ff); font-size:16px; padding:3px 0; cursor:pointer; border-radius:0; line-height:24px;
+.topbar-in{
+  max-width:var(--maxw); margin:0 auto; padding:12px 20px;
+  display:flex; align-items:center; justify-content:space-between; gap:14px;
 }
-nav.bar a:hover, nav.bar a:focus-visible, nav.bar a.on,
-nav.bar .find-btn:hover, nav.bar .find-btn[aria-expanded="true"]{
-  color:var(--mark); background:transparent; outline:none;
+.topbar-right{display:flex; align-items:center; gap:12px; min-width:0}
+.brand{
+  display:inline-flex; align-items:center; gap:8px; white-space:nowrap; flex:none;
+  font-weight:600; font-size:15px; color:var(--ink); letter-spacing:-0.01em;
 }
-nav.bar kbd{font-family:var(--ff-mono); font-size:16px; color:var(--faint); border:0; background:transparent; padding:0}
-
-main{padding:20px 12px 12px 8px; min-width:0; max-width:740px}
-.lede h1{font-size:32px; margin:0 0 16px; max-width:22em; line-height:40px}
-.lede .deck{margin:0 0 22px; color:var(--soft); font-size:16px; max-width:68ch; line-height:24px}
-.ask{margin:0 0 8px}
-.ask label{display:block; font-size:16px; color:var(--dim); margin-bottom:6px}
-#findq,#task,#pbq,#skq{
-  width:100%; background:transparent; border:0; border-bottom:1px solid var(--ink);
-  color:var(--ink); font-family:var(--ff); font-size:16px; padding:8px 0 10px; border-radius:0; outline:none; line-height:24px;
+.brand:hover{text-decoration:none; color:var(--accent)}
+.ver-pill{
+  font-family:var(--ff-mono); font-size:12px; font-weight:500;
+  color:var(--accent-fg); background:var(--accent-bg);
+  padding:2px 8px; border-radius:999px;
 }
-#findq:focus,#task:focus,#pbq:focus,#skq:focus{border-bottom-color:var(--mark)}
-#findq::placeholder,#task::placeholder,#pbq::placeholder,#skq::placeholder{color:var(--faint)}
-.findpop{
-  display:block; position:static; transform:none; width:auto; left:auto; top:auto;
-  background:transparent; border:0; box-shadow:none; padding:0; margin:0 0 8px;
+.nav{display:flex; align-items:center; gap:13px; flex-wrap:nowrap}
+.nav a{font-size:13.5px; color:var(--dim); font-weight:450; white-space:nowrap}
+.nav a:hover,.nav a.on{color:var(--ink); text-decoration:none}
+.topbar-actions{display:flex; align-items:center; gap:6px; flex:none}
+.search-trigger{
+  display:inline-flex; align-items:center; gap:6px;
+  background:var(--surface); border:1px solid var(--line); border-radius:6px;
+  padding:4px 9px; font-size:13px; color:var(--dim); cursor:pointer;
 }
-.findhits{margin-top:8px}
-.findhit{
-  width:100%; text-align:left; border:0; border-top:1px solid var(--line);
-  background:transparent; padding:10px 0; cursor:pointer; font-family:var(--ff); color:var(--ink); display:block;
-}
-.findhit:hover,.findhit:focus-visible{background:transparent; color:var(--mark); outline:none}
-.findhit .fk{font-family:var(--ff-mono); font-size:16px; letter-spacing:0; text-transform:uppercase; color:var(--faint)}
-.findhit .ft{font-family:var(--ff-serif); font-size:16px; margin-top:2px}
-.findhit .fs{color:var(--dim); font-size:16px; margin-top:2px}
-
-section{padding:40px 0 8px; border:0; scroll-margin-top:20px}
-.sh{margin:0 0 16px; max-width:62ch}
-.sh .num{display:none}
-.sh h2{font-size:32px; margin:0 0 8px; line-height:40px}
-.sh .lead{margin:0; color:var(--dim); font-size:16px; line-height:24px}
-.sh .lead a{color:var(--mark)}
-
-.cmdrow{display:flex; gap:16px; align-items:baseline; padding:12px 0; border-top:1px solid var(--line)}
-.cmdbox{min-width:0; overflow-wrap:anywhere; font-family:var(--ff-mono); font-size:16px; color:var(--ink); line-height:24px}
-.step{padding:0 0 8px}
-.step h3{font-family:var(--ff); font-weight:400; font-size:16px; margin:16px 0 4px; letter-spacing:0; line-height:24px}
-.step p{margin:0 0 4px; color:var(--dim); font-size:16px}
-.step .sn{display:none}
-.steps{display:block}
-.copy,.pin,button.copy{
-  background:none; border:0; border-radius:0; color:var(--mark);
-  font-family:var(--ff); font-size:16px; padding:0; min-height:0; cursor:pointer;
-  text-decoration:underline; text-underline-offset:3px;
-}
-.copy:hover,.pin:hover,.pin.on{background:none; color:var(--ink)}
-.copy.ok{color:var(--ink); text-decoration:none}
-.nowacts{display:flex; gap:14px; margin-top:8px}
-
-.hintrow,.uses,.use{color:var(--dim)}
-.uses{display:block; margin-top:8px}
-.use{border:0; border-top:1px solid var(--line); border-radius:0; background:transparent; padding:12px 0}
-.use strong{font-family:var(--ff); font-weight:400; font-size:16px}
-
-.layers{border:0; margin:8px 0 0}
-.layer{display:grid; grid-template-columns:88px 1fr; gap:12px; padding:14px 0; border:0; border-top:1px solid var(--line); background:transparent}
-.layer .lk{font-family:var(--ff-mono); font-size:16px; color:var(--faint); padding-top:4px}
-.layer strong{font-family:var(--ff-serif); font-size:16px; font-weight:400}
-.layer p{margin:4px 0 0; color:var(--dim); font-size:16px}
-.flow{color:var(--dim); font-size:16px}
-.flow .cmd-tok{font-family:var(--ff-mono); color:var(--ink); font-size:16px}
-
-.filters,.exchips{display:flex; flex-wrap:wrap; gap:4px 14px; margin:8px 0 4px}
-.filter,.exchip{
-  background:none; border:0; border-radius:0; color:var(--dim);
-  font-family:var(--ff); font-size:16px; padding:0; cursor:pointer;
-}
-.filter.on,.filter:hover,.exchip:hover,.exchip:focus-visible{color:var(--ink); background:none; text-decoration:underline; text-underline-offset:3px; outline:none}
-.elbl{font-size:16px; color:var(--dim); margin:12px 0 4px}
-.pinned-label{font-size:16px; color:var(--faint); margin:14px 0 0}
-
-.nowgrid{display:block}
-.nowcard{
-  border:0; border-top:1px solid var(--line); border-radius:0; background:transparent;
-  padding:16px 0 14px; display:block;
-}
-.nowcard h3{margin:0 0 4px; font-size:16px; line-height:24px}
-.nowcard .blurb{margin:0 0 8px; color:var(--dim); font-size:16px}
-.promptmini,.prompt{
-  font-family:var(--ff-mono); font-size:16px; line-height:24px; color:var(--ink);
-  background:transparent; border:0; border-left:2px solid var(--mark); border-radius:0;
-  padding:2px 0 2px 12px; margin:0;
-  display:block; -webkit-line-clamp:unset; overflow:visible;
+.search-trigger:hover{border-color:var(--faint); color:var(--ink)}
+.search-trigger kbd{
+  font-family:var(--ff-mono); font-size:11px; color:var(--faint);
+  border:1px solid var(--line); border-radius:4px; padding:0 4px; line-height:1.5;
 }
 
-.pairs{display:block}
-.pair{border:0; border-top:1px solid var(--line); border-radius:0; overflow:visible; margin:0}
-.pair .q{margin:0; padding:16px 0 6px; background:transparent; border:0; font-family:var(--ff-serif); font-size:16px; font-weight:400; line-height:24px}
-.sides{display:grid; grid-template-columns:1fr 1fr; gap:18px}
-.side{background:transparent; border:0; padding:4px 0 16px; text-align:left; cursor:pointer; font-family:var(--ff); color:var(--ink)}
-.side:hover,.side:focus-visible{background:transparent; outline:none}
-.side .snm{font-family:var(--ff-serif); color:var(--mark); font-size:16px}
-.side .swhen{color:var(--dim); font-size:16px; margin-top:4px}
-
-.drifts{display:block}
-.drift{
-  display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr) auto; gap:16px; align-items:baseline;
-  border:0; border-top:1px solid var(--line); border-radius:0; background:transparent; padding:12px 0;
+/* Hero */
+.hero{padding:48px 0 36px; border-bottom:1px solid var(--line)}
+.eyebrow{
+  font-size:12.5px; color:var(--dim); margin:0 0 12px;
+  display:flex; align-items:center; gap:8px; flex-wrap:wrap;
 }
-.drift .see{font-size:16px}
-.drift .say{font-family:var(--ff-mono); font-size:16px; color:var(--soft); background:transparent; padding:0; line-height:24px}
-
-.toolbar{margin:0 0 8px}
-.verdict{margin-top:16px; color:var(--soft); font-size:16px}
-.verdict .pick{color:var(--mark); font-family:var(--ff-serif)}
-.verdict .kw{font-family:var(--ff-mono); font-size:16px; color:var(--ink)}
-.vcard{border-top:1px solid var(--line); padding-top:12px; margin-top:8px; background:transparent}
-.vcard .vnext{color:var(--dim)}
-.vactions,.rel,.chiprow{display:flex; flex-wrap:wrap; gap:10px 14px; margin-top:8px}
-.rel button,.chiprow button{
-  background:none; border:0; color:var(--mark); font-family:var(--ff-mono); font-size:16px;
-  padding:0; cursor:pointer; text-decoration:underline; text-underline-offset:3px; border-radius:0;
+.eyebrow .dot{width:6px; height:6px; border-radius:50%; background:var(--accent); display:inline-block}
+.hero h1{
+  margin:0 0 12px; font-size:clamp(26px, 4.2vw, 35px);
+  line-height:1.18; letter-spacing:-0.025em; font-weight:650;
 }
-.rel button:hover,.chiprow button:hover{background:none; color:var(--ink)}
-
-.band{margin:22px 0}
-.band-head{display:flex; gap:10px; align-items:baseline; margin-bottom:4px}
-.band-head h3{font-family:var(--ff); font-size:16px; font-weight:400; letter-spacing:0; text-transform:uppercase; margin:0; color:var(--dim); line-height:24px}
-.band-head .ct{color:var(--faint); font-size:16px}
-.band-head .ln,.band-head .tick{display:none}
-.band-desc{color:var(--dim); font-size:16px; margin:0 0 4px}
-.grid,.pb.grid,.sk.grid,.bricks,.mgrid,.uses{display:block}
-.card,.chip,.brick,a.chip{
-  display:block; width:100%; text-align:left; background:transparent; color:var(--ink);
-  border:0; border-top:1px solid var(--line); border-radius:0; padding:12px 0;
-  font-family:var(--ff); cursor:pointer; text-decoration:none; box-shadow:none;
+.hero .lead{
+  margin:0 0 20px; font-size:16px; color:var(--soft); max-width:60ch; line-height:1.6;
 }
-.card:hover,.chip:hover,.brick:hover{background:transparent; transform:none; border-color:var(--line)}
-.card .nm,.brick .pn{font-family:var(--ff-serif); font-size:16px; font-weight:400; line-height:24px}
-.card .tr,.chip .when,.brick .pa{color:var(--dim); font-size:16px; margin-top:3px}
-.chip .cmd{font-family:var(--ff-mono); color:var(--mark); font-size:16px}
-.card.recommended{border-left:2px solid var(--mark); padding-left:12px; background:transparent}
-.card.recommended .nm{color:var(--ink)}
-.card.recommended::after{
-  content:" match"; position:static; background:none; color:var(--mark);
-  font-family:var(--ff); font-size:16px; letter-spacing:0; text-transform:none; padding:0; font-weight:400;
+.hero-acts{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+.btn-primary{
+  display:inline-flex; align-items:center; gap:6px;
+  font-size:14px; font-weight:600; color:var(--accent-on); background:var(--accent);
+  padding:8px 15px; border-radius:var(--radius); border:1px solid var(--accent);
 }
-.card.dimmed{opacity:.35}
-.card.meta-card{background:transparent}
-.mcard{border:0; border-top:1px solid var(--line); border-radius:0; background:transparent; padding:12px 0}
-.mrole{font-family:var(--ff-serif); font-size:16px; line-height:24px}
-.kind{font-family:var(--ff-mono); font-size:16px; color:var(--faint); border:0; padding:0; background:none}
-.mowns{color:var(--dim); font-size:16px}
-.models-note,.empty{color:var(--dim); font-size:16px}
-.guide-list{list-style:none; margin:0; padding:0}
-.guide-list li{border-top:1px solid var(--line); padding:12px 0}
-.guide-list a{color:var(--ink); text-decoration:none; font-family:var(--ff-serif); font-size:16px}
-.guide-list a:hover{color:var(--mark)}
-.guide-list span{display:block; color:var(--dim); font-family:var(--ff); font-size:16px; margin-top:3px}
+.btn-primary:hover{background:var(--accent-hover); border-color:var(--accent-hover); text-decoration:none}
 
-.overlay{position:fixed; inset:0; background:rgba(28,25,21,.28); display:none; align-items:center; justify-content:center; z-index:60; padding:24px}
+/* Benefits & How it works */
+.benefit-grid{
+  display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:24px;
+}
+.benefit{
+  padding:16px 18px; background:var(--surface); border:1px solid var(--line);
+  border-radius:var(--radius);
+}
+.benefit h3{margin:0 0 5px; font-size:15px; font-weight:600; color:var(--ink)}
+.benefit p{margin:0; font-size:13.5px; color:var(--dim); line-height:1.55}
+
+.flow-steps{
+  display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; margin-bottom:18px;
+}
+.flow-step{
+  padding:14px 16px; border-top:2px solid var(--line); background:transparent;
+}
+.flow-num{
+  font-family:var(--ff-mono); font-size:11.5px; color:var(--accent);
+  font-weight:600; margin-bottom:4px;
+}
+.flow-step h3{margin:0 0 4px; font-size:14px; font-weight:600; color:var(--ink)}
+.flow-step p{margin:0; font-size:13px; color:var(--dim); line-height:1.5}
+
+.fit-row{
+  display:grid; grid-template-columns:1fr 1fr; gap:12px;
+  padding:14px 16px; background:var(--surface-2); border-radius:var(--radius);
+  font-size:13.5px; color:var(--soft);
+}
+.fit-row strong{display:block; font-size:12.5px; text-transform:uppercase; letter-spacing:0.04em; color:var(--dim); margin-bottom:3px}
+
+/* Compact TL;DR mode for releases */
+.view-toggle{
+  display:inline-flex; gap:2px; padding:2px; background:var(--surface-2);
+  border-radius:6px; font-size:12.5px;
+}
+.view-toggle button{
+  background:transparent; border:0; border-radius:4px; padding:3px 9px;
+  color:var(--dim); cursor:pointer; font-size:12.5px;
+}
+.view-toggle button.on{background:var(--surface); color:var(--ink); font-weight:500}
+.releases.compact .rel-item{padding:12px 0}
+.releases.compact .rel-sum,
+.releases.compact .rel-bullets,
+.releases.compact .rel-foot,
+.releases.compact .rel-details{display:none}
+.releases.compact .rel-head{font-size:15px; margin:2px 0 0; font-weight:500}
+
+/* Sections */
+section{padding:44px 0; border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+.sec-head{display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:18px; flex-wrap:wrap}
+.sec-head h2{
+  margin:0; font-size:20px; font-weight:650; letter-spacing:-0.015em;
+}
+.sec-sub{margin:4px 0 0; font-size:14px; color:var(--dim); width:100%}
+.sec-link{font-size:13.5px; color:var(--dim); white-space:nowrap}
+.sec-link:hover{color:var(--accent)}
+
+/* Version comparator */
+.compare-bar{
+  display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+  padding:12px 14px; background:var(--surface); border:1px solid var(--line);
+  border-radius:var(--radius); margin-bottom:20px; font-size:13.5px; color:var(--soft);
+}
+.compare-bar label{color:var(--dim); font-size:13px}
+.compare-bar select{
+  background:var(--surface-2); border:1px solid var(--line); border-radius:6px;
+  padding:4px 8px; font-family:var(--ff-mono); font-size:13px; color:var(--ink); cursor:pointer;
+}
+.compare-bar .arrow{color:var(--faint)}
+.compare-clear{
+  margin-left:auto; background:none; border:0; color:var(--dim); font-size:13px;
+  cursor:pointer; padding:2px 6px;
+}
+.compare-clear:hover{color:var(--ink)}
+.compare-box{
+  margin:-8px 0 24px; padding:18px 20px;
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+}
+.compare-stats{
+  font-size:13px; color:var(--dim); margin:0 0 12px;
+  display:flex; gap:12px; flex-wrap:wrap; align-items:center;
+}
+.compare-stats strong{color:var(--ink); font-weight:600}
+.compare-skills{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px}
+.compare-list{margin:0; padding-left:18px; font-size:14px; color:var(--soft)}
+.compare-list li{margin:6px 0}
+.compare-list .cv{font-family:var(--ff-mono); font-size:12px; color:var(--dim); margin-right:6px}
+
+/* Filter chips */
+.pills{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:20px}
+.pill{
+  background:transparent; border:1px solid var(--line); border-radius:999px;
+  padding:4px 11px; font-size:13px; color:var(--dim); cursor:pointer;
+  transition:border-color .15s, color .15s, background .15s;
+}
+.pill:hover{border-color:var(--faint); color:var(--ink)}
+.pill.on{background:var(--accent); border-color:var(--accent); color:var(--accent-on); font-weight:600}
+
+/* Release list */
+.releases{display:flex; flex-direction:column}
+.rel-item{
+  padding:22px 0; border-top:1px solid var(--line);
+}
+.rel-item:first-child{border-top:0; padding-top:4px}
+.rel-meta{
+  display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;
+}
+.rel-ver{
+  font-family:var(--ff-mono); font-size:13.5px; font-weight:600; color:var(--ink);
+}
+.rel-item.latest .rel-ver{color:var(--accent)}
+.rel-date{font-size:13px; color:var(--dim)}
+.tag{
+  font-size:11.5px; font-weight:500; padding:1px 8px; border-radius:999px;
+  background:var(--tag-fix-bg); color:var(--tag-fix-fg);
+}
+.tag.skill{background:var(--tag-skill-bg); color:var(--tag-skill-fg)}
+.tag.play{background:var(--tag-play-bg); color:var(--tag-play-fg)}
+.tag.model{background:var(--tag-model-bg); color:var(--tag-model-fg)}
+.tag.verif{background:var(--tag-verif-bg); color:var(--tag-verif-fg)}
+.rel-head{
+  margin:0 0 6px; font-size:17px; font-weight:600; line-height:1.35; letter-spacing:-0.01em;
+}
+.rel-sum{margin:0 0 10px; font-size:14.5px; color:var(--soft); line-height:1.55}
+.rel-bullets{margin:0 0 12px; padding-left:18px; font-size:14px; color:var(--dim)}
+.rel-bullets li{margin:4px 0}
+.rel-foot{display:flex; align-items:center; gap:12px; flex-wrap:wrap; font-size:13px}
+.cmd-chip{
+  display:inline-flex; align-items:center; gap:6px;
+  background:var(--surface); border:1px solid var(--line); border-radius:6px;
+  padding:3px 9px; font-family:var(--ff-mono); font-size:12.5px; color:var(--ink);
+  cursor:pointer;
+}
+.cmd-chip:hover{border-color:var(--accent); color:var(--accent)}
+.cmd-chip .lbl{font-family:var(--ff); font-size:11.5px; color:var(--dim)}
+.rel-details{margin-top:8px}
+.rel-details summary{
+  font-size:12.5px; color:var(--dim); cursor:pointer; list-style:none;
+  display:inline-flex; align-items:center; gap:4px;
+}
+.rel-details summary::-webkit-details-marker{display:none}
+.rel-details summary:hover{color:var(--ink)}
+.rel-commits{
+  margin:8px 0 0; padding:10px 12px; background:var(--surface);
+  border:1px solid var(--line); border-radius:6px; list-style:none;
+  font-size:12.5px;
+}
+.rel-commits li{margin:4px 0; display:flex; gap:8px; align-items:baseline}
+.rel-commits .sha{font-family:var(--ff-mono); color:var(--faint); flex:none}
+.rel-commits a{color:var(--soft)}
+.rel-commits a:hover{color:var(--accent)}
+.more-row{margin-top:8px; padding-top:16px; border-top:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px}
+.btn-link{
+  display:inline-flex; align-items:center; gap:6px;
+  font-size:14px; font-weight:500; color:var(--ink);
+  padding:7px 13px; background:var(--surface); border:1px solid var(--line); border-radius:6px;
+}
+.btn-link:hover{border-color:var(--faint); text-decoration:none}
+
+/* Tabs */
+.tabs{
+  display:inline-flex; gap:4px; padding:3px;
+  background:var(--surface-2); border-radius:8px; margin-bottom:18px; flex-wrap:wrap;
+}
+.tab{
+  background:transparent; border:0; border-radius:6px;
+  padding:6px 12px; font-size:13.5px; font-weight:500; color:var(--dim); cursor:pointer;
+}
+.tab:hover{color:var(--ink)}
+.tab.on{background:var(--surface); color:var(--ink); box-shadow:0 1px 2px rgba(0,0,0,.06)}
+
+/* Quick Start */
+.cmd-list{display:flex; flex-direction:column; gap:10px}
+.cmd-card{
+  display:flex; align-items:center; justify-content:space-between; gap:14px;
+  padding:12px 14px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+}
+.cmd-card-main{min-width:0}
+.cmd-step{font-size:12px; color:var(--dim); margin-bottom:2px}
+.cmd-text{
+  font-family:var(--ff-mono); font-size:13.5px; color:var(--ink);
+  overflow-wrap:anywhere;
+}
+.copy-btn{
+  flex:none; background:transparent; border:1px solid var(--line); border-radius:6px;
+  padding:4px 10px; font-size:12.5px; color:var(--soft); cursor:pointer;
+}
+.copy-btn:hover{border-color:var(--faint); color:var(--ink)}
+.copy-btn.ok{border-color:var(--tag-skill-fg); color:var(--tag-skill-fg)}
+.start-note{margin:14px 0 0; font-size:13.5px; color:var(--dim)}
+
+/* Task Router */
+.input-row{position:relative; margin-bottom:10px}
+.text-input{
+  width:100%; background:var(--surface); border:1px solid var(--input-line); border-radius:var(--radius);
+  padding:10px 14px; font-size:14.5px; color:var(--ink); outline:none;
+}
+.text-input:focus{border-color:var(--accent)}
+.text-input::placeholder{color:var(--faint)}
+.chip-row{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px}
+.ex-chip{
+  background:var(--surface); border:1px solid var(--line); border-radius:999px;
+  padding:3px 10px; font-size:12.5px; color:var(--dim); cursor:pointer;
+}
+.ex-chip:hover{border-color:var(--faint); color:var(--ink)}
+.verdict-card{
+  padding:14px 16px; background:var(--surface); border:1px solid var(--line);
+  border-left:3px solid var(--accent); border-radius:var(--radius);
+}
+.verdict-top{margin:0 0 4px; font-size:14.5px}
+.verdict-top strong{color:var(--accent); font-weight:600}
+.verdict-meta{margin:0 0 10px; font-size:13px; color:var(--dim)}
+.verdict-acts{display:flex; gap:8px; flex-wrap:wrap}
+
+/* Reference catalog rows */
+.ref-toolbar{display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:14px}
+.ref-toolbar .text-input{flex:1; min-width:200px; padding:8px 12px; font-size:14px}
+.group-block{margin:22px 0 8px}
+.group-block:first-child{margin-top:4px}
+.group-title{
+  display:flex; align-items:baseline; justify-content:space-between;
+  font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em;
+  color:var(--dim); padding-bottom:8px; border-bottom:1px solid var(--line);
+}
+.row-btn{
+  display:grid; grid-template-columns:minmax(140px, 210px) 1fr; gap:12px; align-items:baseline;
+  width:100%; text-align:left; background:transparent; border:0; border-bottom:1px solid var(--line);
+  padding:11px 4px; cursor:pointer; transition:background .12s;
+}
+.row-btn:hover{background:var(--surface)}
+.row-name{font-weight:550; font-size:14px; color:var(--ink)}
+.row-name.mono{font-family:var(--ff-mono); font-size:13.5px; color:var(--accent)}
+.row-desc{font-size:13.5px; color:var(--dim); line-height:1.45}
+.row-btn.matched{background:var(--accent-bg)}
+
+/* Prompts & Steering compact cards */
+.subhead{margin:24px 0 10px; font-size:13px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; color:var(--dim)}
+.subhead:first-child{margin-top:4px}
+.prompt-row{
+  padding:12px 0; border-bottom:1px solid var(--line);
+  display:flex; flex-direction:column; gap:6px;
+}
+.prompt-row-top{display:flex; justify-content:space-between; align-items:baseline; gap:10px}
+.prompt-title{font-weight:550; font-size:14px; color:var(--ink)}
+.prompt-blurb{font-size:13px; color:var(--dim)}
+.prompt-code{
+  font-family:var(--ff-mono); font-size:13px; color:var(--soft);
+  background:var(--surface); border:1px solid var(--line); border-radius:6px;
+  padding:8px 10px; overflow-wrap:anywhere;
+}
+.choice-row{padding:12px 0; border-bottom:1px solid var(--line)}
+.choice-q{font-size:14px; font-weight:550; margin:0 0 8px}
+.choice-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.choice-side{
+  text-align:left; background:var(--surface); border:1px solid var(--line); border-radius:6px;
+  padding:10px 12px; cursor:pointer;
+}
+.choice-side:hover{border-color:var(--faint)}
+.choice-side .lbl{font-size:13.5px; font-weight:600; color:var(--accent); display:block; margin-bottom:3px}
+.choice-side .txt{font-size:13px; color:var(--dim); line-height:1.45}
+.drift-row{
+  display:grid; grid-template-columns:1fr 1.2fr auto; gap:12px; align-items:center;
+  padding:10px 0; border-bottom:1px solid var(--line); font-size:13.5px;
+}
+.drift-see{color:var(--ink)}
+.drift-say{font-family:var(--ff-mono); font-size:12.5px; color:var(--dim)}
+
+/* Models & Guide */
+.model-row{
+  display:grid; grid-template-columns:minmax(160px, 230px) 1fr; gap:12px;
+  padding:10px 0; border-bottom:1px solid var(--line); font-size:13.5px;
+}
+.model-role{font-weight:550; color:var(--ink)}
+.model-val{color:var(--dim)}
+.guide-ol{margin:0; padding:0; list-style:none}
+.guide-ol li{
+  display:flex; gap:12px; padding:9px 0; border-bottom:1px solid var(--line); font-size:14px;
+}
+.guide-num{font-family:var(--ff-mono); font-size:12px; color:var(--faint); width:22px; flex:none; padding-top:2px}
+.guide-ol a{font-weight:500; color:var(--ink)}
+.guide-ol a:hover{color:var(--accent)}
+.guide-ol span{display:block; font-size:13px; color:var(--dim)}
+
+/* Dialog & Search Modal */
+.overlay{
+  position:fixed; inset:0; background:rgba(0,0,0,.4);
+  backdrop-filter:blur(2px); display:none; align-items:center; justify-content:center;
+  z-index:80; padding:20px;
+}
 .overlay.open{display:flex}
 .dialog{
-  background:var(--paper); color:var(--ink); border:1px solid #d4ccbe; border-radius:0;
-  max-width:560px; width:100%; padding:28px 28px 24px; position:relative; max-height:86vh; overflow:auto;
-  box-shadow:none;
+  background:var(--surface); color:var(--ink); border:1px solid var(--line);
+  border-radius:12px; max-width:560px; width:100%; padding:24px;
+  position:relative; max-height:640px; overflow:auto;
+  box-shadow:0 16px 40px rgba(0,0,0,.16);
 }
-.dialog .cat{font-family:var(--ff-mono); font-size:16px; letter-spacing:0; text-transform:uppercase; color:var(--faint)}
-.dialog h3{font-size:32px; line-height:40px; margin:8px 0 12px}
-.dialog .field{margin:14px 0}
-.dialog .field .k{font-family:var(--ff-mono); font-size:16px; letter-spacing:0; text-transform:uppercase; color:var(--faint); margin-bottom:4px}
-.dialog .field .v{font-size:16px; line-height:24px}
-.dialog .close{
-  position:absolute; top:16px; right:16px; background:none; border:0; color:var(--dim);
-  width:auto; height:auto; font-family:var(--ff); font-size:16px; cursor:pointer; text-decoration:underline; text-underline-offset:3px;
+.dialog-cat{
+  font-family:var(--ff-mono); font-size:11.5px; text-transform:uppercase;
+  letter-spacing:0.06em; color:var(--dim);
 }
-.dialog .close:hover,.dialog .close:focus,.dialog .close:focus-visible{color:var(--mark); background:none; outline:none}
+.dialog h3{margin:6px 0 14px; font-size:21px; font-weight:650; letter-spacing:-0.015em}
+.dialog-close{
+  position:absolute; top:16px; right:16px; background:none; border:1px solid var(--line);
+  border-radius:6px; padding:3px 9px; font-size:12.5px; color:var(--dim); cursor:pointer;
+}
+.dialog-close:hover{color:var(--ink); border-color:var(--faint)}
+.dfield{margin:14px 0}
+.dfield-k{font-size:11.5px; text-transform:uppercase; letter-spacing:0.05em; color:var(--dim); margin-bottom:4px; font-weight:600}
+.dfield-v{font-size:14.5px; color:var(--soft); line-height:1.55}
+.dchips{display:flex; flex-wrap:wrap; gap:6px; margin-top:6px}
+.dchip{
+  background:var(--surface-2); border:1px solid var(--line); border-radius:6px;
+  padding:4px 9px; font-family:var(--ff-mono); font-size:12.5px; color:var(--accent); cursor:pointer;
+}
+.dchip:hover{border-color:var(--accent)}
+
+.search-hits{margin-top:12px; max-height:380px; overflow:auto}
+.shit{
+  display:block; width:100%; text-align:left; background:transparent;
+  border:0; border-top:1px solid var(--line); padding:10px 4px; cursor:pointer;
+}
+.shit:hover{background:var(--surface-2)}
+.shit-k{font-family:var(--ff-mono); font-size:11px; text-transform:uppercase; color:var(--dim)}
+.shit-t{font-size:14px; font-weight:550; color:var(--ink); margin-top:2px}
+.shit-s{font-size:13px; color:var(--dim); margin-top:2px}
 
 .toast{
-  position:fixed; bottom:18px; left:50%; transform:translateX(-50%) translateY(8px);
-  background:var(--paper); color:var(--ink); border:1px solid #d4ccbe; border-radius:0;
-  font-size:16px; padding:8px 12px; opacity:0; pointer-events:none; z-index:70;
+  position:fixed; bottom:20px; left:50%; transform:translateX(-50%) translateY(8px);
+  background:var(--ink); color:var(--bg); border-radius:999px;
+  font-size:13px; padding:7px 14px; opacity:0; pointer-events:none;
+  transition:opacity .18s, transform .18s; z-index:95;
 }
 .toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
 
-footer{padding:8px 32px 28px; color:var(--dim); font-size:16px; line-height:24px}
-footer p{margin:0 0 8px; max-width:68ch}
-footer a{color:var(--mark)}
+footer{padding:32px 0 48px; color:var(--dim); font-size:13px; line-height:1.6}
+footer p{margin:0 0 8px}
 
-@media (prefers-reduced-motion:reduce){
-  *{animation:none !important; transition:none !important}
-  html{scroll-behavior:auto}
-}
-@media (max-width:800px){
-  .sheet{margin:0; border:0; min-height:100vh}
-  .top{flex-direction:column; padding:18px 18px 0; align-items:flex-start}
-  .disclaimer{text-align:left}
-  .frame{grid-template-columns:1fr; padding:8px 18px 32px}
-  nav.bar{position:static; flex-direction:row; flex-wrap:wrap; gap:4px 14px; padding:8px 0 12px; border-bottom:1px solid var(--line)}
-  nav.bar a, nav.bar .find-btn{width:auto; display:inline}
-  main{padding:16px 0 0}
-  .lede h1{font-size:32px}
-  .sides,.drift,.layer{grid-template-columns:1fr}
-  .side{border-bottom:0; padding-bottom:8px}
+@media (max-width:680px){
+  html{scroll-padding-top:104px}
+  .wrap{padding:0 16px}
+  .topbar-in{
+    padding:10px 16px 0;
+    flex-wrap:wrap; row-gap:8px;
+  }
+  .topbar-actions{order:2}
+  .nav{
+    order:3; flex:0 0 100%;
+    overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch;
+    gap:16px; padding:6px 0 10px;
+    border-top:1px solid var(--line);
+  }
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{font-size:13.5px; padding:2px 0}
+  .search-trigger kbd{display:none}
+
+  .hero{padding:28px 0 24px}
+  .hero h1{font-size:26px}
+  .hero .lead{font-size:15px}
+  .hero-acts{flex-direction:column; align-items:stretch; gap:8px}
+  .hero-acts .btn-primary,.hero-acts .btn-link{justify-content:center; padding:10px 14px}
+
+  section{padding:28px 0}
+  .sec-head h2{font-size:19px}
+
+  .benefit-grid,.flow-steps,.fit-row,.row-btn,.model-row,.choice-grid,.drift-row{grid-template-columns:1fr; gap:8px}
+  .benefit{padding:14px 15px}
+  .flow-step{padding:12px 0 4px}
+  .fit-row{padding:14px}
+
+  .tabs{
+    display:flex; max-width:100%; overflow-x:auto; flex-wrap:nowrap;
+    scrollbar-width:none; -webkit-overflow-scrolling:touch;
+  }
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{white-space:nowrap; flex:none; padding:7px 12px}
+
+  .cmd-card{align-items:flex-start; padding:12px}
+  .cmd-text{font-size:13px}
+  .copy-btn{padding:6px 10px; font-size:12.5px}
+
+  .compare-bar{display:grid; grid-template-columns:1fr auto; gap:8px; padding:12px}
+  .compare-bar label{grid-column:1; grid-row:1}
+  .compare-bar .arrow{display:none}
+  .compare-bar #compare-to{grid-column:2; grid-row:1; text-align:right}
+  .compare-bar select{grid-column:1 / -1; grid-row:2; width:100%; font-size:16px; padding:8px 10px}
+  .compare-bar .compare-clear{grid-column:1 / -1; grid-row:3; margin-left:0; text-align:left; padding:2px 0}
+
+  .text-input{font-size:16px; padding:10px 12px}
+  .pills{gap:6px}
+  .pill{padding:6px 11px; font-size:13px}
+  .row-btn{padding:12px 2px}
+  .drift-row{gap:6px; padding:12px 0}
+  .drift-row .copy-btn{justify-self:start}
+  .more-row{flex-direction:column; align-items:stretch}
+  .more-row .btn-link{justify-content:center}
+
+  .overlay{padding:12px; align-items:flex-end}
+  .dialog{padding:20px 18px; border-radius:14px; max-height:560px}
 }
 </style>
 </head>
 <body>
-<a class="skip" href="#start">Skip to start</a>
-<div class="sheet">
-<header class="top">
-  <a class="brand" href="index.html">pstack explained</a>
-  <p class="disclaimer">Unofficial reading aid. Not affiliated with poteto, pstack, or Cursor. <a href="https://github.com/cursor/plugins/tree/main/pstack" target="_blank" rel="noopener">Upstream source</a></p>
+<a class="skip" href="#why">Skip to content</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">
+      <span>pstack explained</span>
+      <span class="ver-pill" id="latest-pill">v0.15.51</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#why">Why</a>
+      <a href="#start">Install</a>
+      <a href="#releases">Releases</a>
+      <a href="#reference">Reference</a>
+      <a href="changelog.html">Changelog</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="search-trigger" id="open-search" type="button" aria-label="Search">
+        <span>Search</span><kbd>/</kbd>
+      </button>
+      <button class="search-trigger" id="theme-toggle" type="button" aria-label="Toggle light mode" title="Toggle theme">☀</button>
+    </div>
+  </div>
 </header>
-<div class="frame">
-<nav class="bar" aria-label="On this page">
-  <button class="find-btn" id="findbtn" type="button" aria-expanded="false" aria-controls="findq">Search <kbd>/</kbd></button>
-  <a href="#start">Start</a>
-  <a href="#map">How it fits</a>
-  <a href="#now">What to type</a>
-  <a href="#choose">Which one</a>
-  <a href="#steer">If it drifts</a>
-  <a href="#routing">Try a task</a>
-  <a href="#playbooks">Playbooks</a>
-  <a href="#skills">Skills</a>
-  <a href="#principles">Principles</a>
-  <a href="#models">Models</a>
-  <a href="#guide">Guide</a>
-  <a href="agent-templates.html">Templates</a>
-  <a href="changelog.html">Changelog</a>
-</nav>
-<main>
-  <div class="lede">
-    <h1>Say the goal. pstack does the careful part.</h1>
-    <p class="deck">pstack is poteto’s set of engineering skills for coding agents, available in Cursor and through a Codex port. You describe a task. <code>/poteto-mode</code> matches a playbook and runs the skills as the steps fire. You steer by saying a principle name.</p>
-    <div class="ask">
-      <label for="findq">Search prompts, playbooks, skills, and principles</label>
-      <div class="findpop" id="findpop">
-        <input id="findq" type="search" placeholder="bug, /how, hillclimb" aria-label="Search the guide" autocomplete="off">
-        <div class="findhits" id="findhits" role="listbox"></div>
-      </div>
+
+<main class="wrap">
+  <div class="hero">
+    <p class="eyebrow">
+      <span class="dot" aria-hidden="true"></span>
+      <span id="hero-status">Latest upstream release: v0.15.51 · Dec 4, 2026</span>
+      <span>·</span>
+      <a href="https://github.com/cursor/plugins/tree/main/pstack" target="_blank" rel="noopener">cursor/plugins/pstack</a>
+    </p>
+    <h1>Less AI slop. Rigorous engineering on autopilot.</h1>
+    <p class="lead">
+      <strong>pstack</strong> is a free plugin by <a href="https://x.com/poteto" target="_blank" rel="noopener">poteto</a> (React core team, ex-Meta/Netflix, Cursor) that turns Cursor, Claude Code, or Codex into a disciplined engineering team. Describe your goal and how to verify it — pstack picks the recipe, runs multi-model checks, and proves the result works.
+    </p>
+    <div class="hero-acts">
+      <a class="btn-primary" href="#start">Install in 60 seconds</a>
+      <a class="btn-link" href="#releases">What’s new in each version ↓</a>
     </div>
   </div>
 
-<section id="start">
-  <div class="sh">
-    <h2>Start</h2>
-    <p class="lead">Choose your coding agent, install the skills, and give <code>poteto-mode</code> a task with a check that can pass or fail.</p>
-  </div>
-  <div class="steps">
-    <article class="step">
-      <h3>Install in Cursor</h3>
-      <p>Cursor confirms when it is installed.</p>
-      <div class="cmdrow">
-        <div class="cmdbox">/add-plugin pstack</div>
-        <button class="copy" type="button" data-copy="/add-plugin pstack">Copy</button>
+  <section id="why">
+    <div class="sec-head">
+      <h2>What pstack actually gives you</h2>
+      <p class="sec-sub">AI coding agents are fast, but left alone they guess instead of reproducing bugs, leave bloated diffs, and stop at “it compiles.” pstack fixes that.</p>
+    </div>
+
+    <div class="benefit-grid">
+      <article class="benefit">
+        <h3>Smaller, higher-quality code</h3>
+        <p>Deletes dead code before adding new code, reproduces bugs before fixing them, and verifies behavior on the real app — never trusting a build log alone.</p>
+      </article>
+      <article class="benefit">
+        <h3>Safe parallelism &amp; overnight runs</h3>
+        <p>Run multiple agents at once or leave work running while you sleep using isolated worktrees, decision logs (<code>/show-me-your-work</code>), and visual catch-ups (<code>/ketchup</code>).</p>
+      </article>
+      <article class="benefit">
+        <h3>Multi-model second opinions</h3>
+        <p>Pit frontier models against each other on the same brief (<code>/arena</code>) or send a skeptical multi-model panel to try to break your PR before humans review it (<code>/interrogate</code>).</p>
+      </article>
+      <article class="benefit">
+        <h3>One command, zero memorization</h3>
+        <p>Just type <code>/poteto-mode</code> with your goal. Ask <code>/poteto-help</code> anytime, steer mid-run with plain sentences, or draft your own <code>&lt;name&gt;-mode</code> with <code>/automate-me</code>.</p>
+      </article>
+    </div>
+
+    <div class="flow-steps">
+      <div class="flow-step">
+        <div class="flow-num">01 · YOU ASK</div>
+        <h3>State goal + finish check</h3>
+        <p>Type <code>/poteto-mode</code> plus what you want and how to prove it passed.</p>
       </div>
-    </article>
-    <article class="step">
-      <h3>Pick Cursor models</h3>
-      <p>Writes <code>~/.cursor/rules/pstack-models.mdc</code>. Start a new chat after it finishes.</p>
-      <div class="cmdrow">
-        <div class="cmdbox">/setup-pstack</div>
-        <button class="copy" type="button" data-copy="/setup-pstack">Copy</button>
+      <div class="flow-step">
+        <div class="flow-num">02 · PSTACK ROUTES</div>
+        <h3>Picks a playbook</h3>
+        <p>Matches 1 of 24 step-by-step recipes (Bug fix, Feature, Perf, Overnight, Babysit PR…).</p>
       </div>
-    </article>
-    <article class="step">
-      <h3>One real task</h3>
-      <p>Say the goal and how you will know it is done. This one routes to Feature.</p>
-      <div class="cmdrow">
-        <div class="cmdbox">/poteto-mode add a --json flag to this command. text output stays byte-identical. verify both.</div>
-        <button class="copy" type="button" data-copy="/poteto-mode add a --json flag to this command. text output stays byte-identical. verify both.">Copy</button>
+      <div class="flow-step">
+        <div class="flow-num">03 · RIGOR FIRES</div>
+        <h3>Skills &amp; 24 principles</h3>
+        <p>Calls focused skills (<code>/how</code>, <code>/architect</code>, <code>/tdd</code>, <code>/interrogate</code>) and verifies the real output.</p>
       </div>
-    </article>
-  </div>
-  <div class="sh">
-    <h3>Use pstack in Codex</h3>
-    <p class="lead">Install <a href="https://github.com/HustleCoding/pstack-codex">pstack-codex</a> in a terminal, then start a new Codex task.</p>
-  </div>
-  <div class="cmdrow">
-    <div class="cmdbox">git clone https://github.com/HustleCoding/pstack-codex.git &amp;&amp; cd pstack-codex &amp;&amp; ./scripts/install.sh</div>
-    <button class="copy" type="button" data-copy="git clone https://github.com/HustleCoding/pstack-codex.git &amp;&amp; cd pstack-codex &amp;&amp; ./scripts/install.sh">Copy</button>
-  </div>
-  <div class="cmdrow">
-    <div class="cmdbox">Use setup-pstack to configure Codex. Then use poteto-mode on this task.</div>
-    <button class="copy" type="button" data-copy="Use setup-pstack to configure Codex. Then use poteto-mode on this task.">Copy</button>
-  </div>
-  <div class="uses">
-    <div class="use"><strong>Reach for it</strong><span>A defect, a feature you can verify, a cited question, or work you will leave running.</span></div>
-    <div class="use"><strong>Skip it</strong><span>A one-line edit you already understand.</span></div>
-    <div class="use"><strong>Name a skill to override</strong><span>Use /how, /interrogate, or /bro when you want that move only.</span></div>
-  </div>
-</section>
+    </div>
 
-<section id="map">
-  <div class="sh">
-    <h2>How the pieces fit</h2>
-    <p class="lead">You talk in goals. pstack supplies the recipe, the moves, and the standing rules.</p>
-  </div>
-  <div class="layers">
-    <div class="layer"><div class="lk">playbooks</div><div><strong>A recipe for one kind of task</strong><p><code>/poteto-mode</code> copies the matched playbook into the todo list before any work starts. Twenty-three of them, plus a fallback when none fit.</p></div></div>
-    <div class="layer"><div class="lk">skills</div><div><strong>Named moves</strong><p><code>/how</code>, <code>/architect</code>, <code>/tdd</code>. The playbook calls them. Type one when you want that result without the full route.</p></div></div>
-    <div class="layer"><div class="lk">principles</div><div><strong>Standing rules</strong><p>Twenty-three rules in five families. You do not invoke them. You say their names to steer.</p></div></div>
-  </div>
-  <p class="flow"><span class="cmd-tok">/poteto-mode</span> matches a playbook, skills fire as steps, principles steer, and the reply names what it checked.</p>
-</section>
+    <div class="fit-row">
+      <div>
+        <strong>Reach for pstack when</strong>
+        You’re fixing a tricky bug, building a verifiable feature, investigating a codebase, reviewing a PR, or leaving an agent running overnight.
+      </div>
+      <div>
+        <strong>Skip it when</strong>
+        You already know the exact one-line edit to make. For extra cleanup tools (<code>/deslop</code>, <code>control-cli</code>, <code>control-ui</code>), pair it with <code>cursor-team-kit</code>.
+      </div>
+    </div>
+  </section>
 
-<section id="now">
-  <div class="sh">
-    <h2>What to type</h2>
-    <p class="lead">Pick the situation and copy the prompt. Swap in your own paths and finish condition.</p>
-  </div>
-  <div class="filters" id="nowfilters"></div>
-  <p class="pinned-label" id="pinnedlabel" hidden>Pinned in this browser</p>
-  <div class="nowgrid" id="pinned" hidden></div>
-  <div class="nowgrid" id="nowgrid"></div>
-</section>
+  <section id="start">
+    <div class="sec-head">
+      <h2>Install &amp; run in 60 seconds</h2>
+      <p class="sec-sub">Pick your coding agent. Run setup once to choose your models, then give <code>/poteto-mode</code> one real task.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Coding agent">
+      <button class="tab on" type="button" role="tab" aria-selected="true" data-agent="cursor">Cursor</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-agent="claude">Claude Code</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-agent="codex">Codex</button>
+    </div>
+    <div id="start-cursor" class="cmd-list">
+      <div class="cmd-card">
+        <div class="cmd-card-main">
+          <div class="cmd-step">1. Install plugin in Cursor chat</div>
+          <div class="cmd-text">/add-plugin pstack</div>
+        </div>
+        <button class="copy-btn" type="button" data-copy="/add-plugin pstack">Copy</button>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd-card-main">
+          <div class="cmd-step">2. Pick models &amp; reasoning budget (then start a new chat)</div>
+          <div class="cmd-text">/setup-pstack</div>
+        </div>
+        <button class="copy-btn" type="button" data-copy="/setup-pstack">Copy</button>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd-card-main">
+          <div class="cmd-step">3. Run your first real task (with a check)</div>
+          <div class="cmd-text">/poteto-mode add a --json flag to this command. text output stays byte-identical. verify both.</div>
+        </div>
+        <button class="copy-btn" type="button" data-copy="/poteto-mode add a --json flag to this command. text output stays byte-identical. verify both.">Copy</button>
+      </div>
+    </div>
+    <div id="start-claude" class="cmd-list" hidden>
+      <div class="cmd-card">
+        <div class="cmd-card-main">
+          <div class="cmd-step">1. Add Cursor's plugin marketplace</div>
+          <div class="cmd-text">/plugin marketplace add cursor/plugins</div>
+        </div>
+        <button class="copy-btn" type="button" data-copy="/plugin marketplace add cursor/plugins">Copy</button>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd-card-main">
+          <div class="cmd-step">2. Install pstack</div>
+          <div class="cmd-text">/plugin install pstack@cursor-plugins</div>
+        </div>
+        <button class="copy-btn" type="button" data-copy="/plugin install pstack@cursor-plugins">Copy</button>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd-card-main">
+          <div class="cmd-step">3. Configure models &amp; run (Claude Code prefixes commands with /pstack:)</div>
+          <div class="cmd-text">/pstack:setup-pstack</div>
+        </div>
+        <button class="copy-btn" type="button" data-copy="/pstack:setup-pstack">Copy</button>
+      </div>
+      <p class="start-note" style="margin-top:4px">
+        Tip: Claude Code leaves auto-update off for third-party marketplaces. Update manually anytime with <code>claude plugin update pstack@cursor-plugins</code> or enable auto-update inside <code>/plugin</code>.
+      </p>
+    </div>
+    <div id="start-codex" class="cmd-list" hidden>
+      <div class="cmd-card">
+        <div class="cmd-card-main">
+          <div class="cmd-step">1. Install the <a href="https://github.com/HustleCoding/pstack-codex" target="_blank" rel="noopener">pstack-codex</a> port</div>
+          <div class="cmd-text">git clone https://github.com/HustleCoding/pstack-codex.git &amp;&amp; cd pstack-codex &amp;&amp; ./scripts/install.sh</div>
+        </div>
+        <button class="copy-btn" type="button" data-copy="git clone https://github.com/HustleCoding/pstack-codex.git &amp;&amp; cd pstack-codex &amp;&amp; ./scripts/install.sh">Copy</button>
+      </div>
+      <div class="cmd-card">
+        <div class="cmd-card-main">
+          <div class="cmd-step">2. Configure &amp; run in a new Codex task</div>
+          <div class="cmd-text">Use setup-pstack to configure Codex. Then use poteto-mode on this task.</div>
+        </div>
+        <button class="copy-btn" type="button" data-copy="Use setup-pstack to configure Codex. Then use poteto-mode on this task.">Copy</button>
+      </div>
+    </div>
+    <p class="start-note">
+      Default models out of the box: <strong>Opus 5.5 (xhigh)</strong> for code and writing, and a 3-model review panel of <strong>Fable 5.2 / Opus 5.5 / Gemini 4 Neon (xhigh)</strong>. Re-run <code>/setup-pstack</code> after model updates to refresh old defaults.
+    </p>
+  </section>
 
-<section id="choose">
-  <div class="sh">
-    <h2>Which one</h2>
-    <p class="lead">Pairs people mix up. Open the side that matches the job.</p>
-  </div>
-  <div class="pairs" id="pairs"></div>
-</section>
+  <section id="releases">
+    <div class="sec-head">
+      <h2>What every new version does</h2>
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="view-toggle" role="group" aria-label="Release density">
+          <button class="on" type="button" data-density="detailed">Detailed</button>
+          <button type="button" data-density="compact">TL;DR</button>
+        </div>
+        <a class="sec-link" href="changelog.html" id="all-releases-link">All releases →</a>
+      </div>
+      <p class="sec-sub">Plain-English release notes with zero git jargon. Pick an older version below to see everything added since.</p>
+    </div>
 
-<section id="steer">
-  <div class="sh">
-    <h2>If it drifts</h2>
-    <p class="lead">One sentence redirects the run. Expect the reply to name the decision that sentence changed.</p>
-  </div>
-  <div class="drifts" id="drifts"></div>
-</section>
+    <div class="compare-bar">
+      <label for="compare-from">Updating from</label>
+      <select id="compare-from" aria-label="Compare from version"></select>
+      <span class="arrow">→</span>
+      <strong id="compare-to" style="font-family:var(--ff-mono);font-size:13px;color:var(--ink)">v0.15.51</strong>
+      <button class="compare-clear" id="compare-clear" type="button" hidden>Clear</button>
+    </div>
+    <div id="compare-output" hidden></div>
 
-<section id="routing">
-  <div class="sh">
-    <h2>Try a task</h2>
-    <p class="lead">Type a task and this page lights up a playbook. Keyword matching, not the real router.</p>
-  </div>
-  <label class="elbl" for="task">Describe a task</label>
-  <input id="task" type="text" autocomplete="off" spellcheck="false" placeholder="users get two notifications after a retry" aria-label="Describe a task">
-  <div class="examples">
-    <div class="elbl">Examples</div>
-    <div class="exchips" id="exchips"></div>
-  </div>
-  <div class="verdict" id="verdict" aria-live="polite"></div>
-</section>
+    <div class="pills" id="rel-filters" role="group" aria-label="Filter releases"></div>
+    <div class="releases" id="releases-list"></div>
 
-<section id="playbooks">
-  <div class="sh">
-    <h2>Playbooks</h2>
-    <p class="lead">A recipe for one kind of job. Open a row for when it applies and what to type.</p>
-  </div>
-  <label class="elbl" for="pbq">Find a playbook</label>
-  <input class="finder" id="pbq" type="search" placeholder="bug, overnight, pixel match" aria-label="Find a playbook">
-  <div class="filters" id="pbfilters"></div>
-  <div id="pbgrid"></div>
-</section>
+    <div class="more-row">
+      <span style="font-size:13px;color:var(--dim)" id="sync-note">Synced weekly from upstream cursor/plugins/pstack.</span>
+      <a class="btn-link" href="changelog.html">View all 64 versions →</a>
+    </div>
+  </section>
 
-<section id="skills">
-  <div class="sh">
-    <h2>Skills</h2>
-    <p class="lead">Individual moves. <code>/poteto-mode</code> runs most of them. Reach for one when you want that result only.</p>
-  </div>
-  <label class="elbl" for="skq">Find a skill</label>
-  <input class="finder" id="skq" type="search" placeholder="/how, decision log" aria-label="Find a skill">
-  <div class="filters" id="skfilters"></div>
-  <div id="skgrid"></div>
-</section>
+  <section id="router">
+    <div class="sec-head">
+      <h2>Try the playbook router</h2>
+      <p class="sec-sub">Describe a task to see which playbook <code>/poteto-mode</code> would pick (client-side keyword demo).</p>
+    </div>
+    <div class="input-row">
+      <input class="text-input" id="task" type="text" autocomplete="off" spellcheck="false" placeholder="users get two notifications after a retry" aria-label="Describe a task">
+    </div>
+    <div class="chip-row" id="exchips"></div>
+    <div id="verdict" aria-live="polite"></div>
+  </section>
 
-<section id="principles">
-  <div class="sh">
-    <h2>Principles</h2>
-    <p class="lead">Twenty-four rules. Say the name to redirect an agent mid-task.</p>
-  </div>
-  <div id="pstack"></div>
-</section>
+  <section id="reference">
+    <div class="sec-head">
+      <h2>Reference</h2>
+      <p class="sec-sub">Browse every skill, playbook, prompt recipe, principle, and model role. Click any item for details and a copyable prompt.</p>
+    </div>
 
-<section id="models">
-  <div class="sh">
-    <h2>Models per role</h2>
-    <p class="lead">Codex defaults in the port synced to upstream 0.15.46.</p>
-  </div>
-  <div class="mgrid" id="codex-models"></div>
-  <p class="models-note">Choose the parent model in Codex. <code>setup-pstack</code> configures child routes in <code>~/.codex/pstack/config.md</code>. Children inherit the parent model when overrides are unavailable. <a href="https://github.com/HustleCoding/pstack-codex/blob/main/config.example.md">Full Codex routes</a></p>
-  <h3>Cursor model roles</h3>
-  <div class="mgrid" id="mgrid"></div>
-  <p class="models-note">Run <code>/setup-pstack</code> to detect your models and write the rule. A role with no line keeps the skill default. <code>auto</code> and <code>inherit-parent</code> mean the parent chat model.</p>
-</section>
+    <div class="tabs" id="ref-tabs" role="tablist" aria-label="Reference sections">
+      <button class="tab on" type="button" role="tab" aria-selected="true" data-tab="skills">Skills</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-tab="playbooks">Playbooks</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-tab="prompts">Prompts &amp; Steering</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-tab="principles">Principles</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-tab="models">Models &amp; Guide</button>
+    </div>
 
-<section id="guide">
-  <div class="sh">
-    <h2>Official guide</h2>
-    <p class="lead">Ten short chapters. Read them in order the first time. <a href="https://github.com/cursor/plugins/blob/main/pstack/docs/guide/README.md" target="_blank" rel="noopener">Guide index</a></p>
-  </div>
-  <ol class="guide-list">
-    <li><a href="https://github.com/cursor/plugins/blob/main/pstack/docs/guide/01-setup.md" target="_blank" rel="noopener">Set up pstack</a><span>Install the plugin, choose models, and run your first task.</span></li>
-    <li><a href="https://github.com/cursor/plugins/blob/main/pstack/docs/guide/02-poteto-mode.md" target="_blank" rel="noopener">Route work through /poteto-mode</a><span>Write a goal that lets the front door choose the playbook.</span></li>
-    <li><a href="https://github.com/cursor/plugins/blob/main/pstack/docs/guide/03-understand.md" target="_blank" rel="noopener">Understand the code</a><span>Use /how, /why, /teach, and /recall before editing.</span></li>
-    <li><a href="https://github.com/cursor/plugins/blob/main/pstack/docs/guide/04-design.md" target="_blank" rel="noopener">Design before you write code</a><span>/architect, /arena, /swarm, and /interrogate.</span></li>
-    <li><a href="https://github.com/cursor/plugins/blob/main/pstack/docs/guide/05-build-and-clean.md" target="_blank" rel="noopener">Build and clean the change</a><span>Choose a build playbook, then keep the diff reviewable.</span></li>
-    <li><a href="https://github.com/cursor/plugins/blob/main/pstack/docs/guide/06-verify-and-ship.md" target="_blank" rel="noopener">Verify the result and open a PR</a><span>Prove behavior on the real app, then drive the PR to merged.</span></li>
-    <li><a href="https://github.com/cursor/plugins/blob/main/pstack/docs/guide/07-overnight.md" target="_blank" rel="noopener">Run work while you sleep</a><span>A checkable finish, an isolated worktree, and a decision log.</span></li>
-    <li><a href="https://github.com/cursor/plugins/blob/main/pstack/docs/guide/08-principles.md" target="_blank" rel="noopener">Steer with principle names</a><span>Use the principle names to redirect an agent mid-task.</span></li>
-    <li><a href="https://github.com/cursor/plugins/blob/main/pstack/docs/guide/09-make-it-yours.md" target="_blank" rel="noopener">Make it yours</a><span>A personal mode, a skill you author, and a test of its changes.</span></li>
-    <li><a href="https://github.com/cursor/plugins/blob/main/pstack/docs/guide/10-recipes-and-pitfalls.md" target="_blank" rel="noopener">Recipes and pitfalls</a><span>Prompts worth copying, and the mistakes that recur.</span></li>
-  </ol>
-  <p class="models-note">pstack also ships the <code>poteto-agent</code> and Comment Sicko subagents, plus a dormant <code>benny</code> Slack-issue automation pack. <code>/deslop</code>, <code>control-cli</code>, and <code>control-ui</code> live in the separate <code>cursor-team-kit</code> plugin.</p>
-</section>
+    <div id="panel-skills">
+      <div class="ref-toolbar">
+        <input class="text-input" id="skq" type="search" placeholder="Filter skills (e.g. /no-prose, /reframe, /statechart)…" aria-label="Filter skills">
+      </div>
+      <div class="pills" id="skfilters"></div>
+      <div id="skgrid"></div>
+    </div>
+
+    <div id="panel-playbooks" hidden>
+      <div class="ref-toolbar">
+        <input class="text-input" id="pbq" type="search" placeholder="Filter playbooks (e.g. bug, overnight, eval)…" aria-label="Filter playbooks">
+      </div>
+      <div class="pills" id="pbfilters"></div>
+      <div id="pbgrid"></div>
+    </div>
+
+    <div id="panel-prompts" hidden>
+      <div class="subhead">What to type</div>
+      <div class="pills" id="nowfilters"></div>
+      <div id="nowgrid"></div>
+
+      <div class="subhead">Which one? (lookalike pairs)</div>
+      <div id="pairs"></div>
+
+      <div class="subhead">If it drifts, say this</div>
+      <div id="drifts"></div>
+    </div>
+
+    <div id="panel-principles" hidden>
+      <div id="pstack"></div>
+    </div>
+
+    <div id="panel-models" hidden>
+      <div class="subhead">Cursor model roles</div>
+      <div id="mgrid"></div>
+      <p class="start-note">Run <code>/setup-pstack</code> to detect your available models and write <code>~/.cursor/rules/pstack-models.mdc</code>. Missing lines keep skill defaults.</p>
+
+      <div class="subhead">Codex port defaults</div>
+      <div id="codex-models"></div>
+      <p class="start-note">Choose the parent model in Codex. Child overrides live in <code>~/.codex/pstack/config.md</code>. <a href="https://github.com/HustleCoding/pstack-codex/blob/main/config.example.md" target="_blank" rel="noopener">Full Codex routes →</a></p>
+
+      <div class="subhead">Also bundled &amp; companion plugins</div>
+      <p class="start-note" style="margin-top:4px">
+        pstack also includes two specialized subagents (<code>poteto-agent</code> and <code>Comment Sicko</code>) and a dormant Cursor-only <code>benny</code> Slack bug-triage automation pack. Companion plugin <code>cursor-team-kit</code> adds <code>/deslop</code>, <code>control-cli</code>, and <code>control-ui</code>.
+      </p>
+
+      <div class="subhead">Official 10-chapter guide</div>
+      <ol class="guide-ol">
+        <li><span class="guide-num">01</span><div><a href="https://github.com/cursor/plugins/blob/main/pstack/docs/guide/01-setup.md" target="_blank" rel="noopener">Set up pstack</a><span>Install the plugin, choose models, and run your first task.</span></div></li>
+        <li><span class="guide-num">02</span><div><a href="https://github.com/cursor/plugins/blob/main/pstack/docs/guide/02-poteto-mode.md" target="_blank" rel="noopener">Route work through /poteto-mode</a><span>Write a goal that lets the front door choose the playbook.</span></div></li>
+        <li><span class="guide-num">03</span><div><a href="https://github.com/cursor/plugins/blob/main/pstack/docs/guide/03-understand.md" target="_blank" rel="noopener">Understand the code</a><span>Use /how, /why, /teach, and /recall before editing.</span></div></li>
+        <li><span class="guide-num">04</span><div><a href="https://github.com/cursor/plugins/blob/main/pstack/docs/guide/04-design.md" target="_blank" rel="noopener">Design before you write code</a><span>/architect, /arena, /swarm, and /interrogate.</span></div></li>
+        <li><span class="guide-num">05</span><div><a href="https://github.com/cursor/plugins/blob/main/pstack/docs/guide/05-build-and-clean.md" target="_blank" rel="noopener">Build and clean the change</a><span>Choose a build playbook, then keep the diff reviewable.</span></div></li>
+        <li><span class="guide-num">06</span><div><a href="https://github.com/cursor/plugins/blob/main/pstack/docs/guide/06-verify-and-ship.md" target="_blank" rel="noopener">Verify the result and open a PR</a><span>Prove behavior on the real app, then drive the PR to merged.</span></div></li>
+        <li><span class="guide-num">07</span><div><a href="https://github.com/cursor/plugins/blob/main/pstack/docs/guide/07-overnight.md" target="_blank" rel="noopener">Run work while you sleep</a><span>A checkable finish, an isolated worktree, and a decision log.</span></div></li>
+        <li><span class="guide-num">08</span><div><a href="https://github.com/cursor/plugins/blob/main/pstack/docs/guide/08-principles.md" target="_blank" rel="noopener">Steer with principle names</a><span>Use the principle names to redirect an agent mid-task.</span></div></li>
+        <li><span class="guide-num">09</span><div><a href="https://github.com/cursor/plugins/blob/main/pstack/docs/guide/09-make-it-yours.md" target="_blank" rel="noopener">Make it yours</a><span>A personal mode, a skill you author, /no-prose, and a test of its changes.</span></div></li>
+        <li><span class="guide-num">10</span><div><a href="https://github.com/cursor/plugins/blob/main/pstack/docs/guide/10-recipes-and-pitfalls.md" target="_blank" rel="noopener">Recipes and pitfalls</a><span>Prompts worth copying, and the mistakes that recur.</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <footer>
+    <p>Unofficial reading aid for <a href="https://github.com/cursor/plugins/tree/main/pstack" target="_blank" rel="noopener">pstack</a> by <a href="https://x.com/poteto" target="_blank" rel="noopener">poteto</a>. Not affiliated with poteto, pstack, or Cursor.</p>
+    <p>Source: <a href="https://github.com/HustleCoding/pstack-explained" target="_blank" rel="noopener">HustleCoding/pstack-explained</a> · <a href="changelog.html">Changelog</a> · <a href="changelog.md">changelog.md</a> · <a href="llms.txt">llms.txt</a> · <a href="llms-full.txt">llms-full.txt</a></p>
+  </footer>
 </main>
-</div>
-<footer>
-  <p>pstack is <a href="https://x.com/poteto" target="_blank" rel="noopener">poteto's</a> set of engineering skills for coding agents, installed with <code>/add-plugin pstack</code>. This page is an unofficial reading aid and is not affiliated with poteto, pstack, or Cursor.</p>
-  <p>Source: <a href="https://github.com/HustleCoding/pstack-explained" target="_blank" rel="noopener">HustleCoding/pstack-explained</a>. Agent-readable context: <a href="llms.txt">llms.txt</a> and <a href="llms-full.txt">llms-full.txt</a>.</p>
-  <p>Type: <a href="https://int10h.org/oldschool-pc-fonts/" target="_blank" rel="noopener">PxPlus IBM VGA 8x16</a> by VileR, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p>
-</footer>
-</div>
 
+<!-- Detail modal -->
 <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="dtitle">
   <div class="dialog">
-    <button class="close" id="close" aria-label="Close">Close</button>
-    <div class="cat" id="dcat"></div>
+    <button class="dialog-close" id="close" type="button" aria-label="Close">Esc</button>
+    <div class="dialog-cat" id="dcat"></div>
     <h3 id="dtitle"></h3>
     <div id="dbody"></div>
   </div>
 </div>
+
+<!-- Global quick search modal -->
+<div class="overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search pstack explained">
+  <div class="dialog">
+    <button class="dialog-close" id="search-close" type="button" aria-label="Close">Esc</button>
+    <div class="dialog-cat">Quick Search</div>
+    <div style="margin-top:10px">
+      <input class="text-input" id="findq" type="search" placeholder="Search versions, skills, playbooks, principles…" autocomplete="off">
+    </div>
+    <div class="search-hits" id="findhits"></div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
+/* RELEASES_DATA_START */
+const RELEASES_META = {"latestVersion": "0.15.51", "lastUpdatedAt": "2026-12-17T08:30:25+00:00", "totalReleases": 64};
+const RELEASES = [{"version": "0.15.51", "date": "2026-12-04", "headline": "New /no-prose skill to cut bloated agent docs + stronger skill tests", "summary": "Helps you trim long instruction files (like AGENTS.md or rules) by turning enforceable rules into real code, types, lints, or tests — and deleting leftover text that doesn't actually improve agent behavior.", "tags": ["New skill", "Playbooks"], "newSkills": ["/no-prose"], "tryPrompt": "/no-prose", "bullets": ["New /no-prose skill: scans your agent instructions, moves rules into automated checks where possible, and cuts dead text.", "Upgraded Eval playbook: compares before/after skill changes fairly with control tasks and real automated checks before asking an AI judge.", "Added /no-prose to /poteto-help and added the missing /reframe prompt recipe."], "commits": [{"sha": "aa9d1df", "title": "feat(pstack): add /no-prose skill, eval playbook controls, and /reframe recipe (#1422)", "url": "https://github.com/cursor/plugins/commit/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb"}]}, {"version": "0.15.50", "date": "2026-11-30", "headline": "Cleaner, shorter /statechart instructions", "summary": "Trimmed extra wording from /statechart so agents run visual state checks faster and use fewer tokens.", "tags": ["Verification", "Polish"], "newSkills": [], "tryPrompt": "/statechart", "bullets": ["Shortened /statechart instructions while keeping the exact same capabilities."], "commits": [{"sha": "eb55343", "title": "docs(pstack): tighten statechart skill prose (#1389)", "url": "https://github.com/cursor/plugins/commit/eb55343ae3a4756eb49fee9367d1e870992414b4"}]}, {"version": "0.15.49", "date": "2026-11-29", "headline": "Mathematical proofs (Lean 4) added to /statechart", "summary": "/statechart can now compile formal Lean 4 proofs in addition to drawing state diagrams — useful when you want hard mathematical proof that a tricky flow cannot break.", "tags": ["Verification"], "newSkills": [], "tryPrompt": "/statechart", "bullets": ["Added Lean 4 proof compilation directly inside /statechart.", "Lets high-stakes workflows verify critical rules with real proofs instead of only sample tests."], "commits": [{"sha": "4d5593e", "title": "feat(pstack): add Lean 4 proof compilation to /statechart (#1366)", "url": "https://github.com/cursor/plugins/commit/4d5593ed7f5d978ab643800443aad3d8c131d289"}]}, {"version": "0.15.48", "date": "2026-11-24", "headline": "/reframe handles vague ideas better", "summary": "When your rough description could mean two or three different engineering problems, /reframe now lists the options and explains how to tell them apart before teaching you the right vocabulary.", "tags": ["Update"], "newSkills": [], "tryPrompt": "/reframe", "bullets": ["Lists 2–3 possible problem shapes when a prompt is ambiguous, with the exact name and clue for each.", "Picks the most likely one, explains why, and rewrites your brief with expert terms."], "commits": [{"sha": "9e278fe", "title": "feat(pstack): have /reframe list the problems a vague description could be (#1326)", "url": "https://github.com/cursor/plugins/commit/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc"}]}, {"version": "0.15.47", "date": "2026-11-23", "headline": "New /reframe skill — learn the expert words for what you're building", "summary": "Describe your idea in plain everyday language and /reframe tells you the real technical terms, similar solved problems from other fields, and blind spots — then rewrites your prompt so agents build much better solutions.", "tags": ["New skill"], "newSkills": ["/reframe"], "tryPrompt": "/reframe", "bullets": ["Gives you 8–12 high-leverage technical terms based on your actual code and description.", "Points out 2–3 neighboring domains that already solved the same pattern and rewrites your prompt using them."], "commits": [{"sha": "2dd5c0c", "title": "feat(pstack): add /reframe to learn the expert words for what you're building (#1324)", "url": "https://github.com/cursor/plugins/commit/2dd5c0ccc5b207dc23a69759871a35954082cbf7"}]}, {"version": "0.15.46", "date": "2026-11-19", "headline": "Windows fix for /statechart", "summary": "Fixed /statechart so it works cleanly on native Windows without needing Unix shells or breaking on Windows line endings.", "tags": ["Verification", "Fix"], "newSkills": [], "tryPrompt": "", "bullets": ["Removed Unix /bin/sh dependency so process cleanup works natively on Windows.", "Fixed Windows line-ending parsing so broken rules are never silently skipped."], "commits": [{"sha": "0b46ec3", "title": "fix(pstack): run /statechart on native Windows and read TLC's \\r\\n line ends (#1292)", "url": "https://github.com/cursor/plugins/commit/0b46ec399d55f2829e88822998f53b84944837d3"}]}, {"version": "0.15.45", "date": "2026-11-19", "headline": "Higher reasoning effort for Gemini in review panels", "summary": "Multi-model reviews (/arena, /interrogate, /poteto-mode) now run the Gemini reviewer at higher reasoning effort (gemini-4-neon-xhigh) by default.", "tags": ["Models"], "newSkills": [], "tryPrompt": "/setup-pstack", "bullets": ["Upgraded the default Gemini panel model from high to xhigh effort.", "Re-running /setup-pstack automatically updates older saved Gemini defaults."], "commits": [{"sha": "dd24b67", "title": "chore(pstack): run the Gemini panel seat at gemini-4-neon-xhigh (#1284)", "url": "https://github.com/cursor/plugins/commit/dd24b6707267cd89c6621c4efc6fa91a1d0666ec"}]}, {"version": "0.15.44", "date": "2026-11-19", "headline": "Switched Gemini review seat to Gemini 4 Neon", "summary": "Multi-model panels now use Gemini 4 Neon as the default Gemini model.", "tags": ["Models"], "newSkills": [], "tryPrompt": "/setup-pstack", "bullets": ["Updated /arena, /poteto-mode, and /setup-pstack to default the Gemini seat to Gemini 4 Neon."], "commits": [{"sha": "e58dd04", "title": "chore(pstack): route the Gemini seat to Gemini 4 Neon (#1283)", "url": "https://github.com/cursor/plugins/commit/e58dd043600587dbaf58ba315e7f2b38373eeb43"}]}, {"version": "0.15.43", "date": "2026-11-16", "headline": "Faster skills, unified worker rules, and Opus-first model defaults", "summary": "A big cleanup that saves tokens and improves consistency: 14 principle skills were shortened, subagent worker rules were unified, and default model routing moved to Opus-first (capped at xhigh effort).", "tags": ["Models", "Playbooks", "Polish"], "newSkills": [], "tryPrompt": "/setup-pstack", "bullets": ["Shortened 14 principle skills plus /unslop and /technical-writing without losing any checks.", "Unified background subagent instructions into one worker.md guide.", "Switched default routing to Opus-first capped at xhigh so costs and latency stay predictable."], "commits": [{"sha": "2f87c85", "title": "feat(pstack): shorter skill texts, worker.md, and Opus-first routing capped at xhigh (#1249)", "url": "https://github.com/cursor/plugins/commit/2f87c854fe3e2fcda44ca86b46ede35aad3c46b7"}]}, {"version": "0.15.42", "date": "2026-11-15", "headline": "Simpler /how & /why, updated model defaults, and prototype-first /sharpen", "summary": "Streamlined /how and /why into simpler single-file skills, refreshed model defaults, and taught /sharpen to make agents test choices with quick prototypes instead of asking you unnecessary questions.", "tags": ["Models", "Playbooks", "Verification"], "newSkills": [], "tryPrompt": "", "bullets": ["Simplified /how and /why into single-file skills for faster answers.", "/sharpen now nudges agents to prototype uncertain choices and recommend the best option.", "Added clearer line-and-column error messages in /statechart when a model file has a syntax error."], "commits": [{"sha": "bf0c7cd", "title": "feat(pstack): new default models, one-file why and how, statechart fixes, sharpen and reflect text (#1236)", "url": "https://github.com/cursor/plugins/commit/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7"}]}, {"version": "0.15.36", "date": "2026-10-27", "headline": "Simpler multi-PR Orchestrate (no external scripts needed)", "summary": "Removed the custom orchestration shell scripts — the Orchestrate playbook now coordinates multi-PR projects directly using the agent's built-in tools.", "tags": ["Playbooks"], "newSkills": [], "tryPrompt": "", "bullets": ["Deleted custom orchestration scripts in favor of native subagents and project tracking.", "Much easier to set up and less fragile on long multi-day projects."], "commits": [{"sha": "c742dd6", "title": "feat(pstack): make Orchestrate agentic and delete the orch scripts (#1043)", "url": "https://github.com/cursor/plugins/commit/c742dd61706fbacc1b95f1a20b7b988cf096ce6c"}]}, {"version": "0.15.35", "date": "2026-10-27", "headline": "Agents now restate your goal upfront and carry it to the PR", "summary": "/poteto-mode now echoes your goal in its first message, subagent briefs, PR descriptions, and final report so long runs never lose sight of what you actually asked for.", "tags": ["Playbooks"], "newSkills": [], "tryPrompt": "", "bullets": ["Goal restatement across opening messages, delegated tasks, PRs, and final summaries.", "Smoother mid-run steering and resuming of background tasks."], "commits": [{"sha": "ab1f702", "title": "feat(pstack): port recent skill updates (#986)", "url": "https://github.com/cursor/plugins/commit/ab1f702ce8e8b6557edb56b09f52cde8bfb83f17"}, {"sha": "519d36a", "title": "test(pstack): wait for the reap in the statechart SIGKILL view test (#981)", "url": "https://github.com/cursor/plugins/commit/519d36aa98955bf680db01bcde5fdfba686dc901"}]}, {"version": "0.15.34", "date": "2026-10-27", "headline": "Clearer bug traces in /statechart", "summary": "Kept full action names in /statechart failure traces so you can immediately see which exact step broke a rule.", "tags": ["Verification", "Fix"], "newSkills": [], "tryPrompt": "", "bullets": ["Preserved full qualified action names in counterexample traces."], "commits": [{"sha": "164ced1", "title": "chore(pstack): bump to 0.15.34 (#983)", "url": "https://github.com/cursor/plugins/commit/164ced10fa576ddf91e1f03b4fa9d1183c8272fe"}, {"sha": "740d2c0", "title": "fix(pstack): keep qualified action names in property traces (#982)", "url": "https://github.com/cursor/plugins/commit/740d2c0786246cafac41906198f656b135194d3b"}]}, {"version": "0.15.33", "date": "2026-10-27", "headline": "Faster /statechart + 8 reliability fixes across swarm, PR watching, and /reflect", "summary": "Ported the /statechart compiler and fixed several real-world rough edges when running parallel swarms, watching PRs, cleaning worktrees, or saving lessons with /reflect.", "tags": ["Verification", "Fix"], "newSkills": [], "tryPrompt": "", "bullets": ["Ported the /statechart compiler for faster diagram generation.", "Fixed /reflect so saved edits always go to your repo instead of the read-only plugin cache.", "Fixed PR watching for forks/timeouts, /swarm step numbering, and Linux disk-audit dates."], "commits": [{"sha": "7c7bde7", "title": "chore(pstack): bump to 0.15.33 (#978)", "url": "https://github.com/cursor/plugins/commit/7c7bde7033df2a83a23294571ef12c51cf560217"}, {"sha": "34b1b7c", "title": "feat(pstack): port the statechart compiler (#977)", "url": "https://github.com/cursor/plugins/commit/34b1b7c96f09f81a21a6c78f65b7833f7dcb5b24"}, {"sha": "e73df47", "title": "fix(pstack): renumber swarm's Phase A and fix its dangling table reference (#807)", "url": "https://github.com/cursor/plugins/commit/e73df471cd4bd918367e99f3dd9c51bd53ddf5f0"}, {"sha": "a0b0ad9", "title": "docs(pstack): note Claude Code auto-update is off for third-party marketplaces (#806)", "url": "https://github.com/cursor/plugins/commit/a0b0ad99fc11efee2b18b50c33dc94abad4fd51e"}, {"sha": "f83fbe6", "title": "fix(pstack): read transcript mtimes with GNU stat and date in worktree-audit (#805)", "url": "https://github.com/cursor/plugins/commit/f83fbe695ee14badf3ac128d3718f9fb71a3a3f9"}, {"sha": "3c596e7", "title": "fix(orch): prefer active PR over branch history (#804)", "url": "https://github.com/cursor/plugins/commit/3c596e701b5ca3d213e072464eec36baf0dee3e7"}, {"sha": "86c2448", "title": "fix(pstack): recognize matching inline code delimiters (#803)", "url": "https://github.com/cursor/plugins/commit/86c2448db179ad2f9193aecea549e664c5905895"}, {"sha": "fe096ef", "title": "fix(watch-pr): cap polling sleeps at the deadline (#802)", "url": "https://github.com/cursor/plugins/commit/fe096ef31c94c30997207ffb6e30c51f15a34f16"}, {"sha": "96dec8e", "title": "fix(watch-pr): distinguish fork heads during stack discovery (#801)", "url": "https://github.com/cursor/plugins/commit/96dec8ee58deb7b388fa080fbceaba4460a7c9dd"}, {"sha": "7054003", "title": "fix(pstack): route reflect edits out of the plugin cache (#800)", "url": "https://github.com/cursor/plugins/commit/7054003c3723e82d099fb7620e3bc8d7d63eebc6"}]}, {"version": "0.15.32", "date": "2026-10-23", "headline": "New /ketchup-video skill for quick video recaps", "summary": "Turn the screenshots and artifacts from a long agent run into a short subtitled recap video so you can review visual work in seconds.", "tags": ["New skill", "Verification"], "newSkills": ["/ketchup-video"], "tryPrompt": "/ketchup-video", "bullets": ["Added /ketchup-video to stitch agent screenshots into a short subtitled video update.", "Project verification skills now inspect formal model checks through /statechart."], "commits": [{"sha": "b1a1298", "title": "chore(pstack): bump to 0.15.32 (#798)", "url": "https://github.com/cursor/plugins/commit/b1a129891c49f6b84d0613477f5d021a0782b5e0"}, {"sha": "3c0fdb4", "title": "feat(pstack): add the ketchup-video skill (#797)", "url": "https://github.com/cursor/plugins/commit/3c0fdb4e76293ebcdaed16f0d096c788bd3b49b2"}, {"sha": "00d5dec", "title": "feat(pstack): tell generated verify skills to read each model-check result with /statechart (#794)", "url": "https://github.com/cursor/plugins/commit/00d5decc6f05669044fd092dec73da9ef6f7eec0"}]}, {"version": "0.15.31", "date": "2026-10-23", "headline": "Upgraded diagram renderer & 6 fixes for /statechart", "summary": "Switched /statechart to an improved diagram renderer and fixed six stability bugs.", "tags": ["Verification", "Fix"], "newSkills": [], "tryPrompt": "", "bullets": ["Added an upgraded diagram renderer for cleaner statecharts.", "Fixed six edge-case bugs and cleaned up internal helper code."], "commits": [{"sha": "642289e", "title": "chore(pstack): bump to 0.15.31 (#792)", "url": "https://github.com/cursor/plugins/commit/642289e6b1eb01c25b02ea041dccaf7b5864e131"}, {"sha": "076f4b2", "title": "feat(pstack): bring the statechart skill up to date, with the Pele renderer (#791)", "url": "https://github.com/cursor/plugins/commit/076f4b2f57844ff9eb4ada914d4763884d40146e"}, {"sha": "4ec7ffa", "title": "refactor(pstack): delete statechart comments that repeat the code, and rename helpers (#779)", "url": "https://github.com/cursor/plugins/commit/4ec7ffa173eaa70d3d9467a627baf0954645a353"}, {"sha": "7698375", "title": "fix(pstack): bring the statechart skill up to date with six fixes (#776)", "url": "https://github.com/cursor/plugins/commit/7698375f92a729f8bb89d113c633dce9ff9dc6db"}]}, {"version": "0.15.30", "date": "2026-10-22", "headline": "New /statechart skill — visualize complex flows and spot edge-case bugs", "summary": "Draws a clear visual state diagram of your app's logic from a formal model and automatically highlights the shortest sequence of events that breaks your rules.", "tags": ["New skill", "Verification"], "newSkills": ["/statechart"], "tryPrompt": "/statechart", "bullets": ["Added /statechart to check complex state logic and render Mermaid diagrams of valid states and failing paths."], "commits": [{"sha": "eb4db2b", "title": "feat(pstack): add the statechart skill to draw TLA+ models as charts (#741)", "url": "https://github.com/cursor/plugins/commit/eb4db2b55b2b7dec3d9282754cddf0a56bf4ff10"}]}, {"version": "0.15.29", "date": "2026-10-20", "headline": "/sharpen now strictly returns your improved prompt", "summary": "Fixed /sharpen so it only hands back a clearer, stronger prompt for you to review — without jumping ahead and starting the coding task on its own.", "tags": ["Fix"], "newSkills": [], "tryPrompt": "/sharpen", "bullets": ["Ensured /sharpen returns only the rewritten prompt and leaves open choices for you."], "commits": [{"sha": "88d4751", "title": "pstack: restore /sharpen to the original prompt, return only the rewrite (#729)", "url": "https://github.com/cursor/plugins/commit/88d47514b82e7c44f00f2b2a72ff6dd12158038c"}]}, {"version": "0.15.28", "date": "2026-10-19", "headline": "New /maintain-formal-verification-skill + simpler defaults", "summary": "Completed the formal verification toolkit: keeps your formal checks up to date as your code changes, uses TLA+ as the default checker, and offers setup right inside /setup-pstack.", "tags": ["New skill", "Verification"], "newSkills": ["/maintain-formal-verification-skill"], "tryPrompt": "/maintain-formal-verification-skill", "bullets": ["Added /maintain-formal-verification-skill to keep formal models synced with code edits.", "Added a safe fallback when no formal verification tool is installed locally."], "commits": [{"sha": "d457567", "title": "chore(pstack): bump to 0.15.28, sync guide with create-formal-verification-skill (#724)", "url": "https://github.com/cursor/plugins/commit/d457567332aa6989e753ea289f30ea2bfbc80bc0"}, {"sha": "7b353f7", "title": "pstack: add maintain-formal-verification-skill (#716)", "url": "https://github.com/cursor/plugins/commit/7b353f78f6ec193bdbe48ed8059444eb09b6878e"}, {"sha": "6b78e9f", "title": "fix(pstack): add TLA+ default and no-verifier fallback to create-formal-verification-skill (#721)", "url": "https://github.com/cursor/plugins/commit/6b78e9f4e46c75d1697d837e51f07c2692e60b24"}, {"sha": "f9be7aa", "title": "pstack: offer formal verification in setup, sync help and guide (#715)", "url": "https://github.com/cursor/plugins/commit/f9be7aa00c2b2bf4b13562143a6918445e06b99d"}]}, {"version": "0.15.27", "date": "2026-10-18", "headline": "Fixed /sharpen output behavior", "summary": "Removed an overly strict rule that prevented /sharpen from outputting the rewritten prompt cleanly.", "tags": ["Fix"], "newSkills": [], "tryPrompt": "", "bullets": ["Fixed /sharpen so it always shows the full improved prompt."], "commits": [{"sha": "0148b78", "title": "chore(pstack): bump to 0.15.27 (#713)", "url": "https://github.com/cursor/plugins/commit/0148b78c56c72a1b8412055913c79f767095b217"}, {"sha": "75fabac", "title": "pstack: drop the rewritten-prompt ban from sharpen (#712)", "url": "https://github.com/cursor/plugins/commit/75fabace38ce507ee044546eaca64167c8c1e21b"}]}, {"version": "0.15.26", "date": "2026-10-18", "headline": "Official Claude Code support + /create-formal-verification-skill", "summary": "You can now install pstack directly in Claude Code! Also added a skill that builds formal checks for tricky race conditions normal tests miss, and improved /ketchup so it never hides waiting decisions.", "tags": ["New skill", "Verification"], "newSkills": ["/create-formal-verification-skill"], "tryPrompt": "/create-formal-verification-skill", "bullets": ["Added official Claude Code installation support via Cursor's plugin marketplace.", "Added /create-formal-verification-skill to catch subtle concurrency and ordering bugs.", "Guaranteed /ketchup lists every pending decision without cutting items short."], "commits": [{"sha": "0b8e952", "title": "chore(pstack): bump to 0.15.26 (#710)", "url": "https://github.com/cursor/plugins/commit/0b8e952052d482ee6de06deebf14d590d77b1b34"}, {"sha": "4382e68", "title": "feat(pstack): add /create-formal-verification-skill (#709)", "url": "https://github.com/cursor/plugins/commit/4382e687a50b8d2c5ce4d141d001186589cff8d5"}, {"sha": "bc14437", "title": "fix(pstack): say outright that ketchup never cuts items to stay under a word count (#708)", "url": "https://github.com/cursor/plugins/commit/bc1443790cc980d0ea857663260a831299884508"}, {"sha": "16541c6", "title": "fix(pstack): list every waiting item so each ketchup call is decidable (#692)", "url": "https://github.com/cursor/plugins/commit/16541c6bc1ed6c8d808b2f78a33364003e82b967"}, {"sha": "019a6a2", "title": "pstack: refresh the docs and add a docs-vs-tree check (#704)", "url": "https://github.com/cursor/plugins/commit/019a6a20592c10bf92869e5740368f578a9997fd"}, {"sha": "1b80080", "title": "fix(pstack): close three gaps in the Claude Code plugin (#705)", "url": "https://github.com/cursor/plugins/commit/1b800800583ee8ff7f2676caf7a5cb7f0804be85"}, {"sha": "a968159", "title": "fix(pstack): name every skill after its folder (#702)", "url": "https://github.com/cursor/plugins/commit/a968159326d1fc6b7d483491ec5c457986a20af2"}, {"sha": "0317eb8", "title": "fix(pstack): make a brand with a type guard, not as (#700)", "url": "https://github.com/cursor/plugins/commit/0317eb8b858c991c57721358daaee19dbe8c814d"}, {"sha": "182f2ce", "title": "feat(pstack): install pstack in Claude Code from a generated tree (#637)", "url": "https://github.com/cursor/plugins/commit/182f2ce414e83224915c190d2f63239c1608d0a5"}, {"sha": "99743e9", "title": "refactor(pstack): cut marginal sections from four skills (#634)", "url": "https://github.com/cursor/plugins/commit/99743e9c151c8537cbbf1f98bb38f34ef3368453"}, {"sha": "e5136d8", "title": "pstack: restate four overspecified principles as reasoning, not rules (#633)", "url": "https://github.com/cursor/plugins/commit/e5136d82418d2db3165ea1050d17577cd618cc05"}]}, {"version": "0.15.25", "date": "2026-10-14", "headline": "Screenshots, videos, and diagrams inside /ketchup", "summary": "Instead of walls of text, /ketchup now shows you what changed using real screenshots, short clips, and diagrams.", "tags": ["Update"], "newSkills": [], "tryPrompt": "/ketchup", "bullets": ["Upgraded /ketchup summaries to lead with visual proof of changes."], "commits": [{"sha": "6ce45c5", "title": "chore(pstack): bump to 0.15.25 (#614)", "url": "https://github.com/cursor/plugins/commit/6ce45c59b9301a638c1fe1a7b8dc2a82b650898f"}, {"sha": "afd51cf", "title": "feat(pstack): have /ketchup explain changes with screenshots, videos, and diagrams (#628)", "url": "https://github.com/cursor/plugins/commit/afd51cf66a3100a95f878d6c4b93a01f6508e3b0"}]}, {"version": "0.15.24", "date": "2026-10-14", "headline": "New /sharpen skill + smarter model effort per task", "summary": "Added /sharpen to turn a rough idea into a crisp, verifiable prompt before running an agent, wired /ketchup into autopilot loops, and matched subagent effort to each job's difficulty.", "tags": ["New skill", "Playbooks", "Models"], "newSkills": ["/sharpen"], "tryPrompt": "/sharpen", "bullets": ["Added /sharpen to upgrade your task prompt with clear finish checks before spending agent tokens.", "Autopilot runs now catch you up automatically using /ketchup.", "Matched subagent thinking effort to task difficulty and removed the hard Graphite requirement from Orchestrate."], "commits": [{"sha": "1e5c90a", "title": "chore(pstack): bump to 0.15.24 (#617)", "url": "https://github.com/cursor/plugins/commit/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8"}, {"sha": "79afd75", "title": "feat(pstack): add /sharpen (#615)", "url": "https://github.com/cursor/plugins/commit/79afd75d5bd51383fbb526b72f36db03180b8301"}, {"sha": "8043881", "title": "pstack: autopilot loops catch the operator up with /ketchup (#616)", "url": "https://github.com/cursor/plugins/commit/8043881e5cbb962f8948d1a1f8f8e28089d67c9a"}, {"sha": "ce649c0", "title": "feat(pstack): match subagent effort to the job, drop Graphite from orchestrate, and cut playbooks to principles (#613)", "url": "https://github.com/cursor/plugins/commit/ce649c03ac3b75b6ae80cbd15b7e2c536caedb5a"}, {"sha": "c86f349", "title": "refactor(pstack): make /ketchup read like /bro in 150 words (#609)", "url": "https://github.com/cursor/plugins/commit/c86f349b102feb91f1966f8a6a60882a4e601b50"}, {"sha": "7d8d909", "title": "feat(pstack): add /in-your-own-words to play back the goal before work (#602)", "url": "https://github.com/cursor/plugins/commit/7d8d9091e59a1fe9600bb317a1b7f69a31daa349"}, {"sha": "b93e811", "title": "fix(pstack): let poteto-agent find poteto-mode, drop ignored frontmatter, document the / menu (#597)", "url": "https://github.com/cursor/plugins/commit/b93e8117880f695bc49ef7b1ef72c09bfcc7c1de"}]}, {"version": "0.15.23", "date": "2026-10-13", "headline": "Clearer goal check in /in-your-own-words", "summary": "Focused /in-your-own-words strictly on restating your goals and the core problem so misunderstandings get caught immediately.", "tags": ["Polish"], "newSkills": [], "tryPrompt": "/in-your-own-words", "bullets": ["Refined /in-your-own-words around your goals and the problem you're trying to solve."], "commits": [{"sha": "dbf4981", "title": "refactor(pstack): reword /in-your-own-words around goals and the problem (#606)", "url": "https://github.com/cursor/plugins/commit/dbf49813a39c1a5389c5e28cb8e4c1c2379e2454"}]}, {"version": "0.15.22", "date": "2026-10-13", "headline": "New /in-your-own-words skill + always-on debug signals", "summary": "Ask the agent to explain your goal back to you before writing code, and after hard debugging sessions pstack now suggests a cheap automated check so the same bug stays caught.", "tags": ["New skill", "Update"], "newSkills": ["/in-your-own-words"], "tryPrompt": "/in-your-own-words", "bullets": ["Added /in-your-own-words to confirm the agent understood your goal before touching code.", "After deep bug hunts, pstack proposes a lightweight check to catch future regressions.", "Shortened /ketchup replies and grounded them in visuals."], "commits": [{"sha": "3177dab", "title": "chore(pstack): bump to 0.15.22 (#605)", "url": "https://github.com/cursor/plugins/commit/3177dab5d4057724e6a02a198596664707795444"}, {"sha": "36cecbf", "title": "feat(pstack): propose a cheap always-on signal after a deep debugging dig (#604)", "url": "https://github.com/cursor/plugins/commit/36cecbf2b5089b275254d59cb4612d6f96f00fbd"}, {"sha": "d00ba6e", "title": "feat(pstack): shorten /ketchup replies and build them on real visuals (#595)", "url": "https://github.com/cursor/plugins/commit/d00ba6ee9b26ff3bb084b8a5051ff6436860cbdf"}]}];
+/* RELEASES_DATA_END */
+
 const PLAYBOOK_GROUPS = [
   {key:"understand", label:"Understand", desc:"Read-only questions. The deliverable is a cited answer, not a change."},
-  {key:"fix", label:"Diagnose and fix", desc:"Something is wrong or slow. Reproduce or measure, then change it."},
-  {key:"build", label:"Build and reshape", desc:"New behavior, a cleaner shape, a throwaway sketch, or pixel match."},
+  {key:"fix", label:"Diagnose & fix", desc:"Something is wrong or slow. Reproduce or measure, then change it."},
+  {key:"build", label:"Build & reshape", desc:"New behavior, a cleaner shape, a throwaway sketch, or pixel match."},
   {key:"ship", label:"Ship", desc:"Drive a PR or stack to merged, or package the result."},
   {key:"scale", label:"Leave it running", desc:"Overnight work, many PRs, pickup, pause, or a multi-phase plan."},
   {key:"meta", label:"Extend pstack", desc:"Author a skill, eval a change, clean disk, or design a bespoke playbook."}
 ];
 
 const SKILL_GROUPS = [
-  {key:"start", label:"Start here", desc:"Configure models, then let the front door route."},
-  {key:"understand", label:"Understand", desc:"Walk through the code, the history, or the last reply."},
-  {key:"design", label:"Design and review", desc:"Settle the shape, fan out attempts, or try to break a diff."},
-  {key:"prove", label:"Prove it", desc:"A failing test, a verification skill, or the blast radius of a small change."},
-  {key:"write", label:"Write cleanly", desc:"Prose, comments, TypeScript, and docs."},
-  {key:"run", label:"Long runs", desc:"A custom playbook, a decision log, or a captured recipe."},
-  {key:"yours", label:"Make it yours", desc:"Your own -mode skill, or a page that wakes a Grok Bot."}
+  {key:"start", label:"Start & frame", desc:"Configure models, clarify your brief, or let the front door route."},
+  {key:"understand", label:"Understand", desc:"Walk through code, history, catch-ups, or plain-English restatements."},
+  {key:"design", label:"Design & review", desc:"Settle the shape, fan out attempts, or try to break a diff."},
+  {key:"prove", label:"Prove & verify", desc:"Tests, verification skills, benchmarks, TLA+ statecharts, and Lean 4 proofs."},
+  {key:"write", label:"Write & prune", desc:"Prose, comments, TypeScript, docs, and deleting dead agent instructions."},
+  {key:"run", label:"Long runs", desc:"Custom playbooks, decision logs, and capturing lessons."},
+  {key:"yours", label:"Make it yours", desc:"Structural repo fixes, personal modes, or bot UIs."}
 ];
 
 const PLAYBOOKS = [
@@ -538,11 +933,11 @@ const PLAYBOOKS = [
   {id:"perf-issue", g:"fix", n:"Perf issue", t:"A measured slowness to trace and improve against a baseline.",
    detail:"One-off fix against a measured baseline, not a sustained loop. That distinguishes it from Hillclimb.",
    example:"/poteto-mode a big list takes a second to load even though we virtualize. run a cpu trace and tell me why.",
-   skills:["/how"]},
+   skills:["/how","/benchmark-checklist"]},
   {id:"hillclimb", g:"fix", n:"Hillclimb", t:"Sustained, scientific improvement of one metric against a target. Loop hypotheses with before/after measurement and one commit per accepted win.",
    detail:"Distinct from Perf issue, which is a one-off. Here you keep looping, logging each accepted win as its own commit.",
    example:"/poteto-mode keep improving the p95 of this import against 400ms. one commit per accepted win. log the decisions.",
-   skills:["/show-me-your-work"]},
+   skills:["/show-me-your-work","/benchmark-checklist"]},
   {id:"runtime-forensics", g:"fix", n:"Runtime forensics", t:"Diagnose a runtime symptom like a leak, idle-CPU spin, or glitch from live instrumentation.",
    detail:"The deliverable is a diagnosis, not a fix. Instrument the live system and read the symptom.",
    example:"/poteto-mode diagnose the idle-CPU spin. instrument it live. diagnosis only, no fix yet.",
@@ -570,35 +965,35 @@ const PLAYBOOKS = [
   {id:"authoring-a-skill", g:"meta", n:"Authoring a skill", t:"Writing or editing a SKILL.md.",
    detail:"Shape the trigger, the steps, and the reply contract. Encode lessons in structure rather than more text.",
    example:"/poteto-mode write a skill that reviews migration PRs for leftover sync-store callers.",
-   skills:["/unslop","/automate-me"]},
+   skills:["/unslop","/no-prose","/automate-me"]},
   {id:"eval", g:"meta", n:"Eval", t:"Testing how a skill, structure, or prompt change affects agent behavior before promoting it.",
-   detail:"Blinded comparison against a baseline. Measure behavior change before you promote the new version.",
+   detail:"Blinded comparison with change-scaled sizing, paired control tasks, deterministic checks before cross-vendor judging, and swapped-order pairwise evaluation.",
    example:"/poteto-mode eval this skill change against the last three tasks before we promote it.",
-   skills:[]},
+   skills:["/no-prose"]},
   {id:"babysit", g:"ship", n:"Babysit", t:"Driving a PR or stack to merge-ready: conflicts, review threads, and CI.",
    detail:"Own the merge frontier one PR at a time. Clear conflicts and review threads before CI, then stop at a merge-ready verdict.",
    example:"/poteto-mode check on pr 123. anything outstanding?",
    skills:[]},
   {id:"shipping", g:"ship", n:"Shipping", t:"Landing a green stack after independent verification.",
-   detail:"Verify every PR from the root, land only the contiguous verified run, then let Graphite drain it without touching the queue.",
+   detail:"Verify every PR from the root, land only the contiguous verified run, then let the queue drain cleanly.",
    example:"/poteto-mode the stack is green. verify each PR independently, then land the contiguous verified run.",
    skills:["/interrogate"]},
   {id:"autonomous-run", g:"scale", n:"Autonomous run", t:"A long task to drive to completion without stopping. Run until done, /loop until X, going to bed.",
    detail:"Keep a decision trail via show-me-your-work so the human can audit it when they return. Commit the trail when stakes need a record.",
    example:"/poteto-mode i'm going to bed. keep going until every fixture passes. log your decisions.",
-   skills:["/show-me-your-work","/figure-it-out"]},
+   skills:["/show-me-your-work","/figure-it-out","/ketchup"]},
   {id:"orchestrate", g:"scale", n:"Orchestrate", t:"A standing project for many stacked PRs and agents, run by one coordinator over multiple days.",
-   detail:"Run a program, not one task. Frame the finish predicate, pilot the unit, scale workers, drain the queue, and keep the frontier green.",
+   detail:"Runs directly via coordinator tools (no external orch scripts). Frame the finish predicate, pilot the unit, scale workers, drain the queue, and keep the frontier green.",
    example:"/poteto-mode own this migration until it lands. many stacked PRs, one coordinator, keep the frontier green.",
    skills:["/swarm","/show-me-your-work"]},
   {id:"autopilot-full", g:"scale", n:"Autopilot-full", t:"A queue of independent PRs run to merged with one owner per PR.",
    detail:"Owners build through merge. The root swarm-verifies every merge-ready head before the owner merges.",
    example:"/poteto-mode autopilot this queue. one owner per PR, merge when the root swarm-verifies.",
-   skills:["/swarm"]},
+   skills:["/swarm","/ketchup"]},
   {id:"autopilot-stack", g:"scale", n:"Autopilot-stack", t:"A queue built and verified as one linear reviewed stack for the operator to land.",
-   detail:"Owners build and prove each PR, while the root owns topology. Deliver one verified Graphite chain and never auto-ship it.",
+   detail:"Owners build and prove each PR, while the root owns topology. Deliver one verified chain and never auto-ship it.",
    example:"/poteto-mode autopilot-stack these changes. build the stack, I'll land it.",
-   skills:["/swarm"]},
+   skills:["/swarm","/ketchup"]},
   {id:"session-pickup", g:"scale", n:"Session pickup", t:"Resuming or taking over a prior agent's in-flight work from a transcript, cloud-agent URL, or pushed branch.",
    detail:"Reconstruct state from the record. Fire a fresh subagent with consolidated scope rather than trusting a done summary.",
    example:"/poteto-mode take over this branch. read the decision log, figure out what's done, and continue. don't redo finished work.",
@@ -626,98 +1021,117 @@ const PLAYBOOKS = [
 ];
 
 const SKILLS = [
-  {cmd:"/poteto-mode", g:"start", when:"Default entry point for any non-trivial task. Routes through poteto-agent, picks a playbook, and calls the other skills as the steps fire.",
+  {cmd:"/poteto-mode", g:"start", when:"Default entry point for any non-trivial task. Restates your goal, picks a playbook, and runs skills as steps fire.",
    example:"/poteto-mode the export writes duplicate rows when a retry lands mid-run. repro first, then fix and verify.",
    playbooks:["bug-fix","feature","investigation"]},
-  {cmd:"/setup-pstack", g:"start", when:"You want to pick which models pstack uses per role. Detects your models and writes a config rule.",
+  {cmd:"/setup-pstack", g:"start", when:"Detect your available models and write your pstack model routing config.",
    example:"/setup-pstack",
    playbooks:[]},
-  {cmd:"/sharpen", g:"start", when:"Rewrite a task prompt with expert methods and an outside check before sending it.",
-   example:"/sharpen make this migration brief testable", playbooks:[]},
-  {cmd:"/ketchup", g:"understand", when:"Catch up on this chat and see every decision still waiting on you.",
-   example:"/ketchup", playbooks:[]},
-  {cmd:"/ketchup-video", g:"understand", when:"Catch up from the work's screenshots and artifacts in a short subtitled video.",
+  {cmd:"/poteto-help", g:"start", when:"Ask how to use pstack and get a copyable prompt plus official doc links without starting a coding run.",
+   example:"/poteto-help which playbook should I use for an overnight migration?",
+   playbooks:[]},
+  {cmd:"/reframe", g:"start", when:"Learn the expert vocabulary and neighboring fields for what you are building, then rewrite your rough prompt with them.",
+   example:"/reframe we want tabs to stay synced across windows without fighting over edits",
+   playbooks:[]},
+  {cmd:"/sharpen", g:"start", when:"Rewrite a task prompt with expert methods, prototype-first choices, and an outside check before sending it.",
+   example:"/sharpen make this migration brief testable",
+   playbooks:[]},
+  {cmd:"/in-your-own-words", g:"start", when:"Have the agent restate your goals and problem in its own words before writing code.",
+   example:"/in-your-own-words",
+   playbooks:[]},
+  {cmd:"/ketchup", g:"understand", when:"Catch up on a chat or long run with visuals and see every decision still waiting on you.",
+   example:"/ketchup", playbooks:["autonomous-run","autopilot-full"]},
+  {cmd:"/ketchup-video", g:"understand", when:"Catch up from the work's screenshots and artifacts in a short subtitled recap video.",
    example:"/ketchup-video", playbooks:[]},
-  {cmd:"/how", g:"understand", when:"You want a walkthrough of how a subsystem works.",
+  {cmd:"/how", g:"understand", when:"Get a cited walkthrough of how a subsystem works.",
    example:"/how do we dedupe notifications? is there an n+1 when we look up subscribers?",
    playbooks:["investigation"]},
-  {cmd:"/why", g:"understand", when:"You want to know why something was built this way. Discovers MCPs at runtime and queries each evidence category in parallel.",
+  {cmd:"/why", g:"understand", when:"Discover why something was built this way by querying code, git history, and MCPs in parallel.",
    example:"/why was the retry limit set to five? does the reason still hold?",
    playbooks:["investigation"]},
-  {cmd:"/teach", g:"understand", when:"Explain a body of work plainly so a person actually understands it. Runs `how` and `why` and weaves what they find into one clear explanation.",
+  {cmd:"/teach", g:"understand", when:"Explain a body of work plainly so a person actually understands it. Weaves /how and /why into one clear explanation.",
    example:"/teach me how this PR changes retries. convince me it fixes the cause and not the symptom.",
    playbooks:["investigation"]},
-  {cmd:"/recall", g:"understand", when:"You are starting or resuming work and want your recent context on a topic rebuilt from your chat history and the shared record.",
+  {cmd:"/recall", g:"understand", when:"Rebuild your recent context on a topic from your chat history and the shared record.",
    example:"/recall catch me up on the export work from last week",
    playbooks:["session-pickup"]},
   {cmd:"/bro", g:"understand", when:"The last message is dense or full of jargon and you want it restated plainly.",
    example:"/bro",
    playbooks:[]},
-  {cmd:"/architect", g:"design", when:"About to write code that crosses a function boundary and want the caller's usage, types, and module shape settled first.",
+  {cmd:"/architect", g:"design", when:"About to write code crossing a function boundary — settle caller usage, types, and module shape first.",
    example:"/architect design the import pipeline before writing any code. i care most about how callers use it.",
    playbooks:["feature"]},
-  {cmd:"/arena", g:"design", when:"You want N parallel attempts at the same thing, then grab the best parts of each.",
+  {cmd:"/arena", g:"design", when:"Run N parallel model attempts at the same brief, then graft the best parts of each.",
    example:"/arena take my prompt to the arena verbatim. i want to compare their proposals with yours.",
    playbooks:["prototype"]},
-  {cmd:"/swarm", g:"design", when:"You want N parallel workers over slices or races, drained into one aggregated report.",
+  {cmd:"/swarm", g:"design", when:"Run N parallel workers over slices or races, drained into one aggregated report.",
    example:"/swarm check every package under packages/ against its check.sh. one worker per package. one report.",
    playbooks:["orchestrate","autopilot-full"]},
-  {cmd:"/interrogate", g:"design", when:"You have a diff and want four different models to try to break it, including a strict code-quality lens.",
+  {cmd:"/interrogate", g:"design", when:"Have a multi-model review panel skeptically try to break your diff before shipping.",
    example:"/interrogate the whole branch, but skeptically. don't change anything yet. no nitpicks unless it's an actual bug.",
    playbooks:["shipping"]},
-  {cmd:"/blast-radius", g:"prove", when:"A small-looking change and you want to know what else it could break, proven by running code rather than asserted.",
+  {cmd:"/blast-radius", g:"prove", when:"Prove what else a small-looking change could break by running code rather than guessing.",
    example:"/blast-radius this helper rename. prove what else it could break by running code.",
    playbooks:["refactoring","bug-fix"]},
-  {cmd:"/tdd", g:"prove", when:"You are fixing a bug and there is a cheap local test path. Write the failing test first, then the fix.",
+  {cmd:"/tdd", g:"prove", when:"Write the failing test first when there is a cheap local test path, then implement the fix.",
    example:"/tdd implement",
    playbooks:["bug-fix","feature"]},
-  {cmd:"/create-verification-skill", g:"prove", when:"Generate a project-local verification skill that drives your app the way a user does — any language, framework, or platform.",
+  {cmd:"/benchmark-checklist", g:"prove", when:"Vet a performance claim (limiter, repeatability, relevance, and actual work done) before reporting a speedup.",
+   example:"/benchmark-checklist vet this export latency benchmark before we put it in the PR",
+   playbooks:["perf-issue","hillclimb"]},
+  {cmd:"/create-verification-skill", g:"prove", when:"Generate a project-local verification skill that drives your app the way a real user does.",
    example:"/create-verification-skill",
    playbooks:[]},
   {cmd:"/maintain-verification-skill", g:"prove", when:"Periodic pass that keeps a project's verification skill and feature map honest.",
    example:"/maintain-verification-skill",
    playbooks:[]},
-  {cmd:"/create-formal-verification-skill", g:"prove", when:"Choose a verifier for a race or invariant that ordinary tests rarely reach.",
+  {cmd:"/create-formal-verification-skill", g:"prove", when:"Choose and generate a formal verifier (TLA+ default) for races or invariants that normal tests miss.",
    example:"/create-formal-verification-skill prove retries cannot double-charge", playbooks:[]},
   {cmd:"/maintain-formal-verification-skill", g:"prove", when:"Update a formal check when the code it models changes.",
    example:"/maintain-formal-verification-skill", playbooks:[]},
-  {cmd:"/statechart", g:"prove", when:"Check a TLA+ model and draw its states or shortest paths to violated rules.",
+  {cmd:"/statechart", g:"prove", when:"Check a TLA+ model, compile Lean 4 proofs, and draw states or shortest counterexample paths as diagrams.",
    example:"/statechart model the retry flow", playbooks:[]},
-  {cmd:"/unslop", g:"write", when:"You are cleaning up writing. Removes AI tells.",
+  {cmd:"/no-prose", g:"write", when:"Audit agent-facing markdown (AGENTS.md, rules, skills), turn enforceable rules into code/checks, and prune remaining prose by blinded ablation.",
+   example:"/no-prose",
+   playbooks:["authoring-a-skill","eval"]},
+  {cmd:"/unslop", g:"write", when:"Clean up writing and strip AI tells.",
    example:"/unslop that, no emdashes",
    playbooks:["opening-a-pr"]},
-  {cmd:"/no-comments", g:"write", when:"You want Comment Sicko to hunt comments, then fix accepted findings at the root cause.",
+  {cmd:"/no-comments", g:"write", when:"Have Comment Sicko hunt unnecessary comments and fix accepted findings at the root cause.",
    example:"/no-comments",
    playbooks:[]},
-  {cmd:"/typescript-best-practices", g:"write", when:"You are reading or editing TypeScript. Grounds the type-system-discipline principle in syntax.",
+  {cmd:"/typescript-best-practices", g:"write", when:"Ground type-system-discipline in concrete TypeScript syntax while reading or editing TS.",
    example:"/typescript-best-practices",
    playbooks:[]},
-  {cmd:"/technical-writing", g:"write", when:"You are writing docs and need Diátaxis, Google style, STE, and Global English applied together.",
+  {cmd:"/technical-writing", g:"write", when:"Write docs with Diátaxis, Google style, STE, and Global English applied together.",
    example:"/technical-writing",
    playbooks:["opening-a-pr"]},
-  {cmd:"/figure-it-out", g:"run", when:"No bundled playbook fits. Designs a rigorous, auditable playbook for the task.",
+  {cmd:"/figure-it-out", g:"run", when:"No bundled playbook fits — design a rigorous, auditable custom playbook for the task.",
    example:"/figure-it-out migrate every caller, keep behavior identical, and leave a decision log.",
    playbooks:["figure-it-out","autonomous-run"]},
-  {cmd:"/show-me-your-work", g:"run", when:"You want a reviewable decision trail. Logs decisions to a TSV you can commit.",
+  {cmd:"/show-me-your-work", g:"run", when:"Log decisions to a reviewable TSV trail you can audit or commit.",
    example:"/show-me-your-work keep a decision trail i can review when i'm back.",
    playbooks:["autonomous-run","session-pickup"]},
-  {cmd:"/reflect", g:"run", when:"A long task landed and you want the recipe captured as a skill edit so the next run does not repeat it.",
+  {cmd:"/reflect", g:"run", when:"Capture what worked on a hard task as a skill edit so the next run does not repeat mistakes.",
    example:"/reflect that took too long. capture what we learned so the next run doesn't repeat it.",
    playbooks:["authoring-a-skill"]},
-  {cmd:"/automate-me", g:"yours", when:"You want your own -mode skill, drafted from how you have actually worked.",
+  {cmd:"/correct", g:"yours", when:"Find mistakes agents keep repeating in your repo and make them impossible via architecture, types, lints, or tests.",
+   example:"/correct",
+   playbooks:[]},
+  {cmd:"/automate-me", g:"yours", when:"Draft your own personal -mode skill from how you actually work.",
    example:"/automate-me",
    playbooks:["authoring-a-skill"]},
-  {cmd:"/make-bot-ui", g:"yours", when:"You want a page or dashboard whose buttons wake a Grok Bot over a webhook, including the sender-key handoff and Tailscale.",
+  {cmd:"/make-bot-ui", g:"yours", when:"Build a dashboard whose buttons wake a Grok Bot over a webhook.",
    example:"/make-bot-ui",
    playbooks:[]}
 ];
 
 const GROUPS = [
-  {key:"core", label:"Core", color:"var(--core)", desc:"How to sequence work and scope it. The bias to delete before you add."},
-  {key:"arch", label:"Architecture", color:"var(--arch)", desc:"Boundaries, types, and shared state across concurrent actors."},
-  {key:"verif", label:"Verification", color:"var(--verif)", desc:"Proving it works against the real artifact, and ordering the work so each step can be checked."},
-  {key:"deleg", label:"Delegation", color:"var(--deleg)", desc:"Keeping context lean and staying unblocked on the human."},
-  {key:"meta", label:"Meta", color:"var(--meta)", desc:"Turning repeated corrections into structure that enforces itself."}
+  {key:"core", label:"Core", color:"var(--accent)", desc:"How to sequence work and scope it. The bias to delete before you add."},
+  {key:"arch", label:"Architecture", color:"var(--accent)", desc:"Boundaries, types, and shared state across concurrent actors."},
+  {key:"verif", label:"Verification", color:"var(--accent)", desc:"Proving it works against the real artifact, and ordering work so each step can be checked."},
+  {key:"deleg", label:"Delegation", color:"var(--accent)", desc:"Keeping context lean and staying unblocked on the human."},
+  {key:"meta", label:"Meta", color:"var(--accent)", desc:"Turning repeated corrections into structure that enforces itself."}
 ];
 
 const PRINCIPLES = [
@@ -752,7 +1166,7 @@ const PRINCIPLES = [
    steer:"migrate callers then delete legacy APIs. no compatibility layer."},
   {g:"arch", n:"Separate Before Serializing Shared State", applies:"Concurrent actors might write the same file, branch, key, or object.", rule:"Eliminate the sharing first. When sharing is real, enforce serialization structurally.",
    steer:"separate before serializing shared state. give each attempt its own worktree, no locks."},
-  {g:"arch", n:"Model the Domain", applies:"When writing stateful logic, or when code branches a lot or repeats a shape assumption across files.", rule:"Encode the real domain in a data structure instead of scattering it across conditionals. Reach for state machines, typed models, lookup tables, reducers, or small module boundaries that gather repeated behavior. Don't force an abstraction if the current shape is already clear and local.",
+  {g:"arch", n:"Model the Domain", applies:"When writing stateful logic, or when code branches a lot or repeats a shape assumption across files.", rule:"Encode the real domain in a data structure instead of scattering it across conditionals. Reach for state machines, typed models, lookup tables, or reducers.",
    steer:"model the domain. put the repeated rule in one structure, not more ifs."},
 
   {g:"verif", n:"Explain the Number", applies:"Reporting a measurement or threshold that someone will use to decide.", rule:"Name what was counted, the units, and the comparison that makes the result meaningful.",
@@ -763,7 +1177,7 @@ const PRINCIPLES = [
    steer:"fix root causes. i said the goal is to repro. i did not ask for a fix yet."},
   {g:"verif", n:"Sequence Work into Verifiable Units", applies:"Multi-step work and how you stack commits and PRs.", rule:"Order work as small units, each ending in a state you can check. Do not advance until the current one is green.",
    steer:"sequence work into verifiable units. this unit isn't green yet."},
-  {g:"verif", n:"Test Behavior, Not Implementation", applies:"Writing, changing, or keeping a test.", rule:"Call the code the way its users do and assert a literal expected value. If the test would still pass when every imported function returns undefined, rewrite the assertion or delete the test.",
+  {g:"verif", n:"Test Behavior, Not Implementation", applies:"Writing, changing, or keeping a test.", rule:"Call the code the way its users do and assert a literal expected value.",
    steer:"test behavior, not implementation. assert the result a user would see, not which functions were called."},
 
   {g:"deleg", n:"Guard the Context Window", applies:"Context fills up. Large outputs, long files, repeated reads, fan-out planning.", rule:"Route bulk to subagents. Keep summaries in the main thread, not raw payloads.",
@@ -789,397 +1203,476 @@ const MODELS = [
   {r:"perf-issue", k:"single", o:"Trace measured slowness against a baseline."},
   {r:"hillclimb", k:"single", o:"Loop hypotheses against a target metric."},
   {r:"judgment and prose", k:"single", o:"Where judgment and writing quality matter most."},
-  {r:"hardest tasks", k:"single", o:"The default model for the hardest tasks."},
-  {r:"how explorer", k:"single", o:"Maps the subsystem inside the /how skill."},
-  {r:"how explainer", k:"single", o:"Writes the /how walkthrough."},
-  {r:"why investigators", k:"single", o:"Queries one evidence category inside /why."},
-  {r:"why synthesizer", k:"single", o:"Combines the evidence into the cited answer."},
-  {r:"reflect tooling", k:"single", o:"Captures the tooling recipe in /reflect."},
-  {r:"reflect judgment, divergent, synthesizer", k:"single", o:"Captures the judgment recipe in /reflect."},
-  {r:"arena runners", k:"panel", o:"One subagent per model produces a competing attempt."},
-  {r:"arena cross-judge pool", k:"panel", o:"Arena picks a judge from a different model family than the parent when possible."},
-  {r:"swarm workers", k:"single", o:"The default model for every swarm worker."},
+  {r:"hardest tasks", k:"single", o:"Opus-first routing capped at xhigh for the hardest tasks."},
+  {r:"how / why", k:"single", o:"One-file explorer, investigator, and synthesizer roles."},
+  {r:"reflect", k:"single", o:"Tooling, judgment, divergent, and synthesizer passes in /reflect."},
+  {r:"arena runners", k:"panel", o:"One subagent per model produces a competing attempt (Gemini seat at gemini-4-neon-xhigh)."},
+  {r:"arena cross-judge pool", k:"panel", o:"Picks a judge from a different model family than the parent when possible."},
+  {r:"swarm workers", k:"single", o:"Default model for every swarm worker."},
   {r:"architect runners", k:"panel", o:"One subagent per model explores a design."},
-  {r:"interrogate reviewers", k:"panel", o:"One subagent per model tries to break the diff."}
+  {r:"interrogate reviewers", k:"panel", o:"One subagent per model skeptically tries to break the diff."}
 ];
 
 const NOW_GROUPS = ["All", "Understand", "Build", "Review", "Ship", "Away"];
 
 const NOW = [
+  {g:"Understand", title:"Learn the expert words first", blurb:"Turn a vague idea into expert terminology before building.", prompt:"/reframe we want tabs to stay synced across windows without fighting over edits", open:{kind:"skill", cmd:"/reframe"}},
   {g:"Understand", title:"Understand before I edit", blurb:"Mechanics first, history second.", prompt:"use /how first to understand how this works. then use /why to figure out why it broke recently.", open:{kind:"skill", cmd:"/how"}},
-  {g:"Understand", title:"Catch me up", blurb:"Your own recent context. Not someone else's branch.", prompt:"/recall catch me up on the export work from last week", open:{kind:"skill", cmd:"/recall"}},
+  {g:"Understand", title:"Catch me up", blurb:"Pending decisions and visuals in one short view.", prompt:"/ketchup", open:{kind:"skill", cmd:"/ketchup"}},
   {g:"Understand", title:"Plain words", blurb:"The whole prompt is /bro.", prompt:"/bro", open:{kind:"skill", cmd:"/bro"}},
-  {g:"Understand", title:"Switch tasks", blurb:"Say new task, or the previous playbook keeps going.", prompt:"/poteto-mode new task. figure out why the cache entry survives logout. don't change any code yet.", open:{kind:"playbook", id:"investigation"}},
   {g:"Build", title:"Fix a bug I can repro", blurb:"Bug fix. Repro first is a real constraint.", prompt:"/poteto-mode users get two notifications after a retry. repro first, then fix and verify.", open:{kind:"playbook", id:"bug-fix"}},
-  {g:"Build", title:"Fix through a failing test", blurb:"Only when a local test is cheap. Otherwise run the real command.", prompt:"/poteto-mode repro the duplicate write first. if there's a cheap test path, /tdd it. then fix and rerun.", open:{kind:"skill", cmd:"/tdd"}},
   {g:"Build", title:"Add a small feature", blurb:"Name the check. This routes to Feature.", prompt:"/poteto-mode add a --json flag to this command. text output stays byte-identical. verify both.", open:{kind:"playbook", id:"feature"}},
   {g:"Build", title:"Second opinion on a design", blurb:"Arena. Same brief, several attempts, then graft the best parts.", prompt:"/arena take my prompt to the arena verbatim. i want to compare their proposals with yours.", open:{kind:"skill", cmd:"/arena"}},
-  {g:"Review", title:"Check many slices", blurb:"Swarm. One worker per slice, one report. Not a design bakeoff.", prompt:"/swarm check every package under packages/ against its check.sh. one worker per package. one report.", open:{kind:"skill", cmd:"/swarm"}},
-  {g:"Review", title:"Review a branch", blurb:"Interrogate. Read-only, and skip the nitpicks.", prompt:"/interrogate the whole branch, but skeptically. don't change anything yet. no nitpicks unless it's an actual bug or regression in behavior.", open:{kind:"skill", cmd:"/interrogate"}},
-  {g:"Review", title:"What else could this break?", blurb:"Blast radius, proven by running code.", prompt:"/blast-radius this change. prove what else it could break by running code.", open:{kind:"skill", cmd:"/blast-radius"}},
+  {g:"Review", title:"Audit bloated agent docs", blurb:"Replace prose rules with checks and prune the rest.", prompt:"/no-prose", open:{kind:"skill", cmd:"/no-prose"}},
+  {g:"Review", title:"Review a branch skeptically", blurb:"Interrogate. Read-only, skip nitpicks.", prompt:"/interrogate the whole branch, but skeptically. don't change anything yet. no nitpicks unless it's an actual bug or regression in behavior.", open:{kind:"skill", cmd:"/interrogate"}},
+  {g:"Review", title:"Check many slices", blurb:"Swarm. One worker per slice, one report.", prompt:"/swarm check every package under packages/ against its check.sh. one worker per package. one report.", open:{kind:"skill", cmd:"/swarm"}},
   {g:"Ship", title:"Get a PR green", blurb:"Babysit. Stop when it is merge-ready.", prompt:"/poteto-mode check on pr 123. anything outstanding?", open:{kind:"playbook", id:"babysit"}},
   {g:"Ship", title:"Land a green stack", blurb:"Shipping. Verify each PR, then land only the contiguous verified run.", prompt:"/poteto-mode the stack is green. verify each PR independently, then land the contiguous verified run.", open:{kind:"playbook", id:"shipping"}},
-  {g:"Away", title:"Leave it overnight", blurb:"One task, a check that can pass or fail, and a decision log.", prompt:"im going to bed, keep going autonomously until every fixture passes. do not stop. keep a decision log i can audit in the morning.", open:{kind:"playbook", id:"autonomous-run"}},
-  {g:"Away", title:"Take over a branch", blurb:"Session pickup. Do not redo finished work.", prompt:"/poteto-mode take over this branch. read the decision log, figure out what's done, and continue from there. don't redo finished work.", open:{kind:"playbook", id:"session-pickup"}},
-  {g:"Away", title:"Free the disk", blurb:"Worktree cleanup pauses if a tree still has uncommitted work.", prompt:"/poteto-mode what's eating my disk? prune the worktrees that are safe to prune.", open:{kind:"playbook", id:"worktree-cleanup"}}
+  {g:"Away", title:"Leave it overnight", blurb:"One task, a checkable finish, and a decision log.", prompt:"im going to bed, keep going autonomously until every fixture passes. do not stop. keep a decision log i can audit in the morning.", open:{kind:"playbook", id:"autonomous-run"}},
+  {g:"Away", title:"Take over a branch", blurb:"Session pickup. Do not redo finished work.", prompt:"/poteto-mode take over this branch. read the decision log, figure out what's done, and continue from there. don't redo finished work.", open:{kind:"playbook", id:"session-pickup"}}
 ];
 
 const CHOICES = [
   {q:"Do I name a skill, or just describe the task?",
-    a:{label:"/poteto-mode", kind:"skill", cmd:"/poteto-mode", when:"Any non-trivial task. Say the goal and how you will know it is done. The playbook sequences the skills."},
-    b:{label:"One skill", kind:"skill", cmd:"/how", when:"You want that move only. A walkthrough, a skeptical review, or the last reply in plain words."}},
-  {q:"I have a question. Do I read, or build a sketch?",
-    a:{label:"Investigation", kind:"playbook", id:"investigation", when:"The answer is in the code or the record. The deliverable is a cited answer, and you do not change code."},
-    b:{label:"Prototype", kind:"playbook", id:"prototype", when:"The answer is a fact you could observe by running something. Build the throwaway and look. Do not ask the human."}},
+    a:{label:"/poteto-mode", kind:"skill", cmd:"/poteto-mode", when:"Any non-trivial task. Say the goal and finish check; the playbook sequences the skills."},
+    b:{label:"One skill", kind:"skill", cmd:"/how", when:"You want that move only — a walkthrough, a skeptical review, or /reframe."}},
+  {q:"Rough idea vs. sharpening a task prompt?",
+    a:{label:"/reframe", kind:"skill", cmd:"/reframe", when:"You don't know the expert words yet and want to learn the real domain terms first."},
+    b:{label:"/sharpen", kind:"skill", cmd:"/sharpen", when:"You know the task and want a tighter, testable brief before launching an agent."}},
   {q:"Something is slow. One fix, or a loop?",
-    a:{label:"Perf issue", kind:"playbook", id:"perf-issue", when:"One measured slowness. Trace it, improve it against a baseline, and stop."},
-    b:{label:"Hillclimb", kind:"playbook", id:"hillclimb", when:"You will keep beating one metric. Each accepted win is its own commit, with a before and after."}},
-  {q:"I have a symptom. Is the evidence live, or already captured?",
-    a:{label:"Runtime forensics", kind:"playbook", id:"runtime-forensics", when:"Instrument the running system. Leak, spin, or glitch. Diagnosis, not a fix."},
-    b:{label:"Trace forensics", kind:"playbook", id:"trace-forensics", when:"Someone handed you a cpuprofile, trace, spindump, or heap snapshot. Read that artifact."}},
+    a:{label:"Perf issue", kind:"playbook", id:"perf-issue", when:"One measured slowness. Trace it, improve against a baseline, and stop."},
+    b:{label:"Hillclimb", kind:"playbook", id:"hillclimb", when:"Keep beating one metric. One commit per accepted win."}},
   {q:"Several agents. Same brief, or different slices?",
-    a:{label:"/arena", kind:"skill", cmd:"/arena", when:"Every attempt gets the same design or code brief. Pick a base and graft the best parts."},
-    b:{label:"/swarm", kind:"skill", cmd:"/swarm", when:"Each worker owns a different slice or a declared race. You get one aggregated report."}},
-  {q:"I'm coming back. My memory, or their branch?",
-    a:{label:"/recall", kind:"skill", cmd:"/recall", when:"Rebuild your own recent context on a topic from chats and the shared record."},
-    b:{label:"Session pickup", kind:"playbook", id:"session-pickup", when:"Take over one in-flight branch, transcript, or cloud agent. Do not redo finished work."}},
+    a:{label:"/arena", kind:"skill", cmd:"/arena", when:"Every attempt gets the same brief. Pick a base and graft the best parts."},
+    b:{label:"/swarm", kind:"skill", cmd:"/swarm", when:"Each worker owns a different slice or race. One aggregated report."}},
   {q:"I'm leaving. One task, or a multi-day program?",
-    a:{label:"Autonomous run", kind:"playbook", id:"autonomous-run", when:"One task, a checkable finish, and a decision log you can audit when you return."},
-    b:{label:"Orchestrate", kind:"playbook", id:"orchestrate", when:"A standing program. Many stacked PRs, one coordinator, over more than this session."}},
-  {q:"A queue of PRs. Merge them, or hand me a stack?",
-    a:{label:"Autopilot-full", kind:"playbook", id:"autopilot-full", when:"Independent PRs. One owner each, through merge, after a root swarm verdict."},
-    b:{label:"Autopilot-stack", kind:"playbook", id:"autopilot-stack", when:"Build and verify one linear stack. You land it. The agent does not ship it."}},
+    a:{label:"Autonomous run", kind:"playbook", id:"autonomous-run", when:"One task, a checkable finish, and a decision log you audit when back."},
+    b:{label:"Orchestrate", kind:"playbook", id:"orchestrate", when:"A standing program. Many stacked PRs, one coordinator, over days."}},
   {q:"The PR exists. Get it green, or land the stack?",
     a:{label:"Babysit", kind:"playbook", id:"babysit", when:"Conflicts, review threads, and CI. Stop at a merge-ready verdict."},
-    b:{label:"Shipping", kind:"playbook", id:"shipping", when:"The stack is already green. Verify each PR, then land only the contiguous verified run."}},
-  {q:"The change is big. A feature, or figure it out?",
-    a:{label:"Feature", kind:"playbook", id:"feature", when:"New behavior with a nameable data shape, finished in this session."},
-    b:{label:"Figure it out", kind:"playbook", id:"figure-it-out", when:"No bundled playbook fits, or you will step away from a cross-cutting change and want to trust it later."}}
+    b:{label:"Shipping", kind:"playbook", id:"shipping", when:"Stack is green. Verify each PR, then land the contiguous verified run."}}
 ];
 
 const DRIFT = [
-  {see:"It started fixing before it reproduced", say:"i said the goal is to repro. i did not ask for a fix yet."},
+  {see:"It started fixing before reproducing", say:"i said the goal is to repro. i did not ask for a fix yet."},
   {see:"It calls success because the build passed", say:"apply prove it works. show me the real output, not the build log."},
-  {see:"It bolted a new requirement onto the old design", say:"use subtract before you add. delete the obsolete path first, then design what's left."},
-  {see:"Two attempts are about to share a branch", say:"separate before serializing shared state. give each attempt its own worktree, no locks."},
-  {see:"Two fixes failed and it is writing a third", say:"attack the premise. write down what those fixes assumed, and census the actors before the next fix."},
-  {see:"The reply is dense and I still don't get it", say:"/bro"},
-  {see:"The writing sounds like a model", say:"/unslop that, no emdashes"},
-  {see:"It asked me something it could just run", say:"don't ask me. prototype it and show me the result."},
-  {see:"I listed skills and the steps came out wrong", say:"drop the skill list. state the goal and the check. let the playbook sequence the steps."},
-  {see:"Done means make it better", say:"done means this command exits 0. paste the check. a vague finish gives the loop nothing to test."},
-  {see:"I'm changing subjects in a long chat", say:"/poteto-mode new task. <goal>. <the constraint that must hold>."}
+  {see:"It bolted a requirement onto the old design", say:"use subtract before you add. delete the obsolete path first, then design what's left."},
+  {see:"Two fixes failed and it's writing a third", say:"attack the premise. write down what those fixes assumed before the next fix."},
+  {see:"The reply is dense and unclear", say:"/bro"},
+  {see:"Agents keep making the same repo mistake", say:"/correct"},
+  {see:"It asked something it could just test", say:"don't ask me. prototype it and show me the result."}
 ];
 
 const KEYWORDS = {
-  investigation:["how does","how do","how is","how are","how can","how should","why was","why is","why do","why are","are we sure","should we","read-only","understand","walkthrough","explain","how x works","how it works","how does x","don't change any code"],
-  "bug-fix":["bug","defect","reproduc","broken","crash","error","fix","regression","wrong","fails","incorrect","doesn't work","does not work","wrong output"],
-  "perf-issue":["slow","latency","performance","baseline","takes a second","takes a","takes a second to load","seconds to load","load time","takes forever","laggy","optimize","sluggish","jank","throughput","run a cpu trace","run a trace"],
+  investigation:["how does","how do","how is","how are","why was","why is","are we sure","should we","read-only","understand","walkthrough","explain","don't change any code"],
+  "bug-fix":["bug","defect","reproduc","broken","crash","error","fix","regression","wrong","fails","incorrect","doesn't work","does not work"],
+  "perf-issue":["slow","latency","performance","baseline","takes a second","load time","takes forever","laggy","optimize","sluggish","jank","throughput","cpu trace"],
   hillclimb:["improve the metric","against a target","sustained","loop hypotheses","metric","benchmark","hillclimb","keep improving","before/after"],
-  "runtime-forensics":["leak","idle cpu","cpu spin","spin","glitch","stutter","live instrumentation","diagnose a symptom","memory leak"],
-  "trace-forensics":["cpuprofile","cpu profile file","spindump","heap snapshot","heap dump","profiling artifact","profile file","flame graph","trace file","captured trace","a cpuprofile"],
-  feature:["build a feature","new feature","add a","implement","feature flag","new behavior","change behavior","add support","build a small","--json"],
-  refactoring:["refactor","rename","extract","inline","dedupe","deduplicate","move","restructure","behavior-preserving","clean up the code"],
-  prototype:["prototype","mock","sketch","compare two","two prototypes","try this layout","mock it up","throwaway","build two"],
-  "visual-parity":["visual parity","pixel","match the design","spacing","styling system","row spacing","matches","pixel-exact"],
+  "runtime-forensics":["leak","idle cpu","cpu spin","spin","glitch","stutter","live instrumentation","memory leak"],
+  "trace-forensics":["cpuprofile","spindump","heap snapshot","heap dump","profiling artifact","flame graph","trace file","captured trace"],
+  feature:["build a feature","new feature","add a","implement","feature flag","new behavior","add support","--json"],
+  refactoring:["refactor","rename","extract","inline","dedupe","move","restructure","behavior-preserving","clean up"],
+  prototype:["prototype","mock","sketch","compare two","two prototypes","throwaway","build two"],
+  "visual-parity":["visual parity","pixel","match the design","spacing","styling system","row spacing","pixel-exact"],
   "authoring-a-skill":["write a skill","edit a skill","skill.md","authoring a skill","new skill","modify a skill"],
-  eval:["eval","evaluate the skill","affects agent behavior","blinded","promote the skill","skill change","prompt change"],
-  babysit:["check on pr","get it green","address the bugbot comments","babysit this","merge-ready"],
-  "autonomous-run":["going to bed","run until","overnight","autonomous","don't stop","loop until","many hours","i'm away","while i sleep"],
-  shipping:["land the stack","ship the stack","ship it","enable merge when ready"],
-  orchestrate:["run this whole project","own this migration until it lands","standing project","many stacked prs"],
-  "autopilot-full":["autopilot this queue","full autopilot","one-owner-per-pr"],
-  "autopilot-stack":["autopilot-stack","stack them, don't ship","build the stack, i'll land it"],
-  "session-pickup":["resume","take over","prior agent","in-flight","in flight","transcript","pickup","cloud-agent","pick up where"],
-  "pause-safely":["pause","suspend","going offline","restart","cleanly so it can be resumed","step away","context compaction"],
-  "multi-phase-plan":["multi-phase","stacked pr","spans phases","migration across","many call sites","multi-pr","across the codebase"],
-  "worktree-cleanup":["clean up worktrees","what's using my disk","free up space","delete old simulators","prune safe-to-prune worktrees"],
-  "figure-it-out":["no playbook","bespoke","cross-cutting","ambitious","step away","trust it when","trust it was done","when i'm back","migrate every caller","migrate all callers","keeping behavior identical","figure it out","unprecedented"]
+  eval:["eval","evaluate the skill","affects agent behavior","blinded","promote the skill","ablation"],
+  babysit:["check on pr","get it green","bugbot","babysit","merge-ready"],
+  "autonomous-run":["going to bed","run until","overnight","autonomous","don't stop","loop until","while i sleep"],
+  shipping:["land the stack","ship the stack","ship it","merge when ready"],
+  orchestrate:["own this migration","standing project","many stacked prs","orchestrate"],
+  "autopilot-full":["autopilot this queue","full autopilot","one owner per pr"],
+  "autopilot-stack":["autopilot-stack","stack them, don't ship","build the stack"],
+  "session-pickup":["resume","take over","prior agent","in-flight","transcript","pickup","pick up where"],
+  "pause-safely":["pause","suspend","going offline","cleanly so it can be resumed","compaction"],
+  "multi-phase-plan":["multi-phase","stacked pr","spans phases","multi-pr"],
+  "worktree-cleanup":["worktrees","eating my disk","free up space","simulators","prune"],
+  "figure-it-out":["no playbook","bespoke","cross-cutting","step away","migrate every caller","figure it out"]
 };
 
 const EXAMPLES = [
-  "this PR has a subtle bug where scroll drifts every 750ms when idle. repro first, then fix.",
-  "a big list takes a second to load even though we virtualize. run a cpu trace and tell me why.",
-  "build a small feature behind a feature flag. verify it really works.",
-  "build two prototypes of the markdown renderer so we can compare. spawn an agent for each.",
-  "the row spacing is too tall when this flag is on. the second image is correct. fix until it matches.",
-  "i'm going to bed. land the stack even if ci flakes. i want everything merged by morning.",
-  "how do we cancel runs? do we have an n+1 when we look up every run to cancel?",
-  "why is this feature flag not on yet?",
-  "migrate every caller from the synchronous store to the new async one, keeping behavior identical.",
-  "rename this helper across the whole codebase without changing behavior."
+  "users get two notifications after a retry. repro first, then fix.",
+  "a big list takes a second to load even though we virtualize. run a cpu trace.",
+  "add a --json flag to this command. text output stays byte-identical.",
+  "build two prototypes of the markdown renderer so we can compare.",
+  "i'm going to bed. keep going until every fixture passes.",
+  "how do we cancel runs? do we have an n+1? don't change code.",
+  "eval this skill change with blinded ablation before promoting it."
 ];
 
 const EXAMPLE_CHIPS = [
-  {label:"Fix a scrolling bug", text:EXAMPLES[0]},
-  {label:"Why is a list slow?", text:EXAMPLES[1]},
-  {label:"Build a small feature", text:EXAMPLES[2]},
-  {label:"Compare two designs", text:EXAMPLES[3]},
-  {label:"Match a UI exactly", text:EXAMPLES[4]},
-  {label:"Run overnight", text:EXAMPLES[5]},
-  {label:"How does this work?", text:EXAMPLES[6]},
-  {label:"Migrate callers", text:EXAMPLES[8]}
+  {label:"Fix a bug", text:EXAMPLES[0]},
+  {label:"Why is it slow?", text:EXAMPLES[1]},
+  {label:"Add a feature", text:EXAMPLES[2]},
+  {label:"Compare prototypes", text:EXAMPLES[3]},
+  {label:"Run overnight", text:EXAMPLES[4]},
+  {label:"Read-only question", text:EXAMPLES[5]},
+  {label:"Eval a skill", text:EXAMPLES[6]}
 ];
 
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
-const el = (tag, cls) => { const e = document.createElement(tag); if(cls) e.className = cls; return e; };
+const el = (tag, cls, text) => {
+  const e = document.createElement(tag);
+  if(cls) e.className = cls;
+  if(text !== undefined) e.textContent = text;
+  return e;
+};
 
-const state = { pbGroup:"all", skGroup:"all", pbQuery:"", skQuery:"", nowGroup:"All", hashBeforeDialog:"" };
+const state = {
+  relFilter: "All",
+  compareFrom: "",
+  pbGroup: "all",
+  skGroup: "all",
+  pbQuery: "",
+  skQuery: "",
+  nowGroup: "All",
+  activeTab: "skills"
+};
 
-function slug(n){
-  return String(n || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-}
-function slugPrinciple(n){ return slug(n); }
-
-const PIN_KEY = "pstack-explained-pins";
-function loadPins(){
-  try { const v = JSON.parse(localStorage.getItem(PIN_KEY) || "[]"); return Array.isArray(v) ? v : []; }
-  catch { return []; }
-}
-function savePins(ids){
-  try { localStorage.setItem(PIN_KEY, JSON.stringify(ids)); } catch {}
-}
-function togglePin(id){
-  const pins = loadPins();
-  const next = pins.includes(id) ? pins.filter(x => x !== id) : pins.concat(id);
-  savePins(next);
-  renderNow();
-}
-
-function openTarget(open){
-  if(!open) return;
-  if(open.kind === "playbook"){
-    const p = PLAYBOOKS.find(x => x.id === open.id);
-    if(p) openDialog("playbook", p);
-  } else if(open.kind === "skill"){
-    const s = SKILLS.find(x => x.cmd === open.cmd);
-    if(s) openDialog("skill", s);
-  }
+function fmtDate(iso){
+  if(!iso) return "";
+  try{
+    return new Date(iso).toLocaleDateString("en-US", { month:"short", day:"numeric", year:"numeric", timeZone:"UTC" });
+  }catch{ return iso.slice(0, 10); }
 }
 
-function nowCard(item, pinned){
-  const card = el("article", "nowcard");
-  card.id = "now-" + slug(item.title);
-  const h = el("h3"); h.textContent = item.title;
-  const blurb = el("p", "blurb"); blurb.textContent = item.blurb;
-  const mini = el("p", "promptmini"); mini.textContent = item.prompt;
-  const acts = el("div", "nowacts");
-  const copy = el("button", "copy");
-  copy.type = "button";
-  copy.textContent = "Copy";
-  copy.addEventListener("click", () => copyText(item.prompt, copy));
-  const pin = el("button", "pin" + (pinned ? " on" : ""));
-  pin.type = "button";
-  pin.textContent = pinned ? "Pinned" : "Pin";
-  pin.setAttribute("aria-pressed", pinned ? "true" : "false");
-  pin.addEventListener("click", () => togglePin(slug(item.title)));
-  const more = el("button", "copy");
-  more.type = "button";
-  more.textContent = "Open";
-  more.addEventListener("click", () => openTarget(item.open));
-  acts.append(copy, pin, more);
-  card.append(h, blurb, mini, acts);
-  return card;
+function tagClass(tag){
+  const t = tag.toLowerCase();
+  if(t.includes("skill")) return "tag skill";
+  if(t.includes("playbook")) return "tag play";
+  if(t.includes("model")) return "tag model";
+  if(t.includes("verif")) return "tag verif";
+  return "tag";
 }
 
-function renderNow(){
-  const pins = loadPins();
-  const filters = $("#nowfilters");
-  const current = state.nowGroup || "All";
-  filters.innerHTML = "";
-  NOW_GROUPS.forEach(name => {
-    const b = el("button", "filter" + (current === name ? " on" : ""));
-    b.type = "button";
-    b.textContent = name;
-    b.addEventListener("click", () => { state.nowGroup = name; renderNow(); });
-    filters.appendChild(b);
-  });
-  const pinHost = $("#pinned");
-  const pinLabel = $("#pinnedlabel");
-  pinHost.innerHTML = "";
-  const pinnedItems = pins.map(id => NOW.find(n => slug(n.title) === id)).filter(Boolean);
-  if(pinnedItems.length){
-    pinLabel.hidden = false;
-    pinHost.hidden = false;
-    pinnedItems.forEach(item => pinHost.appendChild(nowCard(item, true)));
-  } else {
-    pinLabel.hidden = true;
-    pinHost.hidden = true;
-  }
-  const grid = $("#nowgrid");
-  grid.innerHTML = "";
-  NOW.filter(n => current === "All" || n.g === current).forEach(item => {
-    grid.appendChild(nowCard(item, pins.includes(slug(item.title))));
-  });
-}
-
-function renderChoices(){
-  const root = $("#pairs");
-  CHOICES.forEach(pair => {
-    const box = el("div", "pair");
-    const q = el("p", "q"); q.textContent = pair.q;
-    const sides = el("div", "sides");
-    [pair.a, pair.b].forEach(side => {
-      const b = el("button", "side");
-      b.type = "button";
-      const nm = el("div", "snm"); nm.textContent = side.label;
-      const when = el("div", "swhen"); when.textContent = side.when;
-      b.append(nm, when);
-      b.addEventListener("click", () => openTarget(side));
-      sides.appendChild(b);
-    });
-    box.append(q, sides);
-    root.appendChild(box);
-  });
-}
-
-function renderDrift(){
-  const root = $("#drifts");
-  DRIFT.forEach(d => {
-    const row = el("div", "drift");
-    const see = el("div", "see"); see.textContent = d.see;
-    const say = el("div", "say"); say.textContent = d.say;
-    const copy = el("button", "copy");
-    copy.type = "button";
-    copy.textContent = "Copy";
-    copy.addEventListener("click", () => copyText(d.say, copy));
-    row.append(see, say, copy);
-    root.appendChild(row);
-  });
-}
-
-function findIndex(){
-  const items = [];
-  NOW.forEach(n => items.push({kind:"prompt", title:n.title, text:n.prompt, open:n.open, hay:(n.g + " " + n.title + " " + n.blurb + " " + n.prompt).toLowerCase()}));
-  PLAYBOOKS.forEach(p => items.push({kind:"playbook", title:p.n, text:p.t, open:{kind:"playbook", id:p.id}, hay:(p.n + " " + p.t + " " + p.detail + " " + (p.example || "")).toLowerCase()}));
-  SKILLS.forEach(s => items.push({kind:"skill", title:s.cmd, text:s.when, open:{kind:"skill", cmd:s.cmd}, hay:(s.cmd + " " + s.when + " " + (s.example || "")).toLowerCase()}));
-  PRINCIPLES.forEach(p => items.push({kind:"principle", title:p.n, text:p.steer || p.rule, open:{kind:"principle", name:p.n}, hay:(p.n + " " + p.applies + " " + p.rule + " " + (p.steer || "")).toLowerCase()}));
-  DRIFT.forEach(d => items.push({kind:"steer", title:d.see, text:d.say, say:d.say, hay:(d.see + " " + d.say).toLowerCase()}));
-  return items;
-}
-
-function renderFindHits(q){
-  const host = $("#findhits");
-  host.innerHTML = "";
-  const query = q.trim().toLowerCase();
-  const all = findIndex();
-  if(!query){ host.innerHTML = ""; return; }
-  const hits = all.filter(item => item.hay.includes(query))
-    .sort((a, b) => {
-      const score = item => {
-        if(!query) return 0;
-        const title = item.title.toLowerCase();
-        if(title === query || title.startsWith(query)) return 3;
-        if(title.includes(query)) return 2;
-        return 1;
-      };
-      return score(b) - score(a);
-    })
-    .slice(0, 8);
-  if(!hits.length){
-    const empty = el("p", "empty");
-    empty.textContent = "Nothing matches. Try a shorter word, a /command, or a principle name.";
-    host.appendChild(empty);
-    return;
-  }
-  hits.forEach(item => {
-    const b = el("button", "findhit");
-    b.type = "button";
-    b.setAttribute("role", "option");
-    const k = el("div", "fk"); k.textContent = item.kind;
-    const t = el("div", "ft"); t.textContent = item.title;
-    const s = el("div", "fs"); s.textContent = item.text;
-    b.append(k, t, s);
-    b.addEventListener("click", () => {
-      closeFind();
-      if(item.kind === "principle"){
-        const p = PRINCIPLES.find(x => x.n === item.open.name);
-        const g = GROUPS.find(x => x.key === (p && p.g));
-        if(p) openDialog("principle", { ...p, group: g ? g.label : p.g });
-      } else if(item.kind === "steer"){
-        copyText(item.say);
-      } else if(item.open){
-        openTarget(item.open);
-      }
-    });
-    host.appendChild(b);
-  });
-}
-
-function openFind(){
-  const btn = $("#findbtn");
-  if(btn) btn.setAttribute("aria-expanded", "true");
-  const input = $("#findq");
-  input.focus();
-  renderFindHits(input.value);
-}
-function closeFind(){
-  const btn = $("#findbtn");
-  if(btn) btn.setAttribute("aria-expanded", "false");
-}
-
-function toast(msg){
+function showToast(msg){
   const t = $("#toast");
   t.textContent = msg;
   t.classList.add("show");
-  clearTimeout(toast._t);
-  toast._t = setTimeout(() => t.classList.remove("show"), 1400);
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => t.classList.remove("show"), 1800);
 }
 
 async function copyText(text, btn){
-  try {
+  try{
     await navigator.clipboard.writeText(text);
-    if(btn){
-      const prev = btn.textContent;
-      btn.classList.add("ok");
-      btn.textContent = "Copied";
-      setTimeout(() => { btn.classList.remove("ok"); btn.textContent = prev; }, 1200);
-    }
-    toast("Copied to clipboard");
-  } catch {
-    toast("Could not copy");
+  }catch{
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); }catch{}
+    ta.remove();
+  }
+  showToast("Copied to clipboard");
+  if(btn){
+    const orig = btn.textContent;
+    btn.classList.add("ok");
+    if(!btn.classList.contains("cmd-chip")) btn.textContent = "Copied";
+    setTimeout(() => {
+      btn.classList.remove("ok");
+      if(!btn.classList.contains("cmd-chip")) btn.textContent = orig;
+    }, 1200);
   }
 }
 
-function haystackPlaybook(p){
-  return [p.n, p.t, p.detail, p.example, (p.skills || []).join(" "), p.id].join(" ").toLowerCase();
-}
-function haystackSkill(s){
-  return [s.cmd, s.when, s.example, (s.playbooks || []).join(" ")].join(" ").toLowerCase();
+/* ---------- Releases & Version Comparator ---------- */
+function renderReleasesSection(){
+  const latest = RELEASES_META.latestVersion || (RELEASES[0] && RELEASES[0].version) || "";
+  const latestRel = RELEASES.find(r => r.version === latest) || RELEASES[0];
+  if(latest){
+    $("#latest-pill").textContent = "v" + latest;
+    $("#compare-to").textContent = "v" + latest;
+    $("#hero-status").textContent = "Latest upstream release: v" + latest + (latestRel ? " · " + fmtDate(latestRel.date) : "");
+  }
+  const total = RELEASES_META.totalReleases || RELEASES.length;
+  $("#all-releases-link").textContent = `All ${total} releases →`;
+  if(RELEASES_META.lastUpdatedAt){
+    $("#sync-note").textContent = `Synced ${fmtDate(RELEASES_META.lastUpdatedAt)} from cursor/plugins/pstack.`;
+  }
+
+  // Populate compare dropdown
+  const sel = $("#compare-from");
+  sel.innerHTML = "";
+  const ph = el("option", "", "Pick your version…");
+  ph.value = "";
+  sel.appendChild(ph);
+  RELEASES.slice(1, 30).forEach(r => {
+    const opt = el("option", "", `v${r.version} (${fmtDate(r.date)})`);
+    opt.value = r.version;
+    sel.appendChild(opt);
+  });
+
+  renderReleaseFilters();
+  renderReleasesList();
 }
 
-function renderPlaybookFilters(){
-  const wrap = $("#pbfilters");
-  wrap.innerHTML = "";
-  const all = el("button", "filter" + (state.pbGroup === "all" ? " on" : ""));
-  all.type = "button";
-  all.textContent = "All";
-  all.addEventListener("click", () => { state.pbGroup = "all"; renderPlaybooks(); renderPlaybookFilters(); });
-  wrap.appendChild(all);
-  PLAYBOOK_GROUPS.forEach(g => {
-    const b = el("button", "filter" + (state.pbGroup === g.key ? " on" : ""));
+function renderReleaseFilters(){
+  const cats = ["All", "New skill", "Playbooks", "Models", "Verification", "Fix"];
+  const root = $("#rel-filters");
+  root.innerHTML = "";
+  cats.forEach(cat => {
+    const b = el("button", "pill" + (state.relFilter === cat ? " on" : ""), cat);
     b.type = "button";
-    b.textContent = g.label;
-    b.addEventListener("click", () => { state.pbGroup = g.key; renderPlaybooks(); renderPlaybookFilters(); });
+    b.addEventListener("click", () => {
+      state.relFilter = cat;
+      renderReleaseFilters();
+      renderReleasesList();
+    });
+    root.appendChild(b);
+  });
+}
+
+function renderCompare(){
+  const out = $("#compare-output");
+  const clearBtn = $("#compare-clear");
+  if(!state.compareFrom){
+    out.hidden = true;
+    clearBtn.hidden = true;
+    return;
+  }
+  const idx = RELEASES.findIndex(r => r.version === state.compareFrom);
+  if(idx <= 0){
+    out.hidden = true;
+    clearBtn.hidden = true;
+    return;
+  }
+  clearBtn.hidden = false;
+  const slice = RELEASES.slice(0, idx);
+  const newSkills = [];
+  slice.forEach(r => (r.newSkills || []).forEach(s => { if(!newSkills.includes(s)) newSkills.push(s); }));
+
+  out.hidden = false;
+  out.innerHTML = "";
+  const box = el("div", "compare-box");
+  const stats = el("div", "compare-stats");
+  stats.innerHTML = `<strong>${slice.length} ${slice.length === 1 ? "version" : "versions"}</strong> since <code>v${state.compareFrom}</code>` +
+    (newSkills.length ? ` · <strong>${newSkills.length} new ${newSkills.length === 1 ? "skill" : "skills"}</strong>` : "");
+  box.appendChild(stats);
+
+  if(newSkills.length){
+    const skRow = el("div", "compare-skills");
+    newSkills.forEach(cmd => {
+      const chip = el("button", "cmd-chip");
+      chip.type = "button";
+      chip.append(el("span", "lbl", "New"), document.createTextNode(cmd));
+      chip.addEventListener("click", () => {
+        const s = SKILLS.find(x => x.cmd === cmd);
+        if(s) openDialog("skill", s);
+        else copyText(cmd, chip);
+      });
+      skRow.appendChild(chip);
+    });
+    box.appendChild(skRow);
+  }
+
+  const ul = el("ul", "compare-list");
+  slice.forEach(r => {
+    const li = el("li");
+    li.append(el("span", "cv", "v" + r.version), document.createTextNode(r.headline));
+    ul.appendChild(li);
+  });
+  box.appendChild(ul);
+  out.appendChild(box);
+}
+
+function renderReleasesList(){
+  const root = $("#releases-list");
+  root.innerHTML = "";
+  const filtered = RELEASES.filter(r => {
+    if(state.relFilter === "All") return true;
+    return (r.tags || []).some(t => t.toLowerCase() === state.relFilter.toLowerCase());
+  }).slice(0, 8);
+
+  if(!filtered.length){
+    root.appendChild(el("p", "sec-sub", "No recent releases match that filter. Check the full changelog."));
+    return;
+  }
+
+  filtered.forEach((r, idx) => {
+    const item = el("article", "rel-item" + (idx === 0 && state.relFilter === "All" ? " latest" : ""));
+    const meta = el("div", "rel-meta");
+    meta.append(el("span", "rel-ver", "v" + r.version), el("span", "rel-date", fmtDate(r.date)));
+    (r.tags || []).forEach(t => meta.appendChild(el("span", tagClass(t), t)));
+    item.appendChild(meta);
+
+    item.appendChild(el("h3", "rel-head", r.headline));
+    if(r.summary) item.appendChild(el("p", "rel-sum", r.summary));
+
+    const bullets = (r.bullets || []).filter(b => b !== r.summary && b !== r.headline);
+    if(bullets.length){
+      const ul = el("ul", "rel-bullets");
+      bullets.slice(0, 3).forEach(b => ul.appendChild(el("li", "", b)));
+      item.appendChild(ul);
+    }
+
+    const foot = el("div", "rel-foot");
+    if(r.tryPrompt){
+      const chip = el("button", "cmd-chip");
+      chip.type = "button";
+      chip.append(el("span", "lbl", "Try"), document.createTextNode(r.tryPrompt));
+      chip.addEventListener("click", () => copyText(r.tryPrompt, chip));
+      foot.appendChild(chip);
+    }
+    if(r.newSkills && r.newSkills.length){
+      r.newSkills.forEach(cmd => {
+        const s = SKILLS.find(x => x.cmd === cmd);
+        if(s){
+          const openBtn = el("button", "copy-btn", "About " + cmd);
+          openBtn.type = "button";
+          openBtn.addEventListener("click", () => openDialog("skill", s));
+          foot.appendChild(openBtn);
+        }
+      });
+    }
+    if(foot.childNodes.length) item.appendChild(foot);
+
+    if(r.commits && r.commits.length){
+      const det = el("details", "rel-details");
+      det.appendChild(el("summary", "", `${r.commits.length} ${r.commits.length === 1 ? "commit" : "commits"} ▾`));
+      const ul = el("ul", "rel-commits");
+      r.commits.forEach(c => {
+        const li = el("li");
+        li.appendChild(el("span", "sha", (c.sha || "").slice(0, 7)));
+        const a = el("a", "", c.title);
+        a.href = c.url; a.target = "_blank"; a.rel = "noopener";
+        li.appendChild(a);
+        ul.appendChild(li);
+      });
+      det.appendChild(ul);
+      item.appendChild(det);
+    }
+
+    root.appendChild(item);
+  });
+}
+
+/* ---------- Task Router ---------- */
+function scorePlaybooks(text){
+  const t = text.toLowerCase();
+  if(!t.trim()) return [];
+  const out = [];
+  for(const id in KEYWORDS){
+    const hits = KEYWORDS[id].filter(k => t.includes(k));
+    if(hits.length) out.push({ id, hits, score: hits.length });
+  }
+  out.sort((a, b) => b.score - a.score);
+  return out;
+}
+
+function showVerdict(text){
+  const root = $("#verdict");
+  if(!text.trim()){ root.innerHTML = ""; return; }
+  const results = scorePlaybooks(text);
+  const top = results[0];
+  const pb = PLAYBOOKS.find(p => p.id === (top ? top.id : "figure-it-out"));
+  const prompt = pb.example && !pb.meta ? pb.example : "/poteto-mode " + text.trim();
+
+  root.innerHTML = "";
+  const card = el("div", "verdict-card");
+  const topP = el("p", "verdict-top");
+  topP.innerHTML = top
+    ? `Routes to <strong>${pb.n}</strong>`
+    : `No direct keyword match — falls back to <strong>Figure it out</strong>`;
+  card.appendChild(topP);
+
+  const meta = el("p", "verdict-meta");
+  meta.textContent = pb.detail;
+  card.appendChild(meta);
+
+  const acts = el("div", "verdict-acts");
+  const cp = el("button", "copy-btn", "Copy prompt");
+  cp.type = "button";
+  cp.addEventListener("click", () => copyText(prompt, cp));
+  const op = el("button", "copy-btn", "Open playbook");
+  op.type = "button";
+  op.addEventListener("click", () => openDialog("playbook", pb));
+  acts.append(cp, op);
+
+  (pb.skills || []).forEach(cmd => {
+    const s = SKILLS.find(x => x.cmd === cmd);
+    if(!s) return;
+    const sb = el("button", "dchip", cmd);
+    sb.type = "button";
+    sb.addEventListener("click", () => openDialog("skill", s));
+    acts.appendChild(sb);
+  });
+
+  card.appendChild(acts);
+  root.appendChild(card);
+}
+
+function renderExamples(){
+  const wrap = $("#exchips");
+  EXAMPLE_CHIPS.forEach(c => {
+    const b = el("button", "ex-chip", c.label);
+    b.type = "button";
+    b.addEventListener("click", () => {
+      $("#task").value = c.text;
+      showVerdict(c.text);
+    });
     wrap.appendChild(b);
+  });
+}
+
+/* ---------- Reference Tabs ---------- */
+function switchRefTab(name){
+  state.activeTab = name;
+  $$("#ref-tabs .tab").forEach(b => {
+    const on = b.dataset.tab === name;
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-selected", on ? "true" : "false");
+  });
+  ["skills","playbooks","prompts","principles","models"].forEach(k => {
+    const p = $("#panel-" + k);
+    if(p) p.hidden = k !== name;
   });
 }
 
 function renderSkillFilters(){
-  const wrap = $("#skfilters");
-  wrap.innerHTML = "";
-  const all = el("button", "filter" + (state.skGroup === "all" ? " on" : ""));
-  all.type = "button";
-  all.textContent = "All";
-  all.addEventListener("click", () => { state.skGroup = "all"; renderSkills(); renderSkillFilters(); });
-  wrap.appendChild(all);
-  SKILL_GROUPS.forEach(g => {
-    const b = el("button", "filter" + (state.skGroup === g.key ? " on" : ""));
+  const root = $("#skfilters");
+  root.innerHTML = "";
+  [{key:"all", label:"All (" + SKILLS.length + ")"}, ...SKILL_GROUPS].forEach(g => {
+    const b = el("button", "pill" + (state.skGroup === g.key ? " on" : ""), g.label);
     b.type = "button";
-    b.textContent = g.label;
-    b.addEventListener("click", () => { state.skGroup = g.key; renderSkills(); renderSkillFilters(); });
-    wrap.appendChild(b);
+    b.addEventListener("click", () => { state.skGroup = g.key; renderSkillFilters(); renderSkills(); });
+    root.appendChild(b);
+  });
+}
+
+function renderSkills(){
+  const root = $("#skgrid");
+  root.innerHTML = "";
+  const q = state.skQuery.trim().toLowerCase();
+  let count = 0;
+  SKILL_GROUPS.forEach(g => {
+    if(state.skGroup !== "all" && state.skGroup !== g.key) return;
+    const items = SKILLS.filter(s => s.g === g.key && (!q || (s.cmd + " " + s.when).toLowerCase().includes(q)));
+    if(!items.length) return;
+    const block = el("div", "group-block");
+    const head = el("div", "group-title");
+    head.append(el("span", "", g.label), el("span", "", items.length));
+    block.appendChild(head);
+    items.forEach(s => {
+      const b = el("button", "row-btn");
+      b.type = "button";
+      b.append(el("span", "row-name mono", s.cmd), el("span", "row-desc", s.when));
+      b.addEventListener("click", () => openDialog("skill", s));
+      block.appendChild(b);
+      count++;
+    });
+    root.appendChild(block);
+  });
+  if(!count) root.appendChild(el("p", "sec-sub", "No skills match that filter."));
+}
+
+function renderPlaybookFilters(){
+  const root = $("#pbfilters");
+  root.innerHTML = "";
+  [{key:"all", label:"All (" + PLAYBOOKS.length + ")"}, ...PLAYBOOK_GROUPS].forEach(g => {
+    const b = el("button", "pill" + (state.pbGroup === g.key ? " on" : ""), g.label);
+    b.type = "button";
+    b.addEventListener("click", () => { state.pbGroup = g.key; renderPlaybookFilters(); renderPlaybooks(); });
+    root.appendChild(b);
   });
 }
 
@@ -1187,199 +1680,147 @@ function renderPlaybooks(){
   const root = $("#pbgrid");
   root.innerHTML = "";
   const q = state.pbQuery.trim().toLowerCase();
-  let shown = 0;
-  PLAYBOOK_GROUPS.forEach((g, gi) => {
+  let count = 0;
+  PLAYBOOK_GROUPS.forEach(g => {
     if(state.pbGroup !== "all" && state.pbGroup !== g.key) return;
-    const items = PLAYBOOKS.filter(p => p.g === g.key && (!q || haystackPlaybook(p).includes(q)));
+    const items = PLAYBOOKS.filter(p => p.g === g.key && (!q || (p.n + " " + p.t + " " + p.detail).toLowerCase().includes(q)));
     if(!items.length) return;
-    const band = el("div", "band");
-    band.style.animationDelay = (gi * 40) + "ms";
-    const head = el("div", "band-head");
-    const h3 = el("h3"); h3.textContent = g.label;
-    const ct = el("span", "ct"); ct.textContent = items.length + (items.length === 1 ? " playbook" : " playbooks");
-    const ln = el("span", "ln");
-    head.append(h3, ct, ln);
-    band.appendChild(head);
-    const desc = el("p", "band-desc"); desc.textContent = g.desc;
-    band.appendChild(desc);
-    const grid = el("div", "grid pb");
-    items.forEach((p, i) => {
-      const b = el("button", "card" + (p.meta ? " meta-card" : ""));
-      b.dataset.id = p.id;
+    const block = el("div", "group-block");
+    const head = el("div", "group-title");
+    head.append(el("span", "", g.label), el("span", "", items.length));
+    block.appendChild(head);
+    items.forEach(p => {
+      const b = el("button", "row-btn");
       b.type = "button";
-      b.style.animationDelay = (i * 25) + "ms";
-      const nm = el("div", "nm"); nm.textContent = p.n;
-      const tr = el("div", "tr"); tr.textContent = p.t;
-      b.append(nm, tr);
+      b.append(el("span", "row-name", p.n), el("span", "row-desc", p.t));
       b.addEventListener("click", () => openDialog("playbook", p));
-      grid.appendChild(b);
-      shown++;
+      block.appendChild(b);
+      count++;
     });
-    band.appendChild(grid);
-    root.appendChild(band);
+    root.appendChild(block);
   });
-  if(!shown){
-    const empty = el("p", "empty");
-    empty.textContent = "No playbook matches that. Try a shorter word, or tap Figure it out.";
-    root.appendChild(empty);
-  }
+  if(!count) root.appendChild(el("p", "sec-sub", "No playbooks match that filter."));
 }
 
-function renderSkills(){
-  const root = $("#skgrid");
-  root.innerHTML = "";
-  const q = state.skQuery.trim().toLowerCase();
-  let shown = 0;
-  SKILL_GROUPS.forEach((g, gi) => {
-    if(state.skGroup !== "all" && state.skGroup !== g.key) return;
-    const items = SKILLS.filter(s => s.g === g.key && (!q || haystackSkill(s).includes(q)));
-    if(!items.length) return;
-    const band = el("div", "band");
-    band.style.animationDelay = (gi * 40) + "ms";
-    const head = el("div", "band-head");
-    const h3 = el("h3"); h3.textContent = g.label;
-    const ct = el("span", "ct"); ct.textContent = items.length + (items.length === 1 ? " skill" : " skills");
-    const ln = el("span", "ln");
-    head.append(h3, ct, ln);
-    band.appendChild(head);
-    const desc = el("p", "band-desc"); desc.textContent = g.desc;
-    band.appendChild(desc);
-    const grid = el("div", "grid sk");
-    items.forEach((s, i) => {
-      const b = el("button", "chip");
-      b.type = "button";
-      b.dataset.cmd = s.cmd;
-      b.style.animationDelay = (i * 20) + "ms";
-      const cmd = el("div", "cmd"); cmd.textContent = s.cmd;
-      const when = el("div", "when"); when.textContent = s.when;
-      b.append(cmd, when);
-      b.addEventListener("click", () => openDialog("skill", s));
-      grid.appendChild(b);
-      shown++;
-    });
-    band.appendChild(grid);
-    root.appendChild(band);
+function renderPrompts(){
+  const flt = $("#nowfilters");
+  flt.innerHTML = "";
+  NOW_GROUPS.forEach(g => {
+    const b = el("button", "pill" + (state.nowGroup === g ? " on" : ""), g);
+    b.type = "button";
+    b.addEventListener("click", () => { state.nowGroup = g; renderPrompts(); });
+    flt.appendChild(b);
   });
-  if(!shown){
-    const empty = el("p", "empty");
-    empty.textContent = "No skill matches that. Try the command name, like /how.";
-    root.appendChild(empty);
+  const grid = $("#nowgrid");
+  grid.innerHTML = "";
+  NOW.filter(n => state.nowGroup === "All" || n.g === state.nowGroup).forEach(item => {
+    const row = el("div", "prompt-row");
+    const top = el("div", "prompt-row-top");
+    const left = el("div");
+    left.append(el("div", "prompt-title", item.title), el("div", "prompt-blurb", item.blurb));
+    const cp = el("button", "copy-btn", "Copy");
+    cp.type = "button";
+    cp.addEventListener("click", () => copyText(item.prompt, cp));
+    top.append(left, cp);
+    row.append(top, el("div", "prompt-code", item.prompt));
+    grid.appendChild(row);
+  });
+
+  const pairs = $("#pairs");
+  if(!pairs.childNodes.length){
+    CHOICES.forEach(c => {
+      const row = el("div", "choice-row");
+      row.appendChild(el("p", "choice-q", c.q));
+      const g = el("div", "choice-grid");
+      [c.a, c.b].forEach(side => {
+        const b = el("button", "choice-side");
+        b.type = "button";
+        b.append(el("span", "lbl", side.label), el("span", "txt", side.when));
+        b.addEventListener("click", () => {
+          if(side.kind === "playbook"){
+            const p = PLAYBOOKS.find(x => x.id === side.id);
+            if(p) openDialog("playbook", p);
+          } else {
+            const s = SKILLS.find(x => x.cmd === side.cmd);
+            if(s) openDialog("skill", s);
+          }
+        });
+        g.appendChild(b);
+      });
+      row.appendChild(g);
+      pairs.appendChild(row);
+    });
+  }
+
+  const drifts = $("#drifts");
+  if(!drifts.childNodes.length){
+    DRIFT.forEach(d => {
+      const row = el("div", "drift-row");
+      const cp = el("button", "copy-btn", "Copy");
+      cp.type = "button";
+      cp.addEventListener("click", () => copyText(d.say, cp));
+      row.append(el("div", "drift-see", d.see), el("div", "drift-say", d.say), cp);
+      drifts.appendChild(row);
+    });
   }
 }
 
 function renderPrinciples(){
   const root = $("#pstack");
   root.innerHTML = "";
-  GROUPS.forEach((g, gi) => {
-    const band = el("div", "band");
-    band.style.animationDelay = (gi * 60) + "ms";
-    const head = el("div", "band-head");
-    const tick = el("span", "tick"); tick.style.background = g.color;
-    const h3 = el("h3"); h3.textContent = g.label;
-    const ct = el("span", "ct"); ct.textContent = PRINCIPLES.filter(p => p.g === g.key).length + " rules";
-    const ln = el("span", "ln");
-    head.append(tick, h3, ct, ln);
-    band.appendChild(head);
-    const desc = el("p", "band-desc"); desc.textContent = g.desc;
-    band.appendChild(desc);
-    const bricks = el("div", "bricks");
-    PRINCIPLES.filter(p => p.g === g.key).forEach((p, i) => {
-      const bk = el("button", "brick");
-      bk.type = "button";
-      bk.dataset.slug = slugPrinciple(p.n);
-      bk.style.setProperty("--c", g.color);
-      bk.style.animationDelay = (i * 35) + "ms";
-      const pn = el("div", "pn"); pn.textContent = p.n;
-      const pa = el("div", "pa"); pa.textContent = p.applies;
-      bk.append(pn, pa);
-      bk.addEventListener("click", () => openDialog("principle", { ...p, group: g.label }));
-      bricks.appendChild(bk);
+  GROUPS.forEach(g => {
+    const items = PRINCIPLES.filter(p => p.g === g.key);
+    const block = el("div", "group-block");
+    const head = el("div", "group-title");
+    head.append(el("span", "", g.label), el("span", "", items.length + " rules"));
+    block.appendChild(head);
+    items.forEach(p => {
+      const b = el("button", "row-btn");
+      b.type = "button";
+      b.append(el("span", "row-name", p.n), el("span", "row-desc", p.rule));
+      b.addEventListener("click", () => openDialog("principle", { ...p, group: g.label }));
+      block.appendChild(b);
     });
-    band.appendChild(bricks);
-    root.appendChild(band);
+    root.appendChild(block);
   });
 }
 
 function renderModels(){
-  const codex = $("#codex-models");
-  CODEX_MODELS.forEach(({ role, model }) => {
-    const card = el("div", "mcard");
-    const title = el("div", "mrole"); title.textContent = role;
-    const route = el("code", "mowns"); route.textContent = model;
-    card.append(title, route);
-    codex.appendChild(card);
+  const mgrid = $("#mgrid");
+  MODELS.forEach(m => {
+    const row = el("div", "model-row");
+    row.append(
+      el("div", "model-role", m.r + (m.k === "panel" ? " (panel)" : "")),
+      el("div", "model-val", m.o)
+    );
+    mgrid.appendChild(row);
   });
-  const grid = $("#mgrid");
-  MODELS.forEach((m, i) => {
-    const card = el("div", "mcard");
-    card.style.animationDelay = (i * 25) + "ms";
-    const role = el("div", "mrole"); role.textContent = m.r;
-    const badge = el("span", "kind" + (m.k === "panel" ? " panel" : ""));
-    badge.textContent = m.k === "panel" ? "panel · multi-model" : "single model";
-    const owns = el("div", "mowns"); owns.textContent = m.o;
-    card.append(role, badge, owns);
-    grid.appendChild(card);
+  const cgrid = $("#codex-models");
+  CODEX_MODELS.forEach(m => {
+    const row = el("div", "model-row");
+    const v = el("div", "model-val");
+    v.appendChild(el("code", "", m.model));
+    row.append(el("div", "model-role", m.role), v);
+    cgrid.appendChild(row);
   });
 }
 
-function renderExamples(){
-  const wrap = $("#exchips");
-  EXAMPLE_CHIPS.forEach(c => {
-    const b = el("button", "exchip");
-    b.type = "button";
-    b.textContent = c.label;
-    b.addEventListener("click", () => {
-      const input = $("#task");
-      input.value = c.text;
-      showVerdict(c.text);
-      input.focus({ preventScroll: true });
-      const verdict = $("#verdict");
-      if(verdict) setTimeout(() => verdict.scrollIntoView({ behavior:"smooth", block:"nearest" }), 60);
-    });
-    wrap.appendChild(b);
-  });
-}
-
+/* ---------- Detail Dialog ---------- */
 function addField(parent, k, v){
-  const f = el("div", "field");
-  const kk = el("div", "k"); kk.textContent = k;
-  const vv = el("div", "v"); vv.textContent = v;
-  f.append(kk, vv);
+  const f = el("div", "dfield");
+  f.append(el("div", "dfield-k", k), el("div", "dfield-v", v));
   parent.appendChild(f);
 }
 
-function addPrompt(parent, label, text){
-  const f = el("div", "field");
-  const kk = el("div", "k"); kk.textContent = label;
-  const box = el("div", "prompt"); box.textContent = text;
-  const btn = el("button", "copy");
+function addPromptField(parent, label, text){
+  const f = el("div", "dfield");
+  f.append(el("div", "dfield-k", label), el("div", "prompt-code", text));
+  const btn = el("button", "copy-btn", "Copy prompt");
   btn.type = "button";
-  btn.textContent = "Copy prompt";
   btn.style.marginTop = "8px";
   btn.addEventListener("click", () => copyText(text, btn));
-  f.append(kk, box, btn);
+  f.appendChild(btn);
   parent.appendChild(f);
-}
-
-function addChipRow(parent, label, items, onClick){
-  if(!items || !items.length) return;
-  const f = el("div", "field");
-  const kk = el("div", "k"); kk.textContent = label;
-  const row = el("div", "chiprow");
-  items.forEach(item => {
-    const b = el("button");
-    b.type = "button";
-    b.textContent = item.label;
-    b.addEventListener("click", () => onClick(item));
-    row.appendChild(b);
-  });
-  f.append(kk, row);
-  parent.appendChild(f);
-}
-
-function setHash(h){
-  if(location.hash === h) return;
-  history.replaceState(null, "", h || location.pathname + location.search);
 }
 
 function openDialog(kind, data){
@@ -1390,32 +1831,48 @@ function openDialog(kind, data){
     title.textContent = data.n;
     addField(body, "Matches when", data.t);
     addField(body, "What it does", data.detail);
-    if(data.example) addPrompt(body, "What to type", data.example);
-    addChipRow(body, "Skills often nearby", (data.skills || []).map(cmd => ({label: cmd, cmd})), item => {
-      const s = SKILLS.find(x => x.cmd === item.cmd);
-      if(s) openDialog("skill", s);
-    });
-    setHash("#pb-" + data.id);
+    if(data.example) addPromptField(body, "What to type", data.example);
+    if(data.skills && data.skills.length){
+      const f = el("div", "dfield");
+      f.appendChild(el("div", "dfield-k", "Related skills"));
+      const row = el("div", "dchips");
+      data.skills.forEach(cmd => {
+        const s = SKILLS.find(x => x.cmd === cmd);
+        if(!s) return;
+        const b = el("button", "dchip", cmd);
+        b.type = "button";
+        b.addEventListener("click", () => openDialog("skill", s));
+        row.appendChild(b);
+      });
+      f.appendChild(row);
+      body.appendChild(f);
+    }
   } else if(kind === "skill"){
     cat.textContent = "Skill";
     title.textContent = data.cmd;
-    addField(body, "Use it when", data.when);
-    if(data.example) addPrompt(body, "What to type", data.example);
-    addChipRow(body, "Related playbooks", (data.playbooks || []).map(id => {
-      const p = PLAYBOOKS.find(x => x.id === id);
-      return p ? {label: p.n, id: p.id} : null;
-    }).filter(Boolean), item => {
-      const p = PLAYBOOKS.find(x => x.id === item.id);
-      if(p) openDialog("playbook", p);
-    });
-    setHash("#sk-" + data.cmd.replace(/^\//, ""));
-  } else {
+    addField(body, "When to use", data.when);
+    if(data.example) addPromptField(body, "What to type", data.example);
+    if(data.playbooks && data.playbooks.length){
+      const f = el("div", "dfield");
+      f.appendChild(el("div", "dfield-k", "Related playbooks"));
+      const row = el("div", "dchips");
+      data.playbooks.forEach(id => {
+        const p = PLAYBOOKS.find(x => x.id === id);
+        if(!p) return;
+        const b = el("button", "dchip", p.n);
+        b.type = "button";
+        b.addEventListener("click", () => openDialog("playbook", p));
+        row.appendChild(b);
+      });
+      f.appendChild(row);
+      body.appendChild(f);
+    }
+  } else if(kind === "principle"){
     cat.textContent = data.group + " principle";
     title.textContent = data.n;
-    addField(body, "When it applies", data.applies);
-    addField(body, "The rule", data.rule);
-    if(data.steer) addPrompt(body, "Say this to steer", data.steer);
-    setHash("#pr-" + slugPrinciple(data.n));
+    addField(body, "Applies when", data.applies);
+    addField(body, "Rule", data.rule);
+    if(data.steer) addPromptField(body, "Say this to steer", data.steer);
   }
   $("#overlay").classList.add("open");
   document.body.style.overflow = "hidden";
@@ -1425,220 +1882,173 @@ function openDialog(kind, data){
 function closeDialog(){
   $("#overlay").classList.remove("open");
   document.body.style.overflow = "";
-  const h = location.hash;
-  if(/^#(pb|sk|pr)-/.test(h)) setHash(state.hashBeforeDialog || "#playbooks");
 }
 
-function scorePlaybooks(text){
-  const t = text.toLowerCase();
-  if(!t.trim()) return [];
-  const out = [];
-  for(const id in KEYWORDS){
-    const hits = KEYWORDS[id].filter(k => t.includes(k));
-    if(hits.length) out.push({ id, hits, score: hits.length });
-  }
-  out.sort((a, b) => b.score - a.score || b.hits.length - a.hits.length);
-  return out;
+/* ---------- Global Quick Search ---------- */
+function openSearch(){
+  $("#search-overlay").classList.add("open");
+  document.body.style.overflow = "hidden";
+  const inp = $("#findq");
+  inp.value = "";
+  renderSearchHits("");
+  inp.focus();
 }
 
-function clearHighlights(){
-  document.querySelectorAll("#pbgrid .card").forEach(c => {
-    c.classList.remove("recommended", "dimmed");
-  });
+function closeSearch(){
+  $("#search-overlay").classList.remove("open");
+  document.body.style.overflow = "";
 }
 
-function revealPlaybook(id){
-  const pb = PLAYBOOKS.find(p => p.id === id);
-  if(!pb) return;
-  if(state.pbQuery.trim()){
-    state.pbQuery = "";
-    const box = $("#pbq");
-    if(box) box.value = "";
-  }
-  if(state.pbGroup !== pb.g){
-    state.pbGroup = pb.g;
-    renderPlaybookFilters();
-  }
-  renderPlaybooks();
-}
+function renderSearchHits(query){
+  const root = $("#findhits");
+  root.innerHTML = "";
+  const q = query.trim().toLowerCase();
+  const hits = [];
 
-function showVerdict(text){
-  const v = $("#verdict");
-  const results = scorePlaybooks(text);
-  if(!text.trim()){
-    if(state.pbGroup !== "all" || state.pbQuery.trim()){
-      state.pbGroup = "all";
-      state.pbQuery = "";
-      const box = $("#pbq");
-      if(box) box.value = "";
-      renderPlaybookFilters();
-      renderPlaybooks();
-    }
-    clearHighlights();
-    v.innerHTML = "";
-    return;
-  }
-  const focusId = results.length ? results[0].id : "figure-it-out";
-  revealPlaybook(focusId);
-  clearHighlights();
-  if(!results.length){
-    const fig = PLAYBOOKS.find(p => p.id === "figure-it-out");
-    const card = document.querySelector('#pbgrid .card[data-id="figure-it-out"]');
-    if(card) card.classList.add("recommended");
-    const prompt = fig && fig.example ? fig.example : "/poteto-mode " + text.trim();
-    v.innerHTML =
-      '<div class="vcard">' +
-        '<p class="vtop">No clear keyword match. pstack would use <span class="pick">Figure it out</span>.</p>' +
-        '<p class="vnext">That fallback designs a bespoke playbook when none of the bundled recipes fit.</p>' +
-        '<div class="vactions">' +
-          '<button class="copy" type="button" data-copy-prompt="' + prompt.replace(/"/g, "&quot;") + '">Copy what to type</button>' +
-          '<button class="copy" type="button" data-open-pb="figure-it-out">Open playbook</button>' +
-        "</div>" +
-      "</div>";
-    const copyBtn = v.querySelector("[data-copy-prompt]");
-    if(copyBtn) copyBtn.addEventListener("click", () => copyText(copyBtn.getAttribute("data-copy-prompt"), copyBtn));
-    const openBtn = v.querySelector("[data-open-pb]");
-    if(openBtn && fig) openBtn.addEventListener("click", () => openDialog("playbook", fig));
-    return;
-  }
-  const top = results[0];
-  const pb = PLAYBOOKS.find(p => p.id === top.id);
-  document.querySelectorAll("#pbgrid .card").forEach(c => {
-    if(c.dataset.id === top.id) c.classList.add("recommended");
-    else c.classList.add("dimmed");
-  });
-  const kwHtml = top.hits.slice(0, 5).map(h => '<span class="kw">' + h + "</span>").join("");
-  const also = results.length > 1
-    ? ' <span class="why">also in range: ' + results.slice(1, 3).map(r => PLAYBOOKS.find(p => p.id === r.id).n).join(", ") + "</span>"
-    : "";
-  const prompt = pb.example && !pb.meta ? pb.example : "/poteto-mode " + text.trim();
-  const skillBtns = (pb.skills || []).map(cmd => '<button type="button" data-open-skill="' + cmd + '">' + cmd + "</button>").join("");
-  v.innerHTML =
-    '<div class="vcard">' +
-      '<p class="vtop">This demo would route to <span class="pick">' + pb.n + "</span>.</p>" +
-      '<p class="vnext">matched ' + kwHtml + also + "</p>" +
-      '<div class="vactions">' +
-        '<button class="copy" type="button" data-copy-prompt="' + prompt.replace(/"/g, "&quot;") + '">Copy what to type</button>' +
-        '<button class="copy" type="button" data-open-pb="' + pb.id + '">Open playbook</button>' +
-      "</div>" +
-      (skillBtns ? '<div class="rel">' + skillBtns + "</div>" : "") +
-    "</div>";
-  const copyBtn = v.querySelector("[data-copy-prompt]");
-  if(copyBtn) copyBtn.addEventListener("click", () => copyText(copyBtn.getAttribute("data-copy-prompt"), copyBtn));
-  const openBtn = v.querySelector("[data-open-pb]");
-  if(openBtn) openBtn.addEventListener("click", () => openDialog("playbook", pb));
-  v.querySelectorAll("[data-open-skill]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const s = SKILLS.find(x => x.cmd === btn.getAttribute("data-open-skill"));
-      if(s) openDialog("skill", s);
+  RELEASES.forEach(r => {
+    const hay = `v${r.version} ${r.headline} ${r.summary} ${(r.bullets||[]).join(" ")} ${(r.tags||[]).join(" ")}`.toLowerCase();
+    if(!q || hay.includes(q)) hits.push({
+      kind: "Release",
+      title: `v${r.version} — ${r.headline}`,
+      sub: r.summary,
+      act: () => { closeSearch(); location.href = "changelog.html#v" + r.version; }
     });
   });
-}
-
-function openFromHash(){
-  const h = decodeURIComponent(location.hash || "");
-  if(h.startsWith("#pb-")){
-    const p = PLAYBOOKS.find(x => x.id === h.slice(4));
-    if(p){ state.hashBeforeDialog = "#playbooks"; openDialog("playbook", p); }
-  } else if(h.startsWith("#sk-")){
-    const s = SKILLS.find(x => x.cmd.replace(/^\//, "") === h.slice(4));
-    if(s){ state.hashBeforeDialog = "#skills"; openDialog("skill", s); }
-  } else if(h.startsWith("#pr-")){
-    const p = PRINCIPLES.find(x => slugPrinciple(x.n) === h.slice(4));
-    if(p){
-      const g = GROUPS.find(x => x.key === p.g);
-      state.hashBeforeDialog = "#principles";
-      openDialog("principle", { ...p, group: g ? g.label : p.g });
-    }
-  }
-}
-
-function watchNav(){
-  if(typeof IntersectionObserver !== "function") return;
-  const links = $$("nav.bar a").filter(a => a.hash);
-  const sections = links.map(a => document.querySelector(a.hash)).filter(Boolean);
-  const io = new IntersectionObserver(entries => {
-    const vis = entries.filter(e => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-    if(!vis) return;
-    links.forEach(a => a.classList.toggle("on", a.hash === "#" + vis.target.id));
-  }, { rootMargin:"-20% 0px -65% 0px", threshold:[0.1, 0.25, 0.5] });
-  sections.forEach(s => io.observe(s));
-}
-
-function openNowHash(){
-  const id = (location.hash || "").replace(/^#/, "");
-  if(!id.startsWith("now-")) return;
-  const node = document.getElementById(id);
-  if(!node) return;
-  node.scrollIntoView({ behavior:"smooth", block:"center" });
-  node.classList.add("flash");
-  setTimeout(() => node.classList.remove("flash"), 1600);
-}
-
-let exIdx = 0, exFrozen = false;
-function rotateExample(){
-  if(exFrozen) return;
-  const input = $("#task");
-  if(document.activeElement === input || input.value) return;
-  input.placeholder = EXAMPLES[exIdx];
-  exIdx = (exIdx + 1) % EXAMPLES.length;
-}
-
-function init(){
-  renderNow();
-  renderChoices();
-  renderDrift();
-  renderPlaybookFilters();
-  renderSkillFilters();
-  renderPlaybooks();
-  renderSkills();
-  renderPrinciples();
-  renderModels();
-  renderExamples();
-  watchNav();
-
-  const input = $("#task");
-  input.addEventListener("input", () => { showVerdict(input.value); });
-  input.addEventListener("focus", () => { exFrozen = true; if(input.placeholder.startsWith("Describe")) input.placeholder = "e.g. " + EXAMPLES[0]; });
-  input.addEventListener("blur", () => { exFrozen = false; if(!input.value) input.placeholder = "Describe a task and watch the playbook light up…"; });
-
-  $("#pbq").addEventListener("input", e => { state.pbQuery = e.target.value; renderPlaybooks(); showVerdict(input.value); });
-  $("#skq").addEventListener("input", e => { state.skQuery = e.target.value; renderSkills(); });
-  $("#findq").addEventListener("input", e => renderFindHits(e.target.value));
-  $("#findbtn").addEventListener("click", () => {
-    if($("#findpop").classList.contains("open")) closeFind();
-    else openFind();
+  SKILLS.forEach(s => {
+    if(!q || (s.cmd + " " + s.when).toLowerCase().includes(q)) hits.push({
+      kind: "Skill",
+      title: s.cmd,
+      sub: s.when,
+      act: () => { closeSearch(); openDialog("skill", s); }
+    });
+  });
+  PLAYBOOKS.forEach(p => {
+    if(!q || (p.n + " " + p.t + " " + p.detail).toLowerCase().includes(q)) hits.push({
+      kind: "Playbook",
+      title: p.n,
+      sub: p.t,
+      act: () => { closeSearch(); openDialog("playbook", p); }
+    });
+  });
+  PRINCIPLES.forEach(p => {
+    if(!q || (p.n + " " + p.applies + " " + p.rule).toLowerCase().includes(q)) hits.push({
+      kind: "Principle",
+      title: p.n,
+      sub: p.rule,
+      act: () => {
+        closeSearch();
+        const g = GROUPS.find(x => x.key === p.g);
+        openDialog("principle", { ...p, group: g ? g.label : p.g });
+      }
+    });
   });
 
-  document.addEventListener("click", e => {
-    const btn = e.target.closest("[data-copy]");
-    if(btn) copyText(btn.getAttribute("data-copy"), btn);
-    if($("#findpop").classList.contains("open") && !e.target.closest("#findpop") && !e.target.closest("#findbtn")) closeFind();
+  const shown = q ? hits.slice(0, 14) : hits.slice(0, 8);
+  if(!shown.length){
+    root.appendChild(el("p", "sec-sub", "No matches found."));
+    return;
+  }
+  shown.forEach(h => {
+    const b = el("button", "shit");
+    b.type = "button";
+    b.append(el("div", "shit-k", h.kind), el("div", "shit-t", h.title), el("div", "shit-s", h.sub));
+    b.addEventListener("click", h.act);
+    root.appendChild(b);
+  });
+}
+
+/* ---------- Init ---------- */
+function init(){
+  renderReleasesSection();
+  renderExamples();
+  renderSkillFilters();
+  renderSkills();
+  renderPlaybookFilters();
+  renderPlaybooks();
+  renderPrompts();
+  renderPrinciples();
+  renderModels();
+
+  $("#compare-from").addEventListener("change", e => {
+    state.compareFrom = e.target.value;
+    renderCompare();
+  });
+  $("#compare-clear").addEventListener("click", () => {
+    state.compareFrom = "";
+    $("#compare-from").value = "";
+    renderCompare();
+  });
+
+  $$("[data-agent]").forEach(b => {
+    b.addEventListener("click", () => {
+      const ag = b.dataset.agent;
+      $$("[data-agent]").forEach(x => {
+        const on = x.dataset.agent === ag;
+        x.classList.toggle("on", on);
+        x.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      $("#start-cursor").hidden = ag !== "cursor";
+      $("#start-claude").hidden = ag !== "claude";
+      $("#start-codex").hidden = ag !== "codex";
+    });
+  });
+
+  $$("[data-density]").forEach(b => {
+    b.addEventListener("click", () => {
+      const mode = b.dataset.density;
+      $$("[data-density]").forEach(x => x.classList.toggle("on", x === b));
+      $("#releases-list").classList.toggle("compact", mode === "compact");
+    });
+  });
+
+  $$("#ref-tabs .tab").forEach(b => {
+    b.addEventListener("click", () => switchRefTab(b.dataset.tab));
+  });
+
+  $("#task").addEventListener("input", e => showVerdict(e.target.value));
+  $("#skq").addEventListener("input", e => { state.skQuery = e.target.value; renderSkills(); });
+  $("#pbq").addEventListener("input", e => { state.pbQuery = e.target.value; renderPlaybooks(); });
+  $("#findq").addEventListener("input", e => renderSearchHits(e.target.value));
+
+  $("#open-search").addEventListener("click", openSearch);
+  $("#search-close").addEventListener("click", closeSearch);
+  $("#search-overlay").addEventListener("click", e => { if(e.target === $("#search-overlay")) closeSearch(); });
+
+  const applyTheme = t => {
+    document.documentElement.dataset.theme = t;
+    const btn = $("#theme-toggle");
+    if(btn) btn.textContent = t === "light" ? "☾" : "☀";
+    try{ localStorage.setItem("pstack-theme", t); }catch{}
+  };
+  try{
+    const saved = localStorage.getItem("pstack-theme");
+    if(saved === "light" || saved === "dark") applyTheme(saved);
+  }catch{}
+  $("#theme-toggle").addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+    applyTheme(next);
   });
 
   $("#close").addEventListener("click", closeDialog);
   $("#overlay").addEventListener("click", e => { if(e.target === $("#overlay")) closeDialog(); });
+
+  document.addEventListener("click", e => {
+    const btn = e.target.closest("[data-copy]");
+    if(btn) copyText(btn.getAttribute("data-copy"), btn);
+  });
+
   document.addEventListener("keydown", e => {
     if(e.key === "Escape"){
-      if($("#findpop").classList.contains("open")){ closeFind(); return; }
-      closeDialog();
-      return;
+      if($("#search-overlay").classList.contains("open")){ closeSearch(); return; }
+      if($("#overlay").classList.contains("open")){ closeDialog(); return; }
     }
     if(e.key === "/" && !e.metaKey && !e.ctrlKey && !e.altKey){
       const tag = document.activeElement && document.activeElement.tagName;
-      if(tag === "INPUT" || tag === "TEXTAREA") return;
-      if($("#overlay").classList.contains("open") || $("#findpop").classList.contains("open")) return;
+      if(tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
       e.preventDefault();
-      openFind();
+      openSearch();
     }
   });
-
-  window.addEventListener("hashchange", () => { openFromHash(); openNowHash(); });
-  if(/^#(pb|sk|pr)-/.test(location.hash)) openFromHash();
-  openNowHash();
-
-  setInterval(rotateExample, 3400);
-  rotateExample();
 }
 
 init();

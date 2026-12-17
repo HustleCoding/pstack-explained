@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Generate AI-friendly static files from changelog.json and index.html data."""
+"""Generate minimalist changelog.html, changelog.md, llms-full.txt, and inject latest releases into index.html."""
 import json
 import os
+import re
 import subprocess
 import sys
-from datetime import datetime, timezone
+from datetime import datetime
 from html import escape
 
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -40,7 +41,7 @@ def extract_index_data():
         )
         return json.loads(result.stdout)
     except FileNotFoundError:
-        print("Node.js is required to extract index.html data. Install Node or run in an environment that has it.", file=sys.stderr)
+        print("Node.js is required to extract index.html data.", file=sys.stderr)
         raise
     except subprocess.CalledProcessError as e:
         print(f"extract-data.js failed: {e.stderr}", file=sys.stderr)
@@ -51,81 +52,246 @@ def format_date(iso_date):
     try:
         return datetime.fromisoformat(iso_date.replace("Z", "+00:00")).strftime("%Y-%m-%d")
     except Exception:
-        return iso_date
+        return (iso_date or "")[:10]
+
+
+def format_pretty_date(iso_date):
+    try:
+        dt = datetime.fromisoformat(iso_date.replace("Z", "+00:00"))
+        return dt.strftime("%b ") + str(dt.day) + dt.strftime(", %Y")
+    except Exception:
+        return format_date(iso_date)
+
+
+def tag_class(tag):
+    low = (tag or "").lower()
+    if "skill" in low:
+        return "tag skill"
+    if "playbook" in low:
+        return "tag play"
+    if "model" in low:
+        return "tag model"
+    if "verif" in low:
+        return "tag verif"
+    return "tag"
+
+
+def safe_json_for_script(obj):
+    return json.dumps(obj, ensure_ascii=False).replace("</", "<\\/")
+
+
+def update_index_releases(changelog):
+    releases = changelog.get("releases", [])
+    latest_version = changelog.get("latestVersion") or (releases[0]["version"] if releases else "")
+    meta = {
+        "latestVersion": latest_version,
+        "lastUpdatedAt": changelog.get("lastUpdatedAt", ""),
+        "totalReleases": len(releases),
+    }
+    # Keep top 25 releases inline in index.html with only the fields the UI uses
+    compact_releases = [
+        {
+            "version": r.get("version", ""),
+            "date": (r.get("date") or "")[:10],
+            "headline": r.get("headline", ""),
+            "summary": r.get("summary", ""),
+            "tags": r.get("tags") or [],
+            "newSkills": r.get("newSkills") or [],
+            "tryPrompt": r.get("tryPrompt", ""),
+            "bullets": (r.get("bullets") or [])[:3],
+            "commits": [
+                {
+                    "sha": (c.get("sha") or "")[:7],
+                    "title": c.get("title", ""),
+                    "url": c.get("url", ""),
+                }
+                for c in (r.get("commits") or [])
+            ],
+        }
+        for r in releases[:25]
+    ]
+
+    with open(INDEX_FILE, "r", encoding="utf-8") as f:
+        html = f.read()
+
+    pattern = re.compile(r"/\* RELEASES_DATA_START \*/.*?/\* RELEASES_DATA_END \*/", re.S)
+    if not pattern.search(html):
+        print("Warning: RELEASES_DATA_START markers not found in index.html; skipping inline release update.", file=sys.stderr)
+        return
+
+    replacement = (
+        "/* RELEASES_DATA_START */\n"
+        f"const RELEASES_META = {safe_json_for_script(meta)};\n"
+        f"const RELEASES = {safe_json_for_script(compact_releases)};\n"
+        "/* RELEASES_DATA_END */"
+    )
+    updated = pattern.sub(lambda _: replacement, html, count=1)
+
+    if latest_version:
+        updated = re.sub(
+            r'(<span class="ver-pill" id="latest-pill">)[^<]*(</span>)',
+            rf"\g<1>v{escape(latest_version)}\g<2>",
+            updated,
+            count=1,
+        )
+        updated = re.sub(
+            r'(<strong id="compare-to"[^>]*>)[^<]*(</strong>)',
+            rf"\g<1>v{escape(latest_version)}\g<2>",
+            updated,
+            count=1,
+        )
+        latest_date = format_pretty_date(releases[0].get("date", "")) if releases else ""
+        status_text = f"Latest upstream release: v{escape(latest_version)}" + (f" · {escape(latest_date)}" if latest_date else "")
+        updated = re.sub(
+            r'(<span id="hero-status">)[^<]*(</span>)',
+            rf"\g<1>{status_text}\g<2>",
+            updated,
+            count=1,
+        )
+
+    save_file(INDEX_FILE, updated)
 
 
 def generate_changelog_md(changelog):
+    releases = changelog.get("releases", [])
+    latest_version = changelog.get("latestVersion", "")
     lines = [
-        "# pstack upstream changelog",
+        "# pstack releases & upstream changelog",
         "",
+        f"Latest version: v{latest_version}" if latest_version else "Latest version: unknown",
         f"Source: {changelog.get('sourceUrl', SOURCE_URL)}",
         f"Last synced: {changelog.get('lastUpdatedAt', 'unknown')}",
-        f"Last commit: {changelog.get('lastCommitSha', '')}",
-        "",
-        "## Recent changes",
         "",
     ]
-    for entry in changelog.get("entries", []):
-        date = format_date(entry.get("date", ""))
-        title = entry.get("title", "")
-        sha = entry.get("sha", "")[:7]
-        author = entry.get("author", "")
-        url = entry.get("url", "")
-        lines.append(f"- [{date}] [{title}]({url}) ({sha}) by {author}")
-    if not changelog.get("entries"):
-        lines.append("No changelog entries yet.")
-    lines.append("")
+
+    if releases:
+        for r in releases:
+            ver = r.get("version", "")
+            dt = format_date(r.get("date", ""))
+            headline = r.get("headline", "")
+            tags = ", ".join(r.get("tags") or [])
+            tag_str = f" [{tags}]" if tags else ""
+            lines.append(f"## v{ver} ({dt}) — {headline}{tag_str}")
+            lines.append("")
+            if r.get("summary"):
+                lines.append(r["summary"])
+                lines.append("")
+            bullets = [b for b in (r.get("bullets") or []) if b != r.get("summary") and b != headline]
+            for b in bullets:
+                lines.append(f"- {b}")
+            if bullets:
+                lines.append("")
+            commits = r.get("commits") or []
+            if commits:
+                commit_links = ", ".join(
+                    f"[{(c.get('sha') or '')[:7]}]({c.get('url', '')})" for c in commits
+                )
+                lines.append(f"Commits: {commit_links}")
+                lines.append("")
+    else:
+        lines.append("No releases yet.")
+        lines.append("")
+
     return "\n".join(lines)
 
 
 def generate_changelog_html(changelog):
-    entries = changelog.get("entries", [])
+    releases = changelog.get("releases", [])
+    latest_version = changelog.get("latestVersion") or (releases[0]["version"] if releases else "")
     source_url = changelog.get("sourceUrl", SOURCE_URL)
     last_updated = changelog.get("lastUpdatedAt", "")
-    last_sha = changelog.get("lastCommitSha", "")
+    pretty_updated = format_pretty_date(last_updated) if last_updated else ""
 
-    meta_parts = []
-    if source_url:
-        meta_parts.append(f'Tracking <a href="{escape(source_url)}" target="_blank" rel="noopener">cursor/plugins/pstack</a>')
-    if last_updated:
-        try:
-            pretty = datetime.fromisoformat(last_updated.replace("Z", "+00:00")).strftime("%B %d, %Y")
-        except Exception:
-            pretty = last_updated
-        meta_parts.append(f'synced <span class="ch-time">{escape(pretty)}</span>')
-    meta_html = " · ".join(meta_parts) if meta_parts else ""
+    items_html = []
+    for idx, r in enumerate(releases):
+        ver = r.get("version", "")
+        dt = format_pretty_date(r.get("date", ""))
+        headline = escape(r.get("headline", ""))
+        summary = escape(r.get("summary", ""))
+        tags = r.get("tags") or []
+        tags_attr = escape(",".join(t.lower() for t in tags))
+        tags_html = "".join(f'<span class="{tag_class(t)}">{escape(t)}</span>' for t in tags)
 
-    if not entries:
-        list_html = '<p class="changelog-empty">No changelog entries yet.</p>'
-    else:
-        list_html = '<div class="changelog-list">\n'
-        for i, e in enumerate(entries):
-            date_str = format_date(e.get("date", ""))
-            title = escape(e.get("title", ""))
-            sha = escape((e.get("sha") or "")[:7])
-            author = escape(e.get("author", ""))
-            author_url = e.get("authorUrl", "")
-            url = e.get("url", "")
-            author_link = f'<a href="{escape(author_url)}" target="_blank" rel="noopener">{author}</a>' if author_url and author else author
-            url_attr = f' href="{escape(url)}" target="_blank" rel="noopener"' if url else ""
-            list_html += f'''      <div class="changelog-entry" style="animation-delay:{i*30}ms">
-        <div class="changelog-date">{escape(date_str)}</div>
-        <div class="changelog-body">
-          <div class="changelog-title"><a{url_attr}>{title}</a></div>
-          <div class="changelog-meta"><span class="ch-sha">{sha}</span> · {author_link}</div>
-        </div>
-      </div>\n'''
-        list_html += "    </div>"
+        bullets = [b for b in (r.get("bullets") or []) if b != r.get("summary") and b != r.get("headline")]
+        bullets_html = ""
+        if bullets:
+            lis = "".join(f"<li>{escape(b)}</li>" for b in bullets)
+            bullets_html = f'<ul class="rel-bullets">{lis}</ul>'
+
+        foot_parts = []
+        try_prompt = r.get("tryPrompt", "")
+        if try_prompt:
+            foot_parts.append(
+                f'<button class="cmd-chip" type="button" data-copy="{escape(try_prompt)}">'
+                f'<span class="lbl">Try</span>{escape(try_prompt)}</button>'
+            )
+        foot_html = f'<div class="rel-foot">{"".join(foot_parts)}</div>' if foot_parts else ""
+
+        commits = r.get("commits") or []
+        commits_html = ""
+        if commits:
+            c_lis = []
+            for c in commits:
+                sha = escape((c.get("sha") or "")[:7])
+                ctitle = escape(c.get("title", ""))
+                curl = escape(c.get("url", ""))
+                c_lis.append(
+                    f'<li><span class="sha">{sha}</span>'
+                    f'<a href="{curl}" target="_blank" rel="noopener">{ctitle}</a></li>'
+                )
+            noun = "commit" if len(commits) == 1 else "commits"
+            commits_html = (
+                f'<details class="rel-details">'
+                f'<summary>{len(commits)} {noun} ▾</summary>'
+                f'<ul class="rel-commits">{"".join(c_lis)}</ul>'
+                f'</details>'
+            )
+
+        search_blob = escape(
+            f"v{ver} {r.get('headline', '')} {r.get('summary', '')} "
+            f"{' '.join(r.get('bullets') or [])} {' '.join(tags)} {' '.join(r.get('newSkills') or [])}".lower()
+        )
+        latest_cls = " latest" if idx == 0 else ""
+
+        items_html.append(
+            f'''    <article class="rel-item{latest_cls}" id="v{escape(ver)}" data-tags="{tags_attr}" data-search="{search_blob}">
+      <div class="rel-meta">
+        <a class="rel-ver" href="#v{escape(ver)}">v{escape(ver)}</a>
+        <span class="rel-date">{escape(dt)}</span>
+        {tags_html}
+      </div>
+      <h2 class="rel-head">{headline}</h2>
+      {f'<p class="rel-sum">{summary}</p>' if summary else ''}
+      {bullets_html}
+      {foot_html}
+      {commits_html}
+    </article>'''
+        )
+
+    releases_list_html = "\n".join(items_html) if items_html else '<p class="sec-sub">No releases recorded yet.</p>'
+    compact_for_js = safe_json_for_script([
+        {
+            "version": r.get("version", ""),
+            "date": r.get("date", ""),
+            "headline": r.get("headline", ""),
+            "newSkills": r.get("newSkills") or [],
+            "tags": r.get("tags") or [],
+        }
+        for r in releases
+    ])
+
+    ver_pill = f"v{escape(latest_version)}" if latest_version else "changelog"
+    meta_note = f"Tracking {len(releases)} versions · synced {escape(pretty_updated)}" if pretty_updated else f"Tracking {len(releases)} versions"
 
     return f'''<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>pstack · upstream changelog</title>
-<meta name="description" content="Weekly upstream changelog for the pstack plugin in cursor/plugins.">
-<meta property="og:title" content="pstack · upstream changelog">
-<meta property="og:description" content="Weekly upstream changelog for the pstack plugin in cursor/plugins.">
+<title>pstack · version changelog</title>
+<meta name="description" content="Plain-English version-by-version changelog for the pstack plugin in cursor/plugins.">
+<meta property="og:title" content="pstack · version changelog">
+<meta property="og:description" content="Plain-English version-by-version changelog for the pstack plugin in cursor/plugins.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{SITE_URL}/changelog.html">
 <meta property="og:image" content="{SITE_URL}/og.png">
@@ -141,174 +307,473 @@ def generate_changelog_html(changelog):
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="shortcut icon" href="favicon.ico">
-<meta name="theme-color" content="#f7f4ee">
+<meta name="theme-color" content="#0A0C0B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-@font-face{{
-  font-family:"IBM VGA";
-  src:url("fonts/WebPlus_IBM_VGA_8x16.woff") format("woff");
-  font-weight:400; font-style:normal; font-display:swap;
-}}
 :root{{
-  --bg:#e6e1d6; --paper:#f7f4ee; --ink:#1c1915; --soft:#3d3832; --dim:#6a635a; --faint:#8d867c;
-  --line:#e0d9cc; --mark:#7f2d22;
-  --t-setup:#7f2d22; --t-sdlc:#3d3832; --t-orch:#7f2d22; --t-special:#3d3832;
-  --maxw:760px; --navh:0px;
-  --ff:"IBM VGA", ui-monospace, monospace;
-  --ff-mono:"IBM VGA", ui-monospace, monospace;
+  color-scheme:dark;
+  --bg:#0A0C0B;
+  --surface:#101311;
+  --surface-2:#141816;
+  --code-bg:#111513;
+  --ink:#F4F7EE;
+  --soft:#E8EDE2;
+  --dim:#8E9790;
+  --faint:#6E7871;
+  --line:#1D231F;
+  --input-line:#252D28;
+  --accent:#B7FF3C;
+  --accent-hover:#C8FF66;
+  --accent-on:#0A0C0B;
+  --accent-bg:#161E11;
+  --accent-fg:#D8FF8C;
+  --tag-skill-bg:#161E11; --tag-skill-fg:#D8FF8C;
+  --tag-play-bg:#0F2026;  --tag-play-fg:#7CE2FC;
+  --tag-model-bg:#1B172A; --tag-model-fg:#C7B8FF;
+  --tag-verif-bg:#2B210E; --tag-verif-fg:#FFD066;
+  --tag-fix-bg:#141816;   --tag-fix-fg:#E8EDE2;
+  --maxw:760px;
+  --radius:0.625rem;
+  --ff:"Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+  --ff-mono:"CommitMono", "MesloLGS NF", ui-monospace, SFMono-Regular, monospace;
 }}
+:root[data-theme="light"]{{
+  color-scheme:light;
+  --bg:#F6F7F2;
+  --surface:#FFFFFF;
+  --surface-2:#EFF2EA;
+  --code-bg:#F0F2EC;
+  --ink:#141713;
+  --soft:#2F352E;
+  --dim:#5F675E;
+  --faint:#757E74;
+  --line:#DFE3DA;
+  --input-line:#CFD5C9;
+  --accent:#176B4D;
+  --accent-hover:#135940;
+  --accent-on:#FFFFFF;
+  --accent-bg:#E6F2EC;
+  --accent-fg:#11523A;
+  --tag-skill-bg:#E6F2EC; --tag-skill-fg:#11523A;
+  --tag-play-bg:#ECEBFF;  --tag-play-fg:#4B45BD;
+  --tag-model-bg:#F2EDFD; --tag-model-fg:#5B33A8;
+  --tag-verif-bg:#FDF3E3; --tag-verif-fg:#A86200;
+  --tag-fix-bg:#EFF2EA;   --tag-fix-fg:#3F473E;
+}}
+::-webkit-scrollbar{{width:6px; height:6px}}
+::-webkit-scrollbar-thumb{{background:var(--input-line); border-radius:999px}}
+::-webkit-scrollbar-thumb:hover{{background:var(--faint)}}
 *{{box-sizing:border-box}}
-html{{scroll-behavior:smooth; -webkit-text-size-adjust:100%}}
+[hidden]{{display:none !important}}
+html{{scroll-behavior:smooth; scroll-padding-top:76px; -webkit-text-size-adjust:100%}}
 body{{
-  margin:0; background:var(--paper); color:var(--ink); font-family:var(--ff);
-  font-size:16px; line-height:24px; font-weight:400; letter-spacing:0; font-synthesis:none;
-  -webkit-font-smoothing:none; font-smooth:never;
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--ff); font-size:15px; line-height:1.6;
+  overflow-x:clip;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
 }}
-button,input,textarea,select{{font-family:inherit; font-weight:400; letter-spacing:0; font-synthesis:none; appearance:none; -webkit-appearance:none}}
-button:focus,button:focus-visible{{outline:none}}
-h1,h2,h3{{font-family:var(--ff); font-weight:400; letter-spacing:0; line-height:40px}}
-code{{font-family:var(--ff-mono); font-size:16px}}
-.wrap{{max-width:var(--maxw); margin:0 auto; padding:0 24px}}
-.sheet{{max-width:860px; margin:28px auto; background:var(--paper); border:1px solid #d4ccbe; min-height:calc(100vh - 56px); padding-bottom:28px}}
-.unofficial{{padding:18px 0 0; color:var(--dim); font-size:16px}}
-.unofficial .wrap{{display:flex; gap:10px; flex-wrap:wrap; align-items:baseline}}
-.unofficial strong{{font-weight:400; color:var(--ink); font-size:16px}}
-.unofficial span{{color:var(--dim)}}
-.unofficial a{{color:var(--mark); font-size:16px}}
-header.mast{{padding:28px 0 8px}}
-h1.wordmark{{font-size:32px; margin:0 0 12px; line-height:40px}}
-h1.wordmark span{{color:var(--ink)}}
-.count{{font-family:var(--ff-mono); font-size:16px; color:var(--faint); margin:0 0 12px}}
-.tagline{{font-size:16px; color:var(--soft); margin:0 0 10px; max-width:62ch; line-height:24px}}
-.intro-lead{{color:var(--dim); font-size:16px; margin:0}}
-nav.bar{{position:sticky; top:0; background:var(--paper); border-bottom:1px solid var(--line); z-index:2}}
-nav.bar .wrap{{display:flex; gap:14px; flex-wrap:wrap; padding-top:10px; padding-bottom:10px}}
-nav.bar a{{color:var(--dim); text-decoration:none; font-size:16px}}
-nav.bar a:hover,nav.bar a[aria-current="page"]{{color:var(--mark)}}
-section{{padding:28px 0; border-bottom:1px solid var(--line)}}
-.sh h2{{font-size:32px; margin:0 0 8px; line-height:40px}}
-.sh .num{{display:none}}
-.sh .lead{{color:var(--dim); margin:0; font-size:16px; line-height:24px}}
-.flow{{color:var(--dim); font-size:16px}}
-.flow .cmd-tok{{font-family:var(--ff-mono); color:var(--mark); font-size:16px}}
-.band{{margin:22px 0}}
-.band-head{{display:flex; gap:10px; align-items:baseline}}
-.band-head h3{{font-family:var(--ff); font-size:16px; font-weight:400; letter-spacing:0; line-height:24px; text-transform:uppercase; color:var(--dim); margin:0}}
-.band-head .ct{{color:var(--faint); font-size:16px}}
-.band-head .ln,.band-head .tick{{display:none}}
-.band-desc{{color:var(--dim); font-size:16px; margin:4px 0 0}}
-.bricks{{display:block}}
-.brick{{
-  display:block; width:100%; text-align:left; background:transparent; color:var(--ink);
-  border:0; border-top:1px solid var(--line); border-left:0; border-radius:0; padding:12px 0; cursor:pointer; font-family:var(--ff);
+a{{color:var(--accent); text-decoration:none}}
+a:hover{{text-decoration:underline; text-underline-offset:3px}}
+code{{
+  font-family:var(--ff-mono); font-size:0.86em;
+  background:var(--code-bg); padding:2px 6px; border-radius:5px; color:var(--ink);
 }}
-.brick:hover{{background:transparent}}
-.brick .pn{{font-family:var(--ff); font-size:16px; font-weight:400; line-height:24px}}
-.brick .pa{{color:var(--dim); font-size:16px; margin-top:3px}}
-.tmpl-note{{color:var(--dim); font-size:16px}}
-.tmpl-note a{{color:var(--mark)}}
-.changelog-meta{{color:var(--dim); font-size:16px}}
-.changelog-meta a{{color:var(--mark)}}
-.changelog-entry{{display:flex; gap:16px; padding:12px 0; border-bottom:1px solid var(--line)}}
-.changelog-entry:last-child{{border-bottom:0}}
-.changelog-date{{width:160px; flex:none; font-family:var(--ff-mono); font-size:16px; color:var(--faint); text-align:right}}
-.changelog-title{{font-size:16px; line-height:24px}}
-.changelog-title a{{color:var(--ink); text-decoration:none}}
-.changelog-title a:hover{{color:var(--mark)}}
-.changelog-meta .ch-sha,.changelog-meta .ch-time{{font-family:var(--ff-mono); font-size:16px; color:var(--faint)}}
-footer{{padding:20px 0 8px; color:var(--dim); font-size:16px; line-height:24px}}
-footer a{{color:var(--mark)}}
-.overlay{{position:fixed; inset:0; background:rgba(28,25,21,.28); display:none; align-items:center; justify-content:center; z-index:60; padding:24px}}
-.overlay.open{{display:flex}}
-.dialog{{background:var(--paper); border:1px solid #d4ccbe; border-radius:0; max-width:560px; width:100%; padding:28px; position:relative; max-height:86vh; overflow:auto}}
-.dialog .cat{{font-family:var(--ff-mono); font-size:16px; letter-spacing:0; text-transform:uppercase; color:var(--faint)}}
-.dialog h3{{font-size:32px; line-height:40px; margin:8px 0 12px}}
-.dialog .field .k{{font-family:var(--ff-mono); font-size:16px; letter-spacing:0; text-transform:uppercase; color:var(--faint)}}
-.dialog .close{{position:absolute; top:16px; right:16px; background:none; border:0; color:var(--dim); cursor:pointer; font-family:var(--ff); font-size:16px; text-decoration:underline; text-underline-offset:3px}}
-@media (max-width:640px){{
-  .sheet{{margin:0; border:0}}
-  h1.wordmark{{font-size:32px}}
-  .changelog-entry{{flex-direction:column; gap:4px}}
-  .changelog-date{{text-align:left; width:auto}}
+button,input,select{{font-family:inherit; color:inherit}}
+.wrap{{max-width:var(--maxw); margin:0 auto; padding:0 20px}}
+.topbar{{
+  position:sticky; top:0; z-index:40;
+  background:color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}}
+.topbar-in{{
+  max-width:var(--maxw); margin:0 auto; padding:12px 20px;
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+}}
+.brand{{
+  display:inline-flex; align-items:center; gap:8px; white-space:nowrap; flex:none;
+  font-weight:600; font-size:15px; color:var(--ink); letter-spacing:-0.01em;
+}}
+.brand:hover{{text-decoration:none; color:var(--accent)}}
+.ver-pill{{
+  font-family:var(--ff-mono); font-size:12px; font-weight:500;
+  color:var(--accent-fg); background:var(--accent-bg);
+  padding:2px 8px; border-radius:999px;
+}}
+.theme-btn{{
+  background:var(--surface); border:1px solid var(--line); border-radius:6px;
+  padding:4px 9px; font-size:13px; color:var(--dim); cursor:pointer;
+}}
+.theme-btn:hover{{border-color:var(--faint); color:var(--ink)}}
+.nav{{display:flex; align-items:center; gap:14px; flex-wrap:nowrap}}
+.nav a{{font-size:13.5px; color:var(--dim); font-weight:450; white-space:nowrap}}
+.nav a:hover,.nav a[aria-current="page"]{{color:var(--ink); text-decoration:none}}
+.topbar-actions{{display:flex; align-items:center; gap:6px; flex:none}}
+.view-toggle{{
+  display:inline-flex; gap:2px; padding:2px; background:var(--surface-2);
+  border-radius:6px; font-size:12.5px;
+}}
+.view-toggle button{{
+  background:transparent; border:0; border-radius:4px; padding:3px 9px;
+  color:var(--dim); cursor:pointer; font-size:12.5px;
+}}
+.view-toggle button.on{{background:var(--surface); color:var(--ink); font-weight:500}}
+.releases.compact .rel-item{{padding:12px 0}}
+.releases.compact .rel-sum,
+.releases.compact .rel-bullets,
+.releases.compact .rel-foot,
+.releases.compact .rel-details{{display:none}}
+.releases.compact .rel-head{{font-size:15px; margin:2px 0 0; font-weight:500}}
+
+.hero{{padding:44px 0 28px; border-bottom:1px solid var(--line)}}
+.eyebrow{{font-size:12.5px; color:var(--dim); margin:0 0 10px}}
+.hero h1{{margin:0 0 10px; font-size:clamp(24px, 4vw, 32px); line-height:1.2; letter-spacing:-0.025em; font-weight:650}}
+.hero .lead{{margin:0; font-size:15.5px; color:var(--soft); max-width:58ch}}
+
+.controls{{padding:24px 0 8px}}
+.compare-bar{{
+  display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+  padding:12px 14px; background:var(--surface); border:1px solid var(--line);
+  border-radius:var(--radius); margin-bottom:14px; font-size:13.5px; color:var(--soft);
+}}
+.compare-bar label{{color:var(--dim); font-size:13px}}
+.compare-bar select{{
+  background:var(--surface-2); border:1px solid var(--line); border-radius:6px;
+  padding:4px 8px; font-family:var(--ff-mono); font-size:13px; color:var(--ink); cursor:pointer;
+}}
+.compare-bar .arrow{{color:var(--faint)}}
+.compare-clear{{
+  margin-left:auto; background:none; border:0; color:var(--dim); font-size:13px; cursor:pointer;
+}}
+.compare-clear:hover{{color:var(--ink)}}
+.compare-box{{
+  margin:0 0 18px; padding:16px 18px;
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+}}
+.compare-stats{{font-size:13px; color:var(--dim); margin:0 0 10px}}
+.compare-stats strong{{color:var(--ink)}}
+.compare-list{{margin:0; padding-left:18px; font-size:14px; color:var(--soft)}}
+.compare-list li{{margin:5px 0}}
+.compare-list .cv{{font-family:var(--ff-mono); font-size:12px; color:var(--dim); margin-right:6px}}
+
+.filter-row{{display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:12px}}
+.text-input{{
+  flex:1; min-width:200px; background:var(--surface); border:1px solid var(--input-line); border-radius:var(--radius);
+  padding:8px 12px; font-size:14px; color:var(--ink); outline:none;
+}}
+.text-input:focus{{border-color:var(--accent)}}
+.text-input::placeholder{{color:var(--faint)}}
+.pills{{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px}}
+.pill{{
+  background:transparent; border:1px solid var(--line); border-radius:999px;
+  padding:4px 11px; font-size:13px; color:var(--dim); cursor:pointer;
+}}
+.pill:hover{{border-color:var(--faint); color:var(--ink)}}
+.pill.on{{background:var(--accent); border-color:var(--accent); color:var(--accent-on); font-weight:600}}
+
+.releases{{padding:8px 0 36px}}
+.rel-item{{padding:22px 0; border-top:1px solid var(--line); scroll-margin-top:76px}}
+.rel-item:first-child{{border-top:0}}
+.rel-item:target{{background:var(--accent-bg); margin:0 -12px; padding:22px 12px; border-radius:8px}}
+.rel-meta{{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px}}
+.rel-ver{{font-family:var(--ff-mono); font-size:13.5px; font-weight:600; color:var(--ink)}}
+.rel-item.latest .rel-ver{{color:var(--accent)}}
+.rel-date{{font-size:13px; color:var(--dim)}}
+.tag{{
+  font-size:11.5px; font-weight:500; padding:1px 8px; border-radius:999px;
+  background:var(--tag-fix-bg); color:var(--tag-fix-fg);
+}}
+.tag.skill{{background:var(--tag-skill-bg); color:var(--tag-skill-fg)}}
+.tag.play{{background:var(--tag-play-bg); color:var(--tag-play-fg)}}
+.tag.model{{background:var(--tag-model-bg); color:var(--tag-model-fg)}}
+.tag.verif{{background:var(--tag-verif-bg); color:var(--tag-verif-fg)}}
+.rel-head{{margin:0 0 6px; font-size:17px; font-weight:600; line-height:1.35; letter-spacing:-0.01em}}
+.rel-sum{{margin:0 0 10px; font-size:14.5px; color:var(--soft); line-height:1.55}}
+.rel-bullets{{margin:0 0 12px; padding-left:18px; font-size:14px; color:var(--dim)}}
+.rel-bullets li{{margin:4px 0}}
+.rel-foot{{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:6px}}
+.cmd-chip{{
+  display:inline-flex; align-items:center; gap:6px;
+  background:var(--surface); border:1px solid var(--line); border-radius:6px;
+  padding:3px 9px; font-family:var(--ff-mono); font-size:12.5px; color:var(--ink); cursor:pointer;
+}}
+.cmd-chip:hover{{border-color:var(--accent); color:var(--accent)}}
+.cmd-chip .lbl{{font-family:var(--ff); font-size:11.5px; color:var(--dim)}}
+.rel-details{{margin-top:6px}}
+.rel-details summary{{font-size:12.5px; color:var(--dim); cursor:pointer; list-style:none; display:inline-flex; align-items:center; gap:4px}}
+.rel-details summary::-webkit-details-marker{{display:none}}
+.rel-details summary:hover{{color:var(--ink)}}
+.rel-commits{{
+  margin:8px 0 0; padding:10px 12px; background:var(--surface);
+  border:1px solid var(--line); border-radius:6px; list-style:none; font-size:12.5px;
+}}
+.rel-commits li{{margin:4px 0; display:flex; gap:8px; align-items:baseline}}
+.rel-commits .sha{{font-family:var(--ff-mono); color:var(--faint); flex:none}}
+.rel-commits a{{color:var(--soft)}}
+.rel-commits a:hover{{color:var(--accent)}}
+.empty-msg{{font-size:14px; color:var(--dim); padding:20px 0}}
+
+.toast{{
+  position:fixed; bottom:20px; left:50%; transform:translateX(-50%) translateY(8px);
+  background:var(--ink); color:var(--bg); border-radius:999px;
+  font-size:13px; padding:7px 14px; opacity:0; pointer-events:none;
+  transition:opacity .18s, transform .18s; z-index:95;
+}}
+.toast.show{{opacity:1; transform:translateX(-50%) translateY(0)}}
+
+footer{{padding:28px 0 48px; border-top:1px solid var(--line); color:var(--dim); font-size:13px; line-height:1.6}}
+footer p{{margin:0 0 8px}}
+
+@media (max-width:680px){{
+  html{{scroll-padding-top:104px}}
+  .wrap{{padding:0 16px}}
+  .topbar-in{{padding:10px 16px 0; flex-wrap:wrap; row-gap:8px}}
+  .topbar-actions{{order:2}}
+  .nav{{
+    order:3; flex:0 0 100%;
+    overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch;
+    gap:16px; padding:6px 0 10px;
+    border-top:1px solid var(--line);
+  }}
+  .nav::-webkit-scrollbar{{display:none}}
+  .hero{{padding:28px 0 22px}}
+  .compare-bar{{display:grid; grid-template-columns:1fr auto; gap:8px; padding:12px}}
+  .compare-bar label{{grid-column:1; grid-row:1}}
+  .compare-bar .arrow{{display:none}}
+  .compare-bar strong{{grid-column:2; grid-row:1; text-align:right}}
+  .compare-bar select{{grid-column:1 / -1; grid-row:2; width:100%; font-size:16px; padding:8px 10px}}
+  .compare-bar .compare-clear{{grid-column:1 / -1; grid-row:3; margin-left:0; text-align:left; padding:2px 0}}
+  .text-input{{font-size:16px; padding:10px 12px; width:100%}}
+  .pill{{padding:6px 11px}}
 }}
 </style>
 </head>
 <body>
 
-<div class="unofficial">
-  <div class="wrap">
-    <strong>Unofficial reading aid.</strong>
-    <span>Not affiliated with poteto, pstack, or Cursor.</span>
-    <a href="https://github.com/cursor/plugins/tree/main/pstack" target="_blank" rel="noopener">Upstream source</a>
-  </div>
-</div>
-
-<header class="mast">
-  <div class="wrap">
-    <div class="mark">
-      <h1 class="wordmark">Changelog</h1>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html">
+      <span>pstack explained</span>
+      <span class="ver-pill">{ver_pill}</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#why">Why</a>
+      <a href="index.html#start">Install</a>
+      <a href="index.html#releases">Releases</a>
+      <a href="index.html#reference">Reference</a>
+      <a href="changelog.html" aria-current="page">Changelog</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle light mode" title="Toggle theme">☀</button>
     </div>
-    <p class="tagline">Upstream changelog for the <code>pstack</code> plugin in <code>cursor/plugins</code>.</p>
-    <p class="intro-lead">This page is updated automatically every Monday by a GitHub Actions workflow that polls the pstack directory and appends any new commits.</p>
   </div>
 </header>
 
-<nav class="bar">
-  <div class="wrap">
-    <a href="index.html">Home</a>
-    <a href="index.html#now">Now</a>
-    <a href="index.html#start">Start</a>
-    <a href="index.html#playbooks">Playbooks</a>
-    <a href="index.html#skills">Skills</a>
-    <a href="agent-templates.html">Templates</a>
-    <a href="changelog.html" aria-current="page">Changelog</a>
+<main class="wrap">
+  <div class="hero">
+    <p class="eyebrow">{meta_note} · <a href="{escape(source_url)}" target="_blank" rel="noopener">cursor/plugins/pstack</a></p>
+    <h1>Version history</h1>
+    <p class="lead">Every pstack release explained plainly. Compare versions, filter by category, or expand any release to inspect its upstream commits.</p>
   </div>
-</nav>
 
-<section id="changelog">
-  <div class="wrap">
-    <div class="sh">
-      <span class="num">01</span>
-      <h2>Upstream changelog</h2>
-      <p class="lead">Weekly changes to the <code>pstack</code> plugin in <code>cursor/plugins</code>. We poll the repo and surface any commits that touch the pstack directory.</p>
+  <div class="controls">
+    <div class="compare-bar">
+      <label for="compare-from">Updating from</label>
+      <select id="compare-from" aria-label="Compare from version"></select>
+      <span class="arrow">→</span>
+      <strong style="font-family:var(--ff-mono);font-size:13px;color:var(--ink)">{ver_pill}</strong>
+      <button class="compare-clear" id="compare-clear" type="button" hidden>Clear</button>
     </div>
-    <div class="changelog-meta" id="changelog-meta">{meta_html}</div>
-    {list_html}
-  </div>
-</section>
+    <div id="compare-output" hidden></div>
 
-<footer>
-  <div class="wrap">
-    <p>pstack is <a href="https://x.com/poteto" target="_blank" rel="noopener">poteto's</a> set of engineering skills for coding agents, installed with <code>/add-plugin pstack</code>. This page is an unofficial reading aid and is not affiliated with poteto, pstack, or Cursor.</p>
-    <p>Source and deploy: <a href="https://github.com/HustleCoding/pstack-explained" target="_blank" rel="noopener">HustleCoding/pstack-explained</a>. Agent-readable context: <a href="llms.txt">llms.txt</a> and <a href="changelog.md">changelog.md</a>.</p>
-    <p>Type: <a href="https://int10h.org/oldschool-pc-fonts/" target="_blank" rel="noopener">PxPlus IBM VGA 8x16</a> by VileR, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p>
+    <div class="filter-row">
+      <input class="text-input" id="ch-q" type="search" placeholder="Search versions, skills, models, fixes…" aria-label="Search changelog">
+      <div class="view-toggle" role="group" aria-label="Release density">
+        <button class="on" type="button" data-density="detailed">Detailed</button>
+        <button type="button" data-density="compact">TL;DR</button>
+      </div>
+    </div>
+    <div class="pills" id="ch-pills">
+      <button class="pill on" type="button" data-cat="all">All</button>
+      <button class="pill" type="button" data-cat="new skill">New skill</button>
+      <button class="pill" type="button" data-cat="playbooks">Playbooks</button>
+      <button class="pill" type="button" data-cat="models">Models</button>
+      <button class="pill" type="button" data-cat="verification">Verification</button>
+      <button class="pill" type="button" data-cat="fix">Fix</button>
+    </div>
   </div>
-</footer>
 
+  <div class="releases" id="releases-list">
+{releases_list_html}
+    <p class="empty-msg" id="empty-msg" hidden>No releases match that filter.</p>
+  </div>
+
+  <footer>
+    <p>Unofficial reading aid for <a href="{escape(source_url)}" target="_blank" rel="noopener">pstack</a> by <a href="https://x.com/poteto" target="_blank" rel="noopener">poteto</a>. Updated automatically every Monday from upstream.</p>
+    <p>Source: <a href="https://github.com/HustleCoding/pstack-explained" target="_blank" rel="noopener">HustleCoding/pstack-explained</a> · <a href="changelog.md">changelog.md</a> · <a href="changelog.json">changelog.json</a> · <a href="llms.txt">llms.txt</a></p>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const RELEASES = {compact_for_js};
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+let activeCat = "all";
+
+function showToast(msg){{
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => t.classList.remove("show"), 1600);
+}}
+
+document.addEventListener("click", async e => {{
+  const btn = e.target.closest("[data-copy]");
+  if(!btn) return;
+  const txt = btn.getAttribute("data-copy");
+  try{{ await navigator.clipboard.writeText(txt); }}catch{{}}
+  showToast("Copied " + txt);
+}});
+
+function applyFilter(){{
+  const q = ($("#ch-q").value || "").trim().toLowerCase();
+  let shown = 0;
+  $$("#releases-list .rel-item").forEach(el => {{
+    const tags = (el.dataset.tags || "").split(",");
+    const hay = el.dataset.search || "";
+    const okCat = activeCat === "all" || tags.includes(activeCat);
+    const okQ = !q || hay.includes(q);
+    el.hidden = !(okCat && okQ);
+    if(okCat && okQ) shown++;
+  }});
+  $("#empty-msg").hidden = shown > 0;
+}}
+
+$$("#ch-pills .pill").forEach(b => {{
+  b.addEventListener("click", () => {{
+    activeCat = b.dataset.cat;
+    $$("#ch-pills .pill").forEach(x => x.classList.toggle("on", x === b));
+    applyFilter();
+  }});
+}});
+$("#ch-q").addEventListener("input", applyFilter);
+
+// Populate compare selector
+const sel = $("#compare-from");
+const ph = document.createElement("option");
+ph.value = ""; ph.textContent = "Pick your version…";
+sel.appendChild(ph);
+RELEASES.slice(1).forEach(r => {{
+  const o = document.createElement("option");
+  o.value = r.version;
+  o.textContent = "v" + r.version + " (" + (r.date || "").slice(0, 10) + ")";
+  sel.appendChild(o);
+}});
+
+function renderCompare(ver){{
+  const out = $("#compare-output");
+  const clearBtn = $("#compare-clear");
+  if(!ver){{ out.hidden = true; clearBtn.hidden = true; return; }}
+  const idx = RELEASES.findIndex(r => r.version === ver);
+  if(idx <= 0){{ out.hidden = true; clearBtn.hidden = true; return; }}
+  clearBtn.hidden = false;
+  const slice = RELEASES.slice(0, idx);
+  const skills = [];
+  slice.forEach(r => (r.newSkills || []).forEach(s => {{ if(!skills.includes(s)) skills.push(s); }}));
+  const box = document.createElement("div");
+  box.className = "compare-box";
+  const st = document.createElement("div");
+  st.className = "compare-stats";
+  st.innerHTML = "<strong>" + slice.length + " versions</strong> since <code>v" + ver + "</code>" +
+    (skills.length ? " · <strong>" + skills.length + " new skills</strong> (" + skills.map(s => "<code>" + s + "</code>").join(", ") + ")" : "");
+  box.appendChild(st);
+  const ul = document.createElement("ul");
+  ul.className = "compare-list";
+  slice.forEach(r => {{
+    const li = document.createElement("li");
+    const cv = document.createElement("span"); cv.className = "cv"; cv.textContent = "v" + r.version;
+    const a = document.createElement("a"); a.href = "#v" + r.version; a.textContent = r.headline;
+    li.append(cv, a);
+    ul.appendChild(li);
+  }});
+  box.appendChild(ul);
+  out.innerHTML = "";
+  out.appendChild(box);
+  out.hidden = false;
+}}
+
+sel.addEventListener("change", e => renderCompare(e.target.value));
+$("#compare-clear").addEventListener("click", () => {{ sel.value = ""; renderCompare(""); }});
+$$("[data-density]").forEach(b => {{
+  b.addEventListener("click", () => {{
+    const mode = b.dataset.density;
+    $$("[data-density]").forEach(x => x.classList.toggle("on", x === b));
+    $("#releases-list").classList.toggle("compact", mode === "compact");
+  }});
+}});
+
+const applyTheme = t => {{
+  document.documentElement.dataset.theme = t;
+  const btn = $("#theme-toggle");
+  if(btn) btn.textContent = t === "light" ? "☾" : "☀";
+  try{{ localStorage.setItem("pstack-theme", t); }}catch{{}}
+}};
+try{{
+  const saved = localStorage.getItem("pstack-theme");
+  if(saved === "light" || saved === "dark") applyTheme(saved);
+}}catch{{}}
+$("#theme-toggle").addEventListener("click", () => {{
+  const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+  applyTheme(next);
+}});
+</script>
 </body>
 </html>
 '''
 
 
 def generate_llms_full(data, changelog):
+    latest = changelog.get("latestVersion", "")
     lines = [
         "# pstack explained",
         "",
         "pstack is poteto's set of engineering skills for coding agents, available in Cursor and through the Codex port.",
-        "This site is an unofficial reading aid at https://hustlecoding.github.io/pstack-explained/.",
+        f"Current upstream version: v{latest}" if latest else "",
+        "This site is an unofficial minimalist reading aid at https://hustlecoding.github.io/pstack-explained/.",
         "",
+    ]
+
+    releases = changelog.get("releases", [])
+    if releases:
+        lines.extend([
+            "## Recent releases",
+            "",
+        ])
+        for r in releases[:20]:
+            ver = r.get("version", "")
+            dt = format_date(r.get("date", ""))
+            lines.append(f"### v{ver} ({dt}) — {r.get('headline', '')}")
+            if r.get("summary"):
+                lines.append(r["summary"])
+            for b in r.get("bullets") or []:
+                if b != r.get("summary") and b != r.get("headline"):
+                    lines.append(f"- {b}")
+            lines.append("")
+
+    lines.extend([
         "## Overview",
         "",
         "Start in a Cursor chat with `/add-plugin pstack`, then `/setup-pstack`, then one real task via `/poteto-mode`.",
-        "For Codex, clone [pstack-codex](https://github.com/HustleCoding/pstack-codex), run `./scripts/install.sh`, and start a new task. Ask Codex to use `setup-pstack` or `poteto-mode`.",
-        "Type `/poteto-mode` and describe a task. pstack matches the task to a playbook, then runs the appropriate skills as the steps fire.",
-        "Twenty-four principles apply across every playbook, biasing the work toward small diffs and real verification. The [official guide](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/README.md) covers setup, routing, design, building, verification, overnight work, principles, customization, and recipes.",
-        "This site is unofficial and is not affiliated with poteto, pstack, or Cursor.",
+        "For Codex, clone [pstack-codex](https://github.com/HustleCoding/pstack-codex), run `./scripts/install.sh`, and start a new task.",
         "",
         "## What to type",
         "",
-        "Pick the situation and copy the prompt. Swap in your own paths and finish condition.",
-        "",
-    ]
+    ])
     for item in data.get("NOW", []):
         lines.append(f"### {item.get('title', '')} ({item.get('g', '')})")
         if item.get("blurb"):
@@ -318,12 +783,7 @@ def generate_llms_full(data, changelog):
         lines.append("")
 
     if data.get("CHOICES"):
-        lines.extend([
-            "## Which one",
-            "",
-            "Pairs that are easy to mix up. Use the side that matches the job.",
-            "",
-        ])
+        lines.extend(["## Which one", ""])
         for pair in data.get("CHOICES", []):
             lines.append(f"### {pair.get('q', '')}")
             for key in ("a", "b"):
@@ -332,112 +792,52 @@ def generate_llms_full(data, changelog):
             lines.append("")
 
     if data.get("DRIFT"):
-        lines.extend([
-            "## If it drifts, say this",
-            "",
-        ])
+        lines.extend(["## If it drifts, say this", ""])
         for row in data.get("DRIFT", []):
-            lines.append(f"- When: {row.get('see', '')}")
-            lines.append(f"  Say: {row.get('say', '')}")
+            lines.append(f"- When: {row.get('see', '')} -> Say: {row.get('say', '')}")
         lines.append("")
 
-    lines.extend([
-        "## Playbooks",
-        "",
-        "A playbook is a step-by-step recipe for one kind of task. `/poteto-mode` copies the matched one in full before any work starts.",
-        "",
-    ])
+    lines.extend(["## Playbooks", ""])
     for pb in data.get("PLAYBOOKS", []):
         meta = "(meta playbook)" if pb.get("meta") else ""
         lines.append(f"### {pb.get('n', '')} {meta}".strip())
-        if pb.get("g"):
-            lines.append(f"Group: {pb.get('g')}")
         lines.append(f"Trigger: {pb.get('t', '')}")
         if pb.get("detail"):
             lines.append(f"Detail: {pb.get('detail')}")
         if pb.get("example"):
             lines.append(f"Try: {pb.get('example')}")
-        if pb.get("skills"):
-            lines.append("Skills often nearby: " + ", ".join(pb.get("skills") or []))
         lines.append("")
 
-    lines.extend([
-        "## Skills",
-        "",
-        "Skills are the individual moves. Reach for one directly when you want a specific result instead of the full route.",
-        "",
-    ])
+    lines.extend(["## Skills", ""])
     for sk in data.get("SKILLS", []):
         lines.append(f"### {sk.get('cmd', '')}")
-        if sk.get("g"):
-            lines.append(f"Group: {sk.get('g')}")
         lines.append(f"When to use: {sk.get('when', '')}")
         if sk.get("example"):
             lines.append(f"Try: {sk.get('example')}")
-        if sk.get("playbooks"):
-            lines.append("Related playbooks: " + ", ".join(sk.get("playbooks") or []))
         lines.append("")
 
-    lines.extend([
-        "## Principles",
-        "",
-        "Twenty-four rules in five families. Each principle has a name, when it applies, the rule to follow, and a phrase you can say to steer.",
-        "",
-    ])
-    groups = {g["key"]: g for g in data.get("GROUPS", [])}
+    lines.extend(["## Principles", ""])
     for g in data.get("GROUPS", []):
         lines.append(f"### {g.get('label', '')}")
-        if g.get("desc"):
-            lines.append(g.get("desc"))
-        lines.append("")
         for p in data.get("PRINCIPLES", []):
             if p.get("g") == g.get("key"):
-                lines.append(f"- **{p.get('n', '')}**")
-                lines.append(f"  - Applies when: {p.get('applies', '')}")
-                lines.append(f"  - Rule: {p.get('rule', '')}")
-                if p.get("steer"):
-                    lines.append(f"  - Say this to steer: {p.get('steer')}")
-                lines.append("")
+                lines.append(f"- **{p.get('n', '')}**: {p.get('rule', '')} (Applies: {p.get('applies', '')})")
+        lines.append("")
 
-    lines.extend([
-        "## Codex model defaults",
-        "",
-        "The Codex port tracks upstream 0.15.46. Choose the parent in Codex. Child overrides come from `~/.codex/pstack/config.md` when the active runtime supports them.",
-        "",
-    ])
-    for route in data["CODEX_MODELS"]:
-        lines.append(f"- **{route['role']}** {route['model']}")
-    lines.extend([
-        "",
-        "## Cursor model roles",
-        "",
-        "pstack can use a different model for each role. Some roles run several models in parallel so the reviews come from different angles.",
-        "Run `/setup-pstack` to detect your models and write the rule. Skills read it and fall back to their own defaults when a line is missing, so you override only what you want.",
-        "",
-    ])
+    lines.extend(["## Codex model defaults", ""])
+    for route in data.get("CODEX_MODELS", []):
+        lines.append(f"- **{route['role']}**: {route['model']}")
+    lines.extend(["", "## Cursor model roles", ""])
     for m in data.get("MODELS", []):
         lines.append(f"- **{m.get('r', '')}** ({m.get('k', '')}) — {m.get('o', '')}")
     lines.append("")
-
-    entries = changelog.get("entries", [])
-    if entries:
-        lines.extend([
-            "## Recent upstream changelog",
-            "",
-            f"Source: {changelog.get('sourceUrl', SOURCE_URL)}",
-            f"Last synced: {changelog.get('lastUpdatedAt', 'unknown')}",
-            "",
-        ])
-        for e in entries[:20]:
-            date = format_date(e.get("date", ""))
-            lines.append(f"- [{date}] {e.get('title', '')} ({e.get('sha', '')[:7]}) by {e.get('author', '')}")
-        lines.append("")
 
     return "\n".join(lines)
 
 
 def main():
     changelog = load_json(CHANGELOG_FILE)
+    update_index_releases(changelog)
     save_file(CHANGELOG_MD_FILE, generate_changelog_md(changelog))
     save_file(CHANGELOG_HTML_FILE, generate_changelog_html(changelog))
 

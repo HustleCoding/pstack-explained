@@ -2,7 +2,7 @@
 
 Latest version: v0.15.51
 Source: https://github.com/cursor/plugins/tree/main/pstack
-Last synced: 2026-12-17T08:30:25+00:00
+Last synced: 2026-12-17T09:07:58+00:00
 
 ## v0.15.51 (2026-12-04) — New /no-prose skill to cut bloated agent docs + stronger skill tests [New skill, Playbooks]
 

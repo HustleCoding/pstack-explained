@@ -2,7 +2,7 @@
   "source": "https://github.com/cursor/plugins/tree/main/pstack",
   "sourceUrl": "https://github.com/cursor/plugins/tree/main/pstack",
   "latestVersion": "0.15.51",
-  "lastUpdatedAt": "2026-12-17T08:30:25+00:00",
+  "lastUpdatedAt": "2026-12-17T09:07:58+00:00",
   "lastCommitSha": "aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb",
   "releases": [
     {
@@ -30,7 +30,11 @@
           "title": "feat(pstack): add /no-prose skill, eval playbook controls, and /reframe recipe (#1422)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb"
+          "url": "https://github.com/cursor/plugins/commit/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb",
+          "body": "Add the /no-prose skill for auditing unstructured agent-facing markdown,\nencoding enforceable rules in code and checks, and pruning surviving\nprose by blinded ablation.\n\nUpdate the Eval playbook in poteto-mode with change-scaled eval sizing,\npreregistration, paired control and negative-control tasks, ablation,\ndeterministic checks before cross-vendor judging, swapped-order pairwise\njudging with verbosity-bias checks, baseline piloting, repeat trials,\ntranscript adherence and contamination audits, and blinded pairs for\nhuman-read outputs.\n\nAdd /no-prose to poteto-help, README.md, and the Make it yours guide,\nadd the missing /reframe recipe to poteto-help/references/recipes.md,\nbump pstack to 0.15.51, and regenerate harness/pstack/.",
+          "skillsAdded": [
+            "/no-prose"
+          ]
         }
       ]
     },
@@ -105,7 +109,8 @@
           "title": "feat(pstack): have /reframe list the problems a vague description could be (#1326)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc"
+          "url": "https://github.com/cursor/plugins/commit/9e278fe4d4ecd8bfe98b1b79bf4be662efb338cc",
+          "body": "When a description could name more than one problem, /reframe now lists the two or three it could be, each with the term that names it and the sign that tells it apart, then teaches the words for the most likely one and says why. The README row describes the new step. pstack 0.15.48."
         }
       ]
     },
@@ -132,7 +137,11 @@
           "title": "feat(pstack): add /reframe to learn the expert words for what you're building (#1324)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/2dd5c0ccc5b207dc23a69759871a35954082cbf7"
+          "url": "https://github.com/cursor/plugins/commit/2dd5c0ccc5b207dc23a69759871a35954082cbf7",
+          "body": "* feat(pstack): add /name-it to learn the expert words for what you're building\n\n* feat(pstack): rename name-it to reframe and write it as a meta-prompt like sharpen\n\n* fix(pstack): restore the reframe skill body and docs, keeping only the new name",
+          "skillsAdded": [
+            "/reframe"
+          ]
         }
       ]
     },
@@ -158,7 +167,8 @@
           "title": "fix(pstack): run /statechart on native Windows and read TLC's \\r\\n line ends (#1292)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/0b46ec399d55f2829e88822998f53b84944837d3"
+          "url": "https://github.com/cursor/plugins/commit/0b46ec399d55f2829e88822998f53b84944837d3",
+          "body": "On native Windows, /statechart spawned /bin/sh, and TLC's \\r\\n line ends hid broken rules. The line readers now split on \\r?\\n. The group kill and the janitor no longer use /bin/sh, the janitor spares a reused Windows pid after the worker exits, and java and mise start with windowsHide. A replay of every corpus case with Windows line ends guards the fix. pstack 0.15.46."
         }
       ]
     },
@@ -183,7 +193,8 @@
           "title": "chore(pstack): run the Gemini panel seat at gemini-4-neon-xhigh (#1284)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/dd24b6707267cd89c6621c4efc6fa91a1d0666ec"
+          "url": "https://github.com/cursor/plugins/commit/dd24b6707267cd89c6621c4efc6fa91a1d0666ec",
+          "body": "Panel defaults in arena, poteto-mode and setup-pstack move from\ngemini-4-neon-high to gemini-4-neon-xhigh. setup-pstack treats a saved\ngemini-4-neon-high panel entry as an old default and moves it to xhigh,\nand gives a Gemini 4 Neon panel entry its own budget target so the\nlarge budget keeps xhigh. The Claude Code harness doc follows.\nVersion 0.15.45, harness tree regenerated."
         }
       ]
     },
@@ -207,7 +218,8 @@
           "title": "chore(pstack): route the Gemini seat to Gemini 4 Neon (#1283)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/e58dd043600587dbaf58ba315e7f2b38373eeb43"
+          "url": "https://github.com/cursor/plugins/commit/e58dd043600587dbaf58ba315e7f2b38373eeb43",
+          "body": "Panel defaults in arena, poteto-mode and setup-pstack now use\ngemini-4-neon-high. setup-pstack moves saved non-Neon gemini-4-*\npanel entries to gemini-4-neon-high and keeps the seat at high\neven when a role targets xhigh. README and the Claude Code harness\ndoc follow. Version 0.15.44, harness tree regenerated."
         }
       ]
     },
@@ -235,7 +247,8 @@
           "title": "feat(pstack): shorter skill texts, worker.md, and Opus-first routing capped at xhigh (#1249)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/2f87c854fe3e2fcda44ca86b46ede35aad3c46b7"
+          "url": "https://github.com/cursor/plugins/commit/2f87c854fe3e2fcda44ca86b46ede35aad3c46b7",
+          "body": "* docs(pstack): cut 14 principle leaves to shorter bodies\n\nReplace the bodies of 14 principle skills with shorter texts that keep\neach rule and its test. Frontmatter is unchanged. Two references to\nother skills now name the benchmark-checklist and\ntypescript-best-practices skills. The interface-compression wording in\nfour leaves goes with the longer bodies.\n\n* docs(pstack): cut unslop and technical-writing to shorter bodies\n\nunslop keeps its stable rule numbers, so rule 14 (no mid-sentence colon)\nstill means the same thing where poteto-mode cites it. Retired rules\nleave gaps. technical-writing keeps its four layers in shorter form and\nstill routes slop patterns to unslop and UI strings to your product's\ncopy guidelines. unslop keeps its current description.\n\n* docs(pstack): cut the Opening a PR playbook to three paragraphs\n\nThe playbook keeps the worktree, small commits, /deslop, the title\nform, the six body headings, stacking by base branch, and opening PRs\nready. Without a PR tool it opens ready with gh pr create (no --draft)\nor origin pr create --status open. The detailed forge, readiness and\nsize sections go.\n\nbenchmark-checklist and autopilot-stack stop pointing at sections the\nplaybook no longer has. Guide chapters 05 and 06 describe the shorter\nplaybook.\n\n* docs(pstack): cut the Babysit playbook to six rules\n\nBabysit keeps its three modes, the conflicts-threads-CI order, the\nno-rebase rule, skeptical Bugbot triage and the no-merge line. It\nkeeps one forge rule: gh by default, origin pr when Origin's CLI\nresolves the repository, never gt. The bundled watcher covers GitHub;\non Origin it reads origin pr view --checks and origin pr checks\n--watch. Replies go through gh api --input or origin pr thread reply\n--body-file, never through shell built from comment text.\n\nShipping step 5 names the queued watcher flags itself, and an\nAutopilot-full owner rebases its own branch where Babysit reports a\nrebase. Guide chapter 06 describes the shorter playbook.\n\n* docs(pstack): cut the multi-phase plan playbook to five steps\n\nThe playbook keeps the skip rule for small changes, prototype-first\nquestions, a plan file with landing order, a dependency graph and one\ncheckbox section per PR, the unit, live and perf verification boxes,\nand the stop before execution.\n\nThe new text never runs check-plan.mjs, and nothing else in pstack\nnames it, so the script and its test are deleted and the scripts\npackage test command drops it. Guide chapter 04 no longer says the plan\nnames its execution playbook.\n\n* feat(pstack): make reflect one short file with no subagents\n\nreflect now reads the transcript itself, keeps only findings that will\nstill hold and would change a future agent's work, routes each to a\nskill the session used, and waits for approval before any edit. It\nkeeps the rule that it never edits a skill under plugins/cache/ and\nnever opens a PR or pushes.\n\nThe three reviewers, the synthesizer and their four reference files are\ndeleted. setup-pstack drops the reflect tooling and reflect judgment,\ndivergent, synthesizer roles, so an existing line for either is a\nretired role on the next run. poteto-mode stops listing reflect as a\nskill that sets its own subagents or models. Guide chapter 09\ndescribes the new flow.\n\n* feat(pstack): cut architect to a short brief plus a route to arena\n\narchitect now traces every system the change touches, sketches two\nshapes, picks the one with one owner per piece of state, one way to do\neach task and the least for callers to know, and redesigns when\nworkarounds repeat. A large or contested design runs the arena skill\ninstead.\n\nThe five phases, the runner prompt, the red-flag list and the\nrationale template are deleted, along with the interface-depth text\nthat lived in them. setup-pstack drops the architect runners role.\npoteto-mode, the Feature, Refactoring and Bug fix playbooks,\npoteto-help and guide chapter 04 stop describing parallel design\nexploration and the checkpoint option.\n\n* docs(pstack): trim arena's runner and cross-judge steps\n\nPhase A step 3 keeps the runner line, its default panel, the alias\nrule, the fallback for a rejected slug (nearest slug of the same\nfamily, or drop the seat and keep at least two runners) and the family\nrule. Phase C keeps the judge pool, the other-vendor rule (Fable counts\nas Claude), the unknown-parent case and the skip. The longer fallback\nchains go.\n\n* feat(pstack): cut poteto-mode to its shorter text and drop Orchestrate\n\npoteto-mode:\n- The trigger list becomes ten short lines. The long AskQuestion rule,\n  the broken-skill rule and the throughput-checkpoint trigger go.\n- The Subagents lead, second-opinion and fresh-subagent paragraphs get\n  shorter. The model paragraphs change in a later commit.\n- Writing the reply becomes one paragraph, and the Comments section is\n  removed. no-comments still runs before review.\n- Playbooks: match a playbook, copy its steps into the todolist tool\n  first, and route large, cross-cutting or unattended work, or a task\n  no playbook fits, to figure-it-out. The list names the 22 playbooks.\n  A skipped step no longer stays in the list as skip: <reason>.\n\nThe Orchestrate playbook is deleted. Program-scale work routes to\nfigure-it-out. The README, poteto-help and guide chapters 01, 02 and\n07 drop it, the playbook count becomes twenty-two, and Feature step 4\ndrops its pointer to the Comments section. The Claude Code adapter's\ntodolist row also covers the todolist tool.\n\n* feat(pstack): give started agents the operator's rules through worker.md\n\nAdd poteto-mode/worker.md. It says who the operator is (the person the\nrun works for, not the agent that wrote the kickoff) and lists the\nrules every started agent keeps: the kickoff's bar is the whole bar,\nblock only for a failing run or a user-facing bug, never ask a person\na question, open PRs ready, and the PR title and body shape.\n\npoteto-mode gets a trigger: the first line of every kickoff, for a Task\nsubagent or a Project worker, is a pointer to worker.md by absolute\npath, because those rules live in skills that load only from a slash\ncommand. worker.md passes the same pointer on. Guide chapter 07\nmentions it.\n\n* feat(pstack): route code to Opus 5.5 xhigh, make Fable 5.2 an exception, cap at xhigh\n\nDefaults:\n- Code, prose and judgment: claude-opus-5-5-xhigh-fast.\n- Trivial mechanical edits, swarm workers and verification:\n  claude-opus-5-5-high-fast.\n- Panels: claude-fable-5-2-high, claude-opus-5-5-high-fast and\n  gemini-4-carbon-high. The arena cross-judge pool drops Fable, which\n  is the same vendor as Opus and could judge only where Opus could.\n\nRules:\n- Outside a panel, Fable 5.2 runs only when the user names it for the\n  task or after two Opus 5.5 xhigh runs of the same brief fail their\n  check. Difficulty alone never qualifies. The hardest tasks role is\n  retired.\n- No role runs above xhigh. The hardest work raises a role one step,\n  up to xhigh. Panel seats keep their listed level.\n- Opus 5.5 always runs its -fast slug. The rule that kept fast mode for\n  urgent jobs is gone, and every \"reasoning level and fast or standard\n  speed\" line now says \"reasoning level\".\n- poteto-agent pins claude-opus-5-5-xhigh-fast, so an inherit-parent\n  or auto role spawns generalPurpose. Explicit models now cover\n  Project workers too.\n- A second opinion and the show-me-your-work reviewer use another\n  vendor's model. Eval agents that only dispatch, poll or pack results\n  run on claude-opus-5-5-medium-fast.\n\nsetup-pstack writes # defaults: 3 and offers three budgets (large,\nmedium, small) on a ladder that tops out at xhigh. On the next run, a\nrule without the new marker drops the retired roles, takes the new\ncross-judge pool when it still holds the old three-seat default, turns\nan unlimited budget into large, and keeps the earlier Grok migration\nfor rules older than # defaults: 2. Re-running the budget step rebuilds\nunchanged roles from the new -fast defaults.\n\nThe README, guide chapter 01 and the Claude Code adapter describe the\nnew defaults. The adapter maps claude-fable-5-2-high to fable high and\nsays to pass model and effort on every poteto-agent spawn, so the\nagent file's Cursor slug never reaches the Claude Code API.\n\n* chore(pstack): bump to 0.15.43 and regenerate the harness tree\n\nRegenerate harness/pstack with node scripts/generate-pstack-harness-trees.mjs\nso the Claude Code tree matches the skill, agent, guide and adapter\nchanges in this branch."
         }
       ]
     },
@@ -263,7 +276,8 @@
           "title": "feat(pstack): new default models, one-file why and how, statechart fixes, sharpen and reflect text (#1236)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7"
+          "url": "https://github.com/cursor/plugins/commit/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7",
+          "body": "* feat(pstack): have sharpen ask for prototypes and swap a reflect example\n\n- sharpen: the rewritten prompt now asks the agent to prototype any choice\n  an experiment can settle and recommend an option from what it observed.\n  Product and preference choices stay with the user. The README and guide\n  describe the new last line.\n- reflect: the synthesizer's example of a detail that drifts is now a\n  function rename instead of a model-name rename.\n\n\n* chore(pstack): bump to 0.15.37\n\n\n* fix(pstack): report the spec's line and column when SANY cannot read it\n\nWhen SANY's XML run fails, check() reruns SANY in plain mode and reports\nthat run's error section, capped at 40 lines. The message used to be the\ntail of the XML run, which is a Java stack trace. Three tests cover an\nunknown name, a parse error, and twelve unknown names.\n\n\n* chore(pstack): bump to 0.15.38\n\n\n* fix(pstack): enter a parent state through its border in statechart charts\n\nAn arrow from outside a parent state could run through the parent's title.\nThe Mermaid backend now ends such an arrow at the parent's border, and the\nparent's start marker goes on to the state inside. A lone arrow keeps its\nlabel. When one state leads to several states inside, each label moves to\nthe start marker's arrow. A parent that two or more states lead into keeps\nits direct arrows.\n\nTests share one reader of a chart's arrows in test/drawn.ts. Two chart\ntests and one render test cover the new drawing.\n\n\n* chore(pstack): bump to 0.15.39\n\n\n* refactor(pstack): cut why to one short file that names no source\n\nwhy is now one file with a 48-word body. It tells the agent to answer from\nthe commits and PR discussions behind the code, to look further when that\ntrail is thin, to cite what the authors wrote, to mark inferences, and to\nsay what the record does not answer. The investigators, the synthesizer,\nthe model routing, the output format, and the files under references/ are\ndeleted.\n\n- recall starts its own investigator for each source instead of borrowing\n  why's investigators and source playbooks.\n- blast-radius and teach stop pointing at parts why no longer has.\n- poteto-mode keeps its route to why and drops it from the lists of skills\n  that set their own subagent type or model roles.\n- setup-pstack drops the two why roles.\n- poteto-help, the README and the guide describe the new why.\n\n\n* chore(pstack): bump to 0.15.40\n\n\n* refactor(pstack): stop routing to how and cut how to one file\n\nhow is now one file. It starts one read-only subagent with a short brief\nand presents the output. The model routing, complexity gate, explorers,\noutput format and both prompt templates are deleted.\n\npoteto-mode no longer runs how. The trigger line is gone. The\nInvestigation, Feature, Bug fix, Hillclimb, Perf issue and Refactoring\nplaybooks, architect, no-comments and its comment-sicko agent tell the\nagent to trace the code itself. setup-pstack drops the two how roles. The\nBenny automation skills trace directly and no longer require how. teach\nand the poteto-help catalog keep how. The README and guide describe the\nnew flow.\n\n\n* chore(pstack): bump to 0.15.41\n\n\n* feat(pstack): route defaults to Fable 5.2, Opus 5.5 and Gemini 4 Carbon\n\nThe role labels and the four budgets stay. Only the defaults change.\n\n- hardest tasks: claude-fable-5-2-max.\n- feature, refactoring, bug-fix, perf-issue, hillclimb: claude-opus-5-5-xhigh.\n- swarm workers, reflect tooling, verification and trivial mechanical\n  edits: claude-opus-5-5-high-fast.\n- arena runners, arena cross-judge pool, architect runners and interrogate\n  reviewers: claude-fable-5-2-high, claude-opus-5-5-high-fast,\n  gemini-4-carbon-high.\n\nFable is its own family, apart from the other Claude models, and the two\nare one vendor for arena's cross-judge. Gemini tops out at high, and\nFable 5.2 and Gemini have no fast slug. Each budget now moves a role's\ndefault effort by steps, so large still equals the defaults.\n\nsetup-pstack writes a defaults marker line. A rule without it is from an\nolder setup, and its old default values take the new defaults on the next\nrun. Other values stay as the user's choice.\n\nGrok 4.7 is no longer a default. setup-pstack names its slug pattern once,\nto recognize an old default in an existing rule file.\n\n\n* chore(pstack): bump to 0.15.42"
         }
       ]
     },
@@ -288,7 +302,8 @@
           "title": "feat(pstack): make Orchestrate agentic and delete the orch scripts (#1043)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/c742dd61706fbacc1b95f1a20b7b988cf096ce6c"
+          "url": "https://github.com/cursor/plugins/commit/c742dd61706fbacc1b95f1a20b7b988cf096ce6c",
+          "body": "* feat(pstack): make Orchestrate agentic and delete the orch scripts\n\nThe Orchestrate playbook now runs the program with the coordinator's own\ntools: Task for workers, the Project tracker and store for state, and PR\nand CI event subscriptions where the harness has them. It no longer calls\nthe orch CLI, so the orch scripts and their test entry are removed. The\novernight guide's description of the coordinator matches the new playbook.\n\n* chore(pstack): bump to 0.15.36"
         }
       ]
     },
@@ -313,7 +328,8 @@
           "title": "feat(pstack): port recent skill updates (#986)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/ab1f702ce8e8b6557edb56b09f52cde8bfb83f17"
+          "url": "https://github.com/cursor/plugins/commit/ab1f702ce8e8b6557edb56b09f52cde8bfb83f17",
+          "body": "* feat(pstack): port recent skill updates\n\n- poteto-mode: restate the user's goal in the first message, briefs, PRs,\n  and final reports. Background steers and resumes. Chain fallbacks when the\n  Task tool rejects a slug. Apply Explain the Number before measuring.\n- Autopilot playbooks: block a PR only for a problem a run or a wrong doc\n  line shows, push each finished unit, give wording-only changes no\n  verifier, and make Autopilot-stack Autopilot-full without the merge.\n- interrogate: adversaries prove each finding with a run, and the lead keeps\n  only findings a rerun confirms. Drop the reviewer and rubric references.\n- arena: drop or replace a rejected runner seat, and walk the cross-judge\n  pool by family before falling back to the parent model.\n- ketchup-video: subtitle each slide and measure holds from the file.\n- principle-explain-the-number: write the decision before you run.\n- orchestrate: copy store files to local disk once.\n- Update the README and guide where these changes made them wrong.\n\n* chore(pstack): bump to 0.15.35\n\n\n* fix(pstack): rebase stacked PRs onto their parent branch\n\n\n* pstack: never pick a cross-judge from the parent's family\n\nArena's judge now comes only from a family other than the parent's.\nAn auto or inherit-parent entry never judges. When no entry from\nanother family runs, the agent skips the judge and picks the base\nalone. Setup describes the cross-judge pool the same way.\n\n\n* pstack: describe the arena judge fallback in the design guide\n\nThe guide now says the judge comes from a different model family,\nand that the coordinator skips the judge when no model from another\nfamily can run.\n\n\n* pstack: let arena Phase D and Outputs handle a skipped judge\n\nPhase D compares with the cross-judge only when Phase C ran one, and\nthe synthesis note says when Phase C skipped the judge."
         },
         {
           "sha": "519d36aa98955bf680db01bcde5fdfba686dc901",
@@ -321,7 +337,8 @@
           "title": "test(pstack): wait for the reap in the statechart SIGKILL view test (#981)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/519d36aa98955bf680db01bcde5fdfba686dc901"
+          "url": "https://github.com/cursor/plugins/commit/519d36aa98955bf680db01bcde5fdfba686dc901",
+          "body": "On macOS, kill(-pgid, 0) gives EPERM while the only members of a\nprocess group are zombies, and ESRCH only after they are reaped.\nassertGone took the first error as final, so the test \"a SIGKILL of the\ncommand while the view draws the chart leaves no folder behind\" failed\nwhen it probed the worker's group before launchd reaped the killed\nworker.\n\nassertGone now keeps polling through EPERM until ESRCH, in the same\nbudget. Its failure message says whether the process still ran or was\nnot reaped. A worker that survives still fails the test."
         }
       ]
     },
@@ -354,7 +371,8 @@
           "title": "fix(pstack): keep qualified action names in property traces (#982)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/740d2c0786246cafac41906198f656b135194d3b"
+          "url": "https://github.com/cursor/plugins/commit/740d2c0786246cafac41906198f656b135194d3b",
+          "body": "readTrace read TLC action names with \\w+, so an INSTANCE action such as\nC!Up became C. readCounterexample read the full name. Below the chart\nbudget, lasso then found no dump edge for the step, so the report fell\nback to \"TLC found a counterexample\" and the chart lost its loop. Above\nthe budget, the path graph labeled each step C.\n\nBoth readers now use one rule, actionOf in frontends/messages.ts.\n\nThe CounterInstance corpus case records TLC's output for a PROPERTY that\nINSTANCE actions break, and cli.test.ts checks it below and above the\nchart budget.\n\nBugbot: https://github.com/cursor/plugins/pull/977#discussion_r4384980219"
         }
       ]
     },
@@ -389,7 +407,8 @@
           "title": "feat(pstack): port the statechart compiler (#977)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/34b1b7c96f09f81a21a6c78f65b7833f7dcb5b24"
+          "url": "https://github.com/cursor/plugins/commit/34b1b7c96f09f81a21a6c78f65b7833f7dcb5b24",
+          "body": "* feat(pstack): port the statechart compiler\n\nReplace the statechart scripts with the TypeScript compiler: one command, statechart SPEC.tla, that checks a TLA+ model with TLC, draws the Mermaid statechart, and reports the shortest path to each rule that breaks. A POSIX launcher picks Node 22.18+, Bun 1.1.5+, or Deno 2.0+ to run the TypeScript with no build step. A check killed by a signal exits 2, and only exits 0 and 1 write output.\n\n* ci: run the pstack skill tests on Node 22\n\nThe statechart tests are TypeScript, which Node 20 cannot run. Install fast-check for the differential test.\n\n* docs(pstack): describe /statechart as the compiler works\n\nDrop the chart-to-TLA+ skeleton, the code audit against a spec, and the fixed marks, which the compiler no longer has.\n\n* chore(pstack): regenerate the Claude Code harness tree"
         },
         {
           "sha": "e73df471cd4bd918367e99f3dd9c51bd53ddf5f0",
@@ -397,7 +416,8 @@
           "title": "fix(pstack): renumber swarm's Phase A and fix its dangling table reference (#807)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/e73df471cd4bd918367e99f3dd9c51bd53ddf5f0"
+          "url": "https://github.com/cursor/plugins/commit/e73df471cd4bd918367e99f3dd9c51bd53ddf5f0",
+          "body": "* fix(pstack): renumber swarm's Phase A and fix its dangling table reference\n\n#634 cut Phase A item 3 and left the list numbered 1, 2, 4, 5 so that\nPhase B's \"the step 4 model\" kept pointing at the model step. Rendered\nMarkdown renumbers the list, so readers see the model step as 3 while\nPhase B says 4. Number the list 1 to 4 and point Phase B at step 3.\n\n#634 also cut the Phase C sentence that introduced the result table,\nwhich left Phase D's \"the table\" with nothing to refer to. Phase D now\nasks for \"a result table\".\n\n* fix(pstack): regenerate the Claude Code harness copy of swarm\n\nThe validate workflow runs generate-pstack-harness-trees.mjs with\n--check, which fails while harness/pstack/claude-code/skills/swarm\nstill holds the old numbering. Regenerate it from the source skill."
         },
         {
           "sha": "a0b0ad99fc11efee2b18b50c33dc94abad4fd51e",
@@ -405,7 +425,8 @@
           "title": "docs(pstack): note Claude Code auto-update is off for third-party marketplaces (#806)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/a0b0ad99fc11efee2b18b50c33dc94abad4fd51e"
+          "url": "https://github.com/cursor/plugins/commit/a0b0ad99fc11efee2b18b50c33dc94abad4fd51e",
+          "body": "Claude Code only auto-updates plugins from Anthropic's official\nmarketplaces by default, so a pstack install from cursor-plugins stays\npinned to its install version. Say so in the Claude Code install\nsection and give the steps to turn auto-update on."
         },
         {
           "sha": "f83fbe695ee14badf3ac128d3718f9fb71a3a3f9",
@@ -453,7 +474,8 @@
           "title": "fix(pstack): route reflect edits out of the plugin cache (#800)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/7054003c3723e82d099fb7620e3bc8d7d63eebc6"
+          "url": "https://github.com/cursor/plugins/commit/7054003c3723e82d099fb7620e3bc8d7d63eebc6",
+          "body": "* fix(pstack): route reflect edits out of the plugin cache\n\nReflect wrote approved skill edits into the installed plugin cache.\nA plugin update moved to a new hash and dropped them.\n\nApply refuses a plugins/cache path.\nFor a third-party skill, the edit is a PR against the repo named by plugin.json repository.\nApply writes any other skill under .cursor/skills or ~/.cursor/skills.\nThe summary names the PR URL or the destination path.\n\n\n* fix(pstack): keep reflect edits local and show destinations before approval\n\nThe first commit sent a third-party skill edit to a PR on the plugin's\nrepository. Every plugin manifest has a repository field, so an approved\nlocal edit could become a public PR the user never saw.\n\nStep 5 now copies a plugins/cache/ skill folder to .cursor/skills/ or\n~/.cursor/skills/, shows that destination before approval, and edits the\ncopy. It never opens a PR or pushes.\n\nRegenerate the Claude Code harness copy."
         }
       ]
     },
@@ -489,7 +511,8 @@
           "title": "feat(pstack): add the ketchup-video skill (#797)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/3c0fdb4e76293ebcdaed16f0d096c788bd3b49b2"
+          "url": "https://github.com/cursor/plugins/commit/3c0fdb4e76293ebcdaed16f0d096c788bd3b49b2",
+          "body": "* feat(pstack): add the ketchup-video skill\n\nPort /ketchup-video: the /ketchup catch-up shown as a short silent video\nof slides, with the calls waiting on the user as text under it. Lists it\nin poteto-help, the README skills table, and the recipes guide, and\nregenerates the Claude Code harness tree.\n\n* fix(pstack): start the ketchup-video catch-up window at /ketchup-video"
         },
         {
           "sha": "00d5decc6f05669044fd092dec73da9ef6f7eec0",
@@ -497,7 +520,8 @@
           "title": "feat(pstack): tell generated verify skills to read each model-check result with /statechart (#794)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/00d5decc6f05669044fd092dec73da9ef6f7eec0"
+          "url": "https://github.com/cursor/plugins/commit/00d5decc6f05669044fd092dec73da9ef6f7eec0",
+          "body": "* feat(pstack): tell generated verify skills to read each model-check result with /statechart\n\n* fix(pstack): match the /statechart paragraph to what statechart does now\n\nStatechart draws how any system moves between states, not only what a\nuser sees, and it draws no path for a broken PROPERTY."
         }
       ]
     },
@@ -531,7 +555,8 @@
           "title": "feat(pstack): bring the statechart skill up to date, with the Pele renderer (#791)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/076f4b2f57844ff9eb4ada914d4763884d40146e"
+          "url": "https://github.com/cursor/plugins/commit/076f4b2f57844ff9eb4ada914d4763884d40146e",
+          "body": "* feat(pstack): bring the statechart skill up to date, with the Pele renderer\n\nPort 49 changes from the source copy of the skill. PNGs come from Pele\nand resvg in place of the Mermaid CLI, TLC installs with mise when\nTLA2TOOLS is not set, and the OutputFolder model is removed. SKILL.md\nkeeps the wording from #741 for where a spec lives.\n\n* fix(pstack): let the statechart regions proof leave out self-loops when the overview does\n\nproductOf now records combined self-loops, but the flat graph that the\nregions proof compares against leaves them out unless --loops is set.\nA region with a stay-or-leave loop on one label then gave a false\ndifference, and from-spec declined parallel regions.\n\nPass the loops setting through productOf, compareCharts, and\nregionsChart. The proof chart marks \"%% self-loops left out\" so that\ncompare-charts.mjs compares it the same way."
         },
         {
           "sha": "4ec7ffa173eaa70d3d9467a627baf0954645a353",
@@ -539,7 +564,8 @@
           "title": "refactor(pstack): delete statechart comments that repeat the code, and rename helpers (#779)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/4ec7ffa173eaa70d3d9467a627baf0954645a353"
+          "url": "https://github.com/cursor/plugins/commit/4ec7ffa173eaa70d3d9467a627baf0954645a353",
+          "body": "Deletes comments in the statechart scripts that say what a name or the code\nalready says. Where a comment held a fact, a name or a shared constant holds\nit now:\n\n- splitComments is splitCommentsKeepingOffsets.\n- checkTlcOutput is tlcOutputWarning.\n- quote is escapeMermaidQuotes.\n- luminance is wcagRelativeLuminance.\n- declared in parseMermaid is declaredInRegion.\n- cited(from, to, above) takes { above }.\n- PRIMES_OR_UNCHANGED replaces two copies of one regex, in uncitedConditions\n  and in the label map scaffold.\n\nThe scaffold keeps the note that it lists a definition that only another\naction calls, though TLC names no step after it. Behavior does not change."
         },
         {
           "sha": "7698375f92a729f8bb89d113c633dce9ff9dc6db",
@@ -547,7 +573,8 @@
           "title": "fix(pstack): bring the statechart skill up to date with six fixes (#776)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/7698375f92a729f8bb89d113c633dce9ff9dc6db"
+          "url": "https://github.com/cursor/plugins/commit/7698375f92a729f8bb89d113c633dce9ff9dc6db",
+          "body": "* test(pstack): accept Naturals.tla anywhere under the run's temp folder\n\nTLC 1.8.0 extracts the standard modules into its own folder inside\njava.io.tmpdir, so the statechart test that checks each TLC run's temp\nfolder now accepts any path under it.\n\n\n* fix(pstack): stop three silent wrong outputs in statechart\n\n- Stop when the label map reads a variable or field that the --fixed or\n  --against model does not have, in place of giving it the current\n  model's start value.\n- Add --config, --fixed-config, and --against-config. The agreed spec is\n  never checked with the config of the code model, and a missing config\n  error lists the configs beside the spec.\n- Mark a rule that the agreed config does not check as \"not checked\" in\n  the stories, in place of saying the agreed spec keeps it.\n\n\n* fix(pstack): keep statechart work when TLC or publishing fails\n\n- When TLC finds a broken rule and then throws a Java exception while it\n  reports it, keep the paths TLC printed, mark the rule broken, and warn\n  that the charts can miss states.\n- On a filesystem that cannot rename into the output folder (ENOSYS,\n  EXDEV, EISDIR, such as FUSE mounts), copy the files into place.\n- Write the label map scaffold before TLC runs, and check the inputs\n  again before --png renders.\n\n\n* feat(pstack): check every rule with all CPUs, and check PROPERTY rules in statechart\n\n- TLC checks each rule with one worker per CPU. When a rule is broken,\n  TLC checks it again with one worker, which finds the shortest bug\n  paths, the same on every run. The command prints how many times TLC\n  ran and how long that took.\n- Each PROPERTY in the config gets its own TLC run, and --expect-broken\n  accepts it. The charts draw only INVARIANT rules, so a broken PROPERTY\n  names TLC's counterexample file.\n\npstack finds TLC through TLA2TOOLS and JAVA only, so the repo-pinned\nTLC install and its tests are not part of this change.\n\n\n* feat(pstack): say whether the agreed spec lists each bug, and flag uncited conditions in statechart\n\n- With --against, each story says whether a config beside the agreed\n  spec expects TLC to break the bug's rule, from its \"\\* expect:\" and\n  \"\\* module:\" lines, and summary.json records it. The command warns\n  when no config has an expect line for that module.\n- With --fixed or --against, the command lists each condition of an\n  action that no comment ties to a file and line, as in \\* pay.ts:120,\n  when a rule holds, and summary.json records them.\n- SKILL.md asks for those citations, defines a valid replay, and asks\n  the hand-off to say whether the spec already lists each bug.\n\n\n* fix(pstack): report the bug when a config lists one rule as both INVARIANT and PROPERTY\n\n- A rule that the config lists as both INVARIANT and PROPERTY gets one\n  TLC run, as the INVARIANT, so its bug is charted once.\n- Report a broken PROPERTY in each form TLC uses: an invariant for\n  [](P), an action property for [][A]_v, a property of the initial\n  state for a bare predicate, and a temporal property otherwise.\n- The test that kills a run no longer fails when the process has\n  already exited (ESRCH)."
         }
       ]
     },
@@ -574,7 +601,11 @@
           "title": "feat(pstack): add the statechart skill to draw TLA+ models as charts (#741)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/eb4db2b55b2b7dec3d9282754cddf0a56bf4ff10"
+          "url": "https://github.com/cursor/plugins/commit/eb4db2b55b2b7dec3d9282754cddf0a56bf4ff10",
+          "body": "* Add the statechart skill to pstack\n\nDraws what a user sees as a Mermaid statechart generated from a TLA+\nmodel. TLC checks the reader's rules as invariants. Each state is marked\nworks, still wrong, or fixed by an open change, and each counterexample\nclass is drawn as a numbered path. The skill also turns an agreed chart\ninto a TLA+ skeleton and compares the drawn chart with the agreed one.\n\nBumps pstack to 0.15.30 and regenerates the Claude Code harness tree.\n\n* Fix the review findings in the statechart skill\n\n- Check each rule in its own TLC run. The generated cfg names no rule,\n  and a comment in it lists the rules.\n- Refuse TLC output from a run that failed or stopped early, and read\n  counterexamples that a start state breaks.\n- Count steps that change nothing when a state is settled, number bugs\n  that only the fixed model has after the current bugs, and escape\n  quotes in captions.\n- Compare parallel regions as one machine, and refuse charts that were\n  not drawn for comparison.\n- Refuse final states and duplicate captions, read class shorthand and\n  states first named inside a composite, and match a never line to an\n  exact state.\n- Rewrite SKILL.md to match, and run the skill script tests in CI.\n\n* Refuse a -- outside a composite in statechart charts\n\nA -- at the top level of a chart opened a second root part that the\nparser never read, so every region after it was dropped. chart-to-tla\nwrote a one-region skeleton, and compare-charts could print \"same\".\nparseMermaid now refuses the chart. A unit test covers parseMermaid,\nchart-to-tla, and compare-charts.\n\n\n* Exit 2 when compare-charts cannot read a chart\n\ncompare-charts let a read or parse error escape, so a chart it could\nnot read exited 1, the code for charts that differ. It now prints the\nfile and the reason to stderr and exits 2, as SKILL.md says for a\nrefused chart. Exit 1 now means only that the charts differ.\n\n\n* Update the statechart skill to its current version\n\nReplace the skill, its scripts, and its tests with the current version.\nstatechart.mjs runs the whole flow with from-spec and from-chart, and its\n--help replaces the old Setup section. New features are a code-against-spec\naudit (--against), nested state boxes, parallel regions, guards, scoped\ncharts, timer labels, and legend groups and colors chosen in the mapping.\n\nTLC comes from TLA2TOOLS and JAVA only. Without TLA2TOOLS, the scripts point\nto the TLA+ releases page and exit 2.\n\n\n* Exit 2 when --png cannot render a chart\n\nA failed mermaid-cli render printed \"could not render\" but still exited 0,\nor 0 with --expect-broken, so callers reported PNGs that did not exist.\nfinish() now exits 2 whenever --png renders fewer PNGs than charts, and\nkeeps the files it wrote. The --help exit codes say so, and a new test\ncovers it with an npx that cannot launch a browser.\n\n\n* Update the statechart skill to its latest version\n\nRendered charts keep their full width. An edge label writes the opening\nwords that its choices share once, instead of cutting the label with \"…\".\n--full-labels replaces --all-labels, and compare-charts refuses a chart\ndrawn without it.\n\nThe fix replay matches each bug step by the screens and step words that\nthe reader sees, and two states get at most one arrow. Each rule also runs\nas a TLC CONSTRAINT, so a rule that stays broken stops at its first bad\nstate instead of flooding TLC with counterexamples.\n\nstatechart.mjs passes its arguments and models through functions instead\nof module globals. The --png exit code from the previous commit is now\npart of the source.\n\n\n* Update the statechart skill: safe output folder, its TLA+ model, and the comment and assignment cleanups\n\n\n* Drop a comment in the public findTlc that only describes the code",
+          "skillsAdded": [
+            "/statechart"
+          ]
         }
       ]
     },
@@ -598,7 +629,8 @@
           "title": "pstack: restore /sharpen to the original prompt, return only the rewrite (#729)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/88d47514b82e7c44f00f2b2a72ff6dd12158038c"
+          "url": "https://github.com/cursor/plugins/commit/88d47514b82e7c44f00f2b2a72ff6dd12158038c",
+          "body": "* pstack: restore /sharpen to the original prompt, plus one line to leave choices open\n\n\n* pstack: say /sharpen returns a rewritten prompt and doesn't do the task\n\n\n* chore(pstack): bump to 0.15.29\n\n\n* pstack: put /sharpen's four asks in a numbered list\n\nDrops the semicolons and the (1) to (4) markers that broke technical-writing\nand unslop rule 13. Adds \"do four things\" so a complete sentence introduces\nthe list. Every other word is unchanged."
         }
       ]
     },
@@ -626,7 +658,8 @@
           "title": "chore(pstack): bump to 0.15.28, sync guide with create-formal-verification-skill (#724)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/d457567332aa6989e753ea289f30ea2bfbc80bc0"
+          "url": "https://github.com/cursor/plugins/commit/d457567332aa6989e753ea289f30ea2bfbc80bc0",
+          "body": "* docs(pstack): match guide page 6 to create-formal-verification-skill's tool choice\n\n#721 made TLA+ the default for event-order questions in any language, and\nadded a fallback: when no verifier runs on the language, the agent says so\nand tests the real code with generated inputs. The guide's tool-choice\nparagraph still described the old wording. Claude Code harness copy\nregenerated.\n\n\n* chore(pstack): bump to 0.15.28"
         },
         {
           "sha": "7b353f78f6ec193bdbe48ed8059444eb09b6878e",
@@ -634,7 +667,8 @@
           "title": "pstack: add maintain-formal-verification-skill (#716)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/7b353f78f6ec193bdbe48ed8059444eb09b6878e"
+          "url": "https://github.com/cursor/plugins/commit/7b353f78f6ec193bdbe48ed8059444eb09b6878e",
+          "body": "* Record covered code and sync commit in formal verify skills\n\ncreate-formal-verification-skill now writes, into the generated verify skill,\nwhich files and functions each check covers and the commit at which the\nverification was last confirmed to describe them, so a later agent can see\nwhen covered code has changed since.\n\n\n* Add maintain-formal-verification-skill\n\nUpkeep loop for a formal verify skill: read the commits that touched covered\ncode since the recorded sync commit, update the model, harness, or properties\nfrom the code, rerun, prove each updated check can still fail, and report each\ncheck as in sync, updated, bug, or blocked. Listed in the README and in the\npoteto-help routing table.\n\n\n* Find the formal verify skill by what it does, not by name\n\ncreate-formal-verification-skill gives the generated skill no fixed name, and\nsetup finds it by its description. The maintain skill now does the same.\n\n\n* Name maintain-formal-verification-skill in the formal verification docs\n\nAdds the skill to the spots that already cover formal verification: the\nverify-and-ship section, the special-cases sentence on guide page 9, and the\npoteto-help state check and recipe.\n\n\n* Point the guide page 9 link at the formal verification section\n\n\n* Keep the sync commit in place for a blocked check\n\nmaintain-formal-verification-skill set the sync commit to the checked commit\nfor every check, including a blocked one. A blocked check was not confirmed to\ndescribe the code, so moving its sync commit hides the drift from the next\npass. Step 6 now leaves it in place and says so in the report. Step 2 now\npoints at step 5, where a failure is judged."
         },
         {
           "sha": "6b78e9f4e46c75d1697d837e51f07c2692e60b24",
@@ -642,7 +676,8 @@
           "title": "fix(pstack): add TLA+ default and no-verifier fallback to create-formal-verification-skill (#721)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/6b78e9f4e46c75d1697d837e51f07c2692e60b24"
+          "url": "https://github.com/cursor/plugins/commit/6b78e9f4e46c75d1697d837e51f07c2692e60b24",
+          "body": "The event-order sentence names TLA+ as the default in any language, and\nthe sentence that recommended TLA+ for concurrent and distributed\ndesigns is gone. When no verifier runs on the language, the agent says\nso and tests the real code with generated inputs, not a hand model of\nthe function.\n\nThe new paragraph is the exact text that a preregistered eval tested."
         },
         {
           "sha": "f9be7aa00c2b2bf4b13562143a6918445e06b99d",
@@ -650,7 +685,8 @@
           "title": "pstack: offer formal verification in setup, sync help and guide (#715)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/f9be7aa00c2b2bf4b13562143a6918445e06b99d"
+          "url": "https://github.com/cursor/plugins/commit/f9be7aa00c2b2bf4b13562143a6918445e06b99d",
+          "body": "* feat(pstack): offer /create-formal-verification-skill in /setup-pstack\n\nAsk once at the end of setup whether the user wants a formal\nverification skill, unless the project already has one. On yes, run\n/create-formal-verification-skill. The offer matches the existing\n/create-verification-skill offer.\n\n\n* Sync poteto-help and the pstack guide with shipped skills\n\nDocument /create-formal-verification-skill, the setup-pstack formal\nverification offer, /ketchup, /sharpen, /in-your-own-words, the Claude\nCode install, the Opening a PR playbook, the verification skill Helpers\nsection, and Babysit's Origin path.\n\n\n* Regenerate the Claude Code pstack harness tree"
         }
       ]
     },
@@ -682,7 +718,8 @@
           "title": "pstack: drop the rewritten-prompt ban from sharpen (#712)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/75fabace38ce507ee044546eaca64167c8c1e21b"
+          "url": "https://github.com/cursor/plugins/commit/75fabace38ce507ee044546eaca64167c8c1e21b",
+          "body": "Removes the sentence \"Don't hand back a rewritten prompt.\" from the sharpen skill and regenerates the Claude Code copy, mirroring everysphere #1147012."
         }
       ]
     },
@@ -719,7 +756,8 @@
           "title": "feat(pstack): add /create-formal-verification-skill (#709)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/4382e687a50b8d2c5ce4d141d001186589cff8d5"
+          "url": "https://github.com/cursor/plugins/commit/4382e687a50b8d2c5ce4d141d001186589cff8d5",
+          "body": "* feat(pstack): add /create-formal-verification-skill\n\nGenerates a project-local skill that formally verifies one property of the\ncode where a bug costs the most and tests reach the least. The skill picks\nthe verification tool from the question instead of prescribing one.\n\n* docs(pstack): list /create-formal-verification-skill in the README and poteto-help\n\n* chore(pstack): regenerate the Claude Code tree for /create-formal-verification-skill\n\n* fix(pstack): let the formal verification handoff proof keep real findings\n\nThe proof step said everything must pass again after the scratch change is dropped, and to fix the skill or the verification when a step fails. When the current code already breaks the property, that pointed the agent at weakening the check. Accept a baseline that fails only on findings the agent will report, and limit the fix-it fallback to a missed break or a step that does not run."
         },
         {
           "sha": "bc1443790cc980d0ea857663260a831299884508",
@@ -727,7 +765,8 @@
           "title": "fix(pstack): say outright that ketchup never cuts items to stay under a word count (#708)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/bc1443790cc980d0ea857663260a831299884508"
+          "url": "https://github.com/cursor/plugins/commit/bc1443790cc980d0ea857663260a831299884508",
+          "body": "The old sentence said not to shrink items to fit. Name cutting items as well, and the word count they must not be cut to meet."
         },
         {
           "sha": "16541c6bc1ed6c8d808b2f78a33364003e82b967",
@@ -735,7 +774,8 @@
           "title": "fix(pstack): list every waiting item so each ketchup call is decidable (#692)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/16541c6bc1ed6c8d808b2f78a33364003e82b967"
+          "url": "https://github.com/cursor/plugins/commit/16541c6bc1ed6c8d808b2f78a33364003e82b967",
+          "body": "* fix(pstack): list every waiting item so each ketchup call is decidable\n\nThe 150-word cap and the two-line action item made the model fold a set\nof PRs into a count and send the rest of the calls to a linked file.\nGive each item its own bullet with its link, user change, evidence,\nrisk, and pick, and let the reply grow with the item count. Keep\nstructural diagrams and ban status and action-item diagrams.\n\n* fix(pstack): name the PR in every ketchup call and give each item's risk\n\nThe model named three PRs by title only, asked calls between options\nwithout the PR number, and left out the risk on low-risk merges. Ask\nfor the number or link in every call, and for each item's risk even\nwhen it is low.\n\n* fix(pstack): keep small ketchup replies short while every batch item stays decidable\n\nA call about one item is one bullet with the item named once. A call\nbetween options takes its risk from the options' costs. Say what\nwaiting costs only when it is more than a delay, and size the reply by\nitem count so a two-call chat stays well under 150 words.\n\n* docs(pstack): match the README's ketchup row to the new behavior\n\nThe row still promised a few plain sentences. Ketchup now lists every waiting item, so a large batch makes a long reply."
         },
         {
           "sha": "019a6a20592c10bf92869e5740368f578a9997fd",
@@ -743,7 +783,8 @@
           "title": "pstack: refresh the docs and add a docs-vs-tree check (#704)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/019a6a20592c10bf92869e5740368f578a9997fd"
+          "url": "https://github.com/cursor/plugins/commit/019a6a20592c10bf92869e5740368f578a9997fd",
+          "body": "* feat(pstack): add a check that diffs the docs against the skill tree\n\nscripts/check-pstack-docs.mjs lists pstack's skills, playbooks, and agents\nfrom the tree. It checks pstack/README.md and pstack/docs/guide for unknown\nor renamed slash commands, broken relative links and anchors, whole-set\ncounts, unknown subagent types, model names that setup-pstack does not use,\nand skills, playbooks, or agents missing from the README tables.\n\n* docs(pstack): fix stale claims about autopilot, custom modes, and the harness\n\n* pstack docs: plain-language pass on the guide and README\n\nRemove idioms, metaphors, comma splices, and mid-sentence colons that\nthe technical-writing and unslop standards flag. No claims change.\n\n* docs(pstack): drop an unbacked claim about custom mode turns\n\n* docs(pstack): regenerate the Claude Code tree for the docs pass\n\nThe Claude Code tree now ships pstack/README.md and pstack/docs/guide/, so the docs-pass edits to those files need regenerated copies for --check to pass.\n\n* fix(pstack): check links that carry a title in check-pstack-docs\n\nThe link pattern needed ')' right after the target, so [x](a.md \"title\") and [x](<a.md>) were never checked and a broken one passed."
         },
         {
           "sha": "1b800800583ee8ff7f2676caf7a5cb7f0804be85",
@@ -751,7 +792,8 @@
           "title": "fix(pstack): close three gaps in the Claude Code plugin (#705)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/1b800800583ee8ff7f2676caf7a5cb7f0804be85"
+          "url": "https://github.com/cursor/plugins/commit/1b800800583ee8ff7f2676caf7a5cb7f0804be85",
+          "body": "* fix(pstack): write Claude Code model choices to ~/.claude/rules\n\nClaude Code never read pstack-models.mdc, so /pstack:setup-pstack stopped\nwithout writing anything. Claude Code loads every .md file in\n~/.claude/rules/ into each new session, so the adapter now maps the model\nrule to ~/.claude/rules/pstack-models.md, tells setup-pstack how to detect\nmodels from the Agent tool and write that file, and maps a role value such\nas \"opus high\" to Agent model and effort.\n\n* fix(pstack): skip Cursor-only steps in Claude Code with a one-line note\n\nA step that needs Cursor Automations, Bugbot, a Cursor cloud agent, or the\nbuilt-in PR tool now writes \"Skipped in Claude Code: <step>. <reason>.\"\nand goes on, leaving a named placeholder when a later step needs its\noutput. The adapter maps each feature, and the generator's term list now\ncatches \"built-in PR tool\" so a skill that names it must have a row.\n\n* fix(pstack): ship the guide and README in the Claude Code tree\n\n/pstack:poteto-help linked the README and guide on GitHub main, so Claude\nCode asked for WebFetch permission to answer. The generator now copies\npstack/docs/guide and pstack/README.md into the tree, so --check catches\ndrift in them, and their links to each other resolve locally. The adapter\nmaps a GitHub main link to a pstack file to the local copy when the tree\nships it."
         },
         {
           "sha": "a968159326d1fc6b7d483491ec5c457986a20af2",
@@ -759,7 +801,8 @@
           "title": "fix(pstack): name every skill after its folder (#702)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/a968159326d1fc6b7d483491ec5c457986a20af2"
+          "url": "https://github.com/cursor/plugins/commit/a968159326d1fc6b7d483491ec5c457986a20af2",
+          "body": "* fix(pstack): fail the harness generator when a skill name is not its folder\n\nCursor runs a skill by its folder name. Claude Code lists it by its\nfrontmatter `name`, so a skill named `Poteto Mode` shows up as\n`/pstack:Poteto Mode`, which parses as the unknown command `/pstack:Poteto`.\nThe Agent Skills spec requires the two to match and limits them to lowercase\nwords joined by hyphens, at most 64 characters.\n\nThe generator now fails on any pstack skill that breaks that rule. CI runs it\nwith --check. This commit fails on `make-bot-ui` and `poteto-mode`; the next\ncommit renames them.\n\n* fix(pstack): name every skill after its folder\n\n`make-bot-ui` and `poteto-mode` had the display names `Make Bot UI` and\n`Poteto Mode` in their frontmatter. Claude Code listed them as\n`/pstack:Make Bot UI` and `/pstack:Poteto Mode`, which cannot run, and Cursor\nwarned that the name did not match the folder. The fix is in the source, so\nCursor, Claude Code, and the generated tree all read the same name and the\ngenerator needs no per-harness rewrite.\n\nEvery skill was renamed by this script, run from the repository root. It\nchanges only the two skills whose name differed:\n\n  node -e 'const fs=require(\"fs\");for(const d of fs.readdirSync(\"pstack/skills\")){const p=`pstack/skills/${d}/SKILL.md`;if(fs.existsSync(p))fs.writeFileSync(p,fs.readFileSync(p,\"utf8\").replace(/^(---\\n[\\s\\S]*?^name: ).*$/m,`$1${d}`))}'\n  node scripts/generate-pstack-harness-trees.mjs"
         },
         {
           "sha": "0317eb8b858c991c57721358daaee19dbe8c814d",
@@ -767,7 +810,8 @@
           "title": "fix(pstack): make a brand with a type guard, not as (#700)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/0317eb8b858c991c57721358daaee19dbe8c814d"
+          "url": "https://github.com/cursor/plugins/commit/0317eb8b858c991c57721358daaee19dbe8c814d",
+          "body": "The branded-type example built its brand with `as`, which the skill's\n\"No `as` casts\" row tells agents to avoid. parseAgentId now narrows\nthrough an isAgentId type guard and returns the input with no cast, and\nthe Branded types row says a brand comes from a verifying type guard,\nnever from `as`."
         },
         {
           "sha": "182f2ce414e83224915c190d2f63239c1608d0a5",
@@ -775,7 +819,8 @@
           "title": "feat(pstack): install pstack in Claude Code from a generated tree (#637)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/182f2ce414e83224915c190d2f63239c1608d0a5"
+          "url": "https://github.com/cursor/plugins/commit/182f2ce414e83224915c190d2f63239c1608d0a5",
+          "body": "* feat(pstack): package pstack as a Claude Code plugin\n\nPartial cherry-pick of d4d1e65 from #629. It keeps the Claude Code\nmanifest, the marketplace entry, and the README install lines. The\nmanifest version matches the other two manifests.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* ci: check Claude Code marketplace entries and manifest version sync\n\nPartial cherry-pick of 8543ac8 from #629. It keeps the validate-plugins.mjs\nchecks. The workflow change is left out, as #629 also reverted it in 6bcc06b,\nso the comment that says CI runs `claude plugin validate` is dropped too.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* feat(pstack): add Claude Code and Codex adapters and a harness check\n\nThe check fails on this tree until the next commit runs it with --fix.\n\n* feat(pstack): hide skills from Codex and point flagged skills at the adapters\n\nGenerated by node scripts/check-pstack-harness.mjs --fix.\n\n* ci: run the pstack harness check\n\n* feat: add a Codex marketplace\n\nCodex reads .agents/plugins/marketplace.json before .claude-plugin/marketplace.json, so it lists origin-apps too.\n\n* refactor: cut comments from the plugin checks\n\nName the relative-link test in check-pstack-harness.mjs linksToSkill so it reads without a comment.\n\n* fix: print the cloud_base_branch check key without a stray backtick\n\n* fix(pstack): limit Codex transcript reads to this workspace\n\n\n* fix(pstack): stop setup-pstack outside Cursor instead of writing CLAUDE.md or AGENTS.md\n\n\n* refactor(pstack): restore core skills to main and drop the per-skill harness check\n\nCore skills stay byte-identical to main. Claude Code and Codex get their own generated trees in a later commit.\n\n* fix(pstack): filter Codex rollouts by workspace before taking the newest\n\nOther workspaces share the Codex sessions tree, so cutting to the newest files first can drop the current session. Also name where Claude Code keeps subagent transcripts.\n\n* feat(pstack): generate Claude Code and Codex trees from core\n\nCore pstack/skills stays untouched and Cursor keeps using pstack/\ndirectly. scripts/generate-pstack-harness-trees.mjs renders one tree per\nharness under pstack/harness/, each a byte copy of skills and agents plus\nthat harness's adapter, its manifest, an adapter line in every SKILL.md\nthat uses Cursor names, and for Codex the sidecars that hide\ndisable-model-invocation skills. The Claude Code and Codex marketplaces\nnow install those trees.\n\nCI runs the generator with --check and fails on drift, printing the\nregenerate command.\n\n* fix(pstack): copy README and docs into harness trees so skill links resolve\n\npoteto-help links ../../README.md and ../../docs/guide/*.md, which dangled in both generated trees. Each tree now also holds pstack/README.md and every .md under pstack/docs, which covers the adapters, so their special case is gone.\n\n* fix(pstack): copy every docs file into harness trees so guide images ship\n\nThe generator copied only Markdown under pstack/docs, so the six\ndocs/guide/images/*.jpg files that the guide pages link to were missing\nfrom both harness trees.\n\n\n* fix(pstack): generate harness trees outside pstack/ so Cursor does not install them\n\nCursor installs a marketplace plugin by copying its whole source folder, so trees under pstack/harness tripled the Cursor install. Move them to harness/pstack at the repository root, point the Claude Code and Codex marketplaces there, and link the pstack readme to the new folder on GitHub.\n\n* fix(pstack): copy automations into harness trees so benny links resolve\n\nThe pstack readme and the overnight guide link to automations/benny, which the harness trees did not include.\n\n* fix(pstack): fail generation when a harness tree breaks a relative link\n\nA relative link that resolves from pstack/ must resolve inside each generated tree, because Claude Code and Codex install only the tree.\n\n* fix(pstack): link harness trees to GitHub for pstack files they leave out\n\nStop copying automations into the harness trees. When a relative link resolves from pstack/ but its target is not in a tree, the generator renders it as the file's GitHub URL on main, using /tree/ for directories. A link that leaves pstack/ still fails generation.\n\n* fix(pstack): mark harness/pstack as generated after the move\n\nThe trees moved from pstack/harness to harness/pstack, so the old linguist-generated pattern matched nothing and GitHub showed the generated files as hand-written in review.\n\n* fix(pstack): stop copying the guide and README into harness trees\n\nEach tree now copies skills/, agents/, and only its own harness adapter,\nwhich the adapter line in 21 SKILL.md files tells the model to read.\nLinks from poteto-help to the README and guide pages point at GitHub main.\n\n\n* feat(pstack): drop Codex as a harness and keep Claude Code only\n\nRemoves harness/pstack/codex, the Codex adapter, the .agents marketplace,\nthe Codex sidecars and tree in the generator, and the Codex checks in\nvalidate-plugins.mjs. The Claude Code tree is unchanged."
         },
         {
           "sha": "99743e9c151c8537cbbf1f98bb38f34ef3368453",
@@ -783,7 +828,8 @@
           "title": "refactor(pstack): cut marginal sections from four skills (#634)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/99743e9c151c8537cbbf1f98bb38f34ef3368453"
+          "url": "https://github.com/cursor/plugins/commit/99743e9c151c8537cbbf1f98bb38f34ef3368453",
+          "body": "* refactor(pstack): cut marginal sections from four skills\n\nRemove sections that agents follow just as well without the text, in\ninterrogate's lead-judgment reference, swarm, and the type-system and\nmigrate-callers principles. Swarm keeps Phase A items 1 and 2, because\nPhase C still needs the race-rule sentence in item 2.\n\n* docs(pstack): drop 'refuse to lie to the compiler' from type-system summaries\n\nThe body bullet that backed it is cut in this PR."
         },
         {
           "sha": "e5136d82418d2db3165ea1050d17577cd618cc05",
@@ -791,7 +837,8 @@
           "title": "pstack: restate four overspecified principles as reasoning, not rules (#633)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/e5136d82418d2db3165ea1050d17577cd618cc05"
+          "url": "https://github.com/cursor/plugins/commit/e5136d82418d2db3165ea1050d17577cd618cc05",
+          "body": "* pstack: restate four overspecified principles as reasoning, not rules\n\ntest-behavior-not-implementation, fix-root-causes, attack-the-premise, and\nmake-operations-idempotent each banned or prescribed specific mechanisms\n(matcher names, nil-check guards, an actor census, PID locks). Restate each\nas the idea an agent needs to derive the call in cases the text never names.\n\n\n* pstack: sync principle summaries with the restated principles\n\n\n* pstack: restate the test step in /correct as the two imagined edits"
         }
       ]
     },
@@ -823,7 +870,8 @@
           "title": "feat(pstack): have /ketchup explain changes with screenshots, videos, and diagrams (#628)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/afd51cf66a3100a95f878d6c4b93a01f6508e3b0"
+          "url": "https://github.com/cursor/plugins/commit/afd51cf66a3100a95f878d6c4b93a01f6508e3b0",
+          "body": "* feat(pstack): have /ketchup explain changes with screenshots, videos, and diagrams\n\n/ketchup now helps the user understand each change, not only where it\nstands. After the opening line it embeds the screenshots and videos the\nwork produced, adds one small before-and-after diagram for changes with\nno picture, and keeps text for what no visual can show.\n\n\n* fix(pstack): show an uncaptured screen change in the /ketchup before-and-after diagram\n\nThe visuals rule still put an uncaptured on-screen change in a text line,\nwhich repeated what the new before-and-after diagram shows.\n\n\n* fix(pstack): never give a /ketchup fact twice, in text or across visuals\n\n\n* fix(pstack): drop /ketchup diagrams that repeat a screenshot or a summary box\n\nA choice whose options the screenshots already show now gets each\noption's gain and cost under its screenshot, not a new diagram. A change\nwith no picture now gets no diagram of its own; its box in the summary\nvisual says what changed.\n\n* fix(pstack): list /ketchup action items as plain bullets, not diagrams\n\nItems that need the user now come out as a plain bullet list, never as a\ndiagram or box. Only a choice keeps a visual. Visuals are kept for\nscreenshots, videos, the summary, and choices; the rest is plain text.\n\n\n* fix(pstack): draw /ketchup diagrams only when their arrows mean something\n\nUnconnected status boxes add nothing, so the summary becomes short\nbullets unless the work has a real flow or dependency, and it leaves\nout anything the action items already say.\n\n\n* fix(pstack): draw /ketchup visuals where a picture explains better than words\n\nThe arrow gate left replies with no diagrams at all, even for a design,\na PR stack, or a fix that reads better as a picture. Frame visuals by\nthat goal instead, and keep the bans on drawing a status list or boxes\nwith nothing connecting them.\n\n\n* fix(pstack): stop counting /ketchup visuals toward the word limit\n\nThe 150-word limit counted the words inside diagrams, so a reply that\nwas near the limit cut the diagram before any summary bullet. The limit\nis there to cap prose, and diagram labels are not prose; each visual is\nstill held to six boxes of eight words. Tables still count."
         }
       ]
     },
@@ -861,7 +909,8 @@
           "title": "feat(pstack): add /sharpen (#615)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/79afd75d5bd51383fbb526b72f36db03180b8301"
+          "url": "https://github.com/cursor/plugins/commit/79afd75d5bd51383fbb526b72f36db03180b8301",
+          "body": "* feat(pstack): add /deeper, /higher, and /wider prompt rewrites\n\n* refactor(pstack): fold /deeper, /higher, /wider into one /sharpen skill\n\n* feat(pstack): sharpen the task in place and call it from poteto-mode\n\n* pstack: make /sharpen manual-only and keep it from overspecifying tasks\n\n* pstack: tighten /sharpen to the user's real goal and leave their choices open\n\n* sharpen: always keep one outside check"
         },
         {
           "sha": "8043881e5cbb962f8948d1a1f8f8e28089d67c9a",
@@ -877,7 +926,8 @@
           "title": "feat(pstack): match subagent effort to the job, drop Graphite from orchestrate, and cut playbooks to principles (#613)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/ce649c03ac3b75b6ae80cbd15b7e2c536caedb5a"
+          "url": "https://github.com/cursor/plugins/commit/ce649c03ac3b75b6ae80cbd15b7e2c536caedb5a",
+          "body": "* feat(pstack): match each subagent's reasoning level and speed to the job\n\nAdd a Match the model to the job rule to poteto-mode's Subagents section.\nEach spawn starts from the role's configured slug, moves the effort level\nfor how hard the job is, and uses fast mode only when the job is urgent.\nVerification keeps the swarm workers model. Point the routed skills and\nplaybooks that spawn subagents at the rule.\n\n* fix(pstack): put cursor-grok and composer slugs in the grok family for arena and interrogate fallbacks\n\nA refused configured entry falls back to its family's default. Slugs that\nstart with cursor-grok- or composer- now count as the grok family, so a\nrefused composer entry runs on the grok default instead of the no-match\nclaude default.\n\n* feat(pstack): run one full swarm per multi-phase PR and a single verifier for small follow-ups\n\nThe multi-phase plan skeleton ran the full swarm at every push that changed\nthe patch. Run it once at the code-ready head, and again only for new\nbehavior, a redesign, or a large new diff. A rebase, a conflict resolution,\nor a minor fix gets one verifier at the new head.\n\n* refactor(pstack): cut the shipping playbook to its principles\n\nShipping goes from nine steps to six and states why each rule holds. After\na merge, the child PR is retargeted to trunk, its patch (not its commits)\nmoves onto the merge result, and it is pushed with --force-with-lease. The\npatch-id rule then decides whether its verdict survives. opening-a-pr\npoints stacked children at that step.\n\n* refactor(pstack): cut the autopilot playbooks to their principles\n\nAutopilot-full and Autopilot-stack keep their rules and drop the procedure\naround them, and each rule says why it holds. Autopilot-stack now states\nonly where it differs from Autopilot-full. Three rules are new:\n\n- Pin --force-with-lease to the SHA you last pushed or took over.\n- When trunk changed a caller of the patch or something it depends on,\n  run the patch's checks on the merge result before merging.\n- Hold and report to the root rather than take a third rebase past merge\n  prep.\n\nA full swarm runs once at the code-ready head, matching the multi-phase\nplan.\n\n* refactor(pstack): resolve the orchestrate frontier from the PR base chain instead of Graphite\n\norch frontier set now walks the pull request base chain through the\ncheckout's current branch with gh by default, or origin with\n--forge origin. Workers and babysitters no longer run gt; one stacker\nowns chain rebases, retargets, and merges.\n\n* fix(pstack): treat a Code Review Gate waiting on an owner approval as the gate in watch-pr\n\nA completed Code Review Gate check run with an ACTION_REQUIRED\nconclusion now maps to the owner-approval gate instead of a failed\ncheck, so the watcher neither fails nor waits on a human approval.\n\n* docs(pstack): say trunk, not main, in the subagent model rule\n\n* docs(pstack): drop the routing sentence that contradicts the delegate rule\n\nThe Subagents section said both that the chat receiving /poteto-mode runs\nthe playbook and that /poteto-mode and poteto-agent route through the\nsame wrapper. A Task subagent has no Task tool of its own, so the first\nrule holds and the second sentence goes.\n\n* fix(pstack): read the worktree audit PR column from Origin when it can\n\ngh pr list cannot see Origin pull requests, so the PR column was always\nempty for repositories on Origin. The audit now reads origin pr list when\nthe Origin CLI can read the repository and falls back to gh otherwise.\nBoth shapes normalize to one lowercase state, and draft pull requests\nalso hold the worktree.\n\n* fix(pstack): let the watch-pr fast path classify an owner-approval Code Review Gate"
         },
         {
           "sha": "c86f349b102feb91f1966f8a6a60882a4e601b50",
@@ -885,7 +935,8 @@
           "title": "refactor(pstack): make /ketchup read like /bro in 150 words (#609)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/c86f349b102feb91f1966f8a6a60882a4e601b50"
+          "url": "https://github.com/cursor/plugins/commit/c86f349b102feb91f1966f8a6a60882a4e601b50",
+          "body": "* refactor(pstack): make /ketchup read like /bro in 150 words\n\n\n* refactor(pstack): name the on-screen change and keep irreversible steps in /ketchup\n\n\n* fix(pstack): keep /ketchup on /bro's voice and fit unasked irreversible steps into the reply format"
         },
         {
           "sha": "7d8d9091e59a1fe9600bb317a1b7f69a31daa349",
@@ -893,7 +944,8 @@
           "title": "feat(pstack): add /in-your-own-words to play back the goal before work (#602)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/7d8d9091e59a1fe9600bb317a1b7f69a31daa349"
+          "url": "https://github.com/cursor/plugins/commit/7d8d9091e59a1fe9600bb317a1b7f69a31daa349",
+          "body": "* feat(pstack): add /in-your-own-words to play back the goal before work\n\n* chore(pstack): bump to 0.15.24\n\n* refactor(pstack): tighten /in-your-own-words\n\n* refactor(pstack): cut /in-your-own-words to the core\n\n* refactor(pstack): reduce /in-your-own-words to one line\n\n* chore(pstack): drop version bump"
         },
         {
           "sha": "b93e8117880f695bc49ef7b1ef72c09bfcc7c1de",
@@ -901,7 +953,8 @@
           "title": "fix(pstack): let poteto-agent find poteto-mode, drop ignored frontmatter, document the / menu (#597)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/b93e8117880f695bc49ef7b1ef72c09bfcc7c1de"
+          "url": "https://github.com/cursor/plugins/commit/b93e8117880f695bc49ef7b1ef72c09bfcc7c1de",
+          "body": "* fix(pstack): let poteto-agent find poteto-mode without a path\n\n\n* chore(poteto-mode): drop the mode and reminder frontmatter keys\n\nCursor ignores both keys, so the reminder text never reached the model.\n\n\n* docs(pstack): tell users to pick /poteto-mode from the slash menu\n\n\n* chore(pstack): bump version to 0.15.23\n\n\n* fix(poteto-agent): pick the highest plugin.json version when several poteto-mode copies match\n\n\n* chore(pstack): drop version bump"
         }
       ]
     },
@@ -925,7 +978,8 @@
           "title": "refactor(pstack): reword /in-your-own-words around goals and the problem (#606)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/dbf49813a39c1a5389c5e28cb8e4c1c2379e2454"
+          "url": "https://github.com/cursor/plugins/commit/dbf49813a39c1a5389c5e28cb8e4c1c2379e2454",
+          "body": "* refactor(pstack): reword /in-your-own-words around goals and the problem\n\n* chore(pstack): bump to 0.15.23"
         }
       ]
     },
@@ -962,7 +1016,8 @@
           "title": "feat(pstack): propose a cheap always-on signal after a deep debugging dig (#604)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/36cecbf2b5089b275254d59cb4612d6f96f00fbd"
+          "url": "https://github.com/cursor/plugins/commit/36cecbf2b5089b275254d59cb4612d6f96f00fbd",
+          "body": "* feat(pstack): propose a cheap always-on signal after a deep debugging dig\n\n* chore(pstack): drop version bump"
         },
         {
           "sha": "d00ba6ee9b26ff3bb084b8a5051ff6436860cbdf",
@@ -970,7 +1025,8 @@
           "title": "feat(pstack): shorten /ketchup replies and build them on real visuals (#595)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/d00ba6ee9b26ff3bb084b8a5051ff6436860cbdf"
+          "url": "https://github.com/cursor/plugins/commit/d00ba6ee9b26ff3bb084b8a5051ff6436860cbdf",
+          "body": "* feat(pstack): shorten /ketchup replies and build them on real visuals\n\nCap the reply text at 250 words, with Markdown tables counted as text.\nShow what happened in one status visual with at most three one-line\nresults, give each action item in three lines, and put each item's\noptions and costs in a before-and-after visual. Define a visual as a\npicture, so a Markdown table no longer counts as one.\n\nBump pstack to 0.15.22.\n\n* fix(pstack): keep /ketchup's number check and missing-screenshot mark\n\nCheck each number the reply shows against its source and say when one is\ncorrected. Put a visible change that has no screenshot in the status\nvisual, marked \"No screenshot yet\", so the result cap cannot drop it.\n\n* chore(pstack): drop version bump"
         }
       ]
     },
@@ -1002,7 +1058,8 @@
           "title": "fix(pstack): tell agents where bundled leaf skills live (#577)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/364a77eb358f16292410a7295fd8d103fb7dd40e"
+          "url": "https://github.com/cursor/plugins/commit/364a77eb358f16292410a7295fd8d103fb7dd40e",
+          "body": "Leaf skills set disable-model-invocation, so an agent never sees their\npaths, and poteto-mode names them only by bare name. A spawned\npoteto-agent also has no way to locate poteto-mode itself.\n\npoteto-mode now says leaves live at ../<name>/SKILL.md from its own\nfile and tells the parent to put that file's absolute path in every\npoteto-agent prompt. poteto-agent reads poteto-mode from that path."
         }
       ]
     },
@@ -1035,7 +1092,8 @@
           "title": "fix(pstack): create-verification-skill readiness means the app is usable (#573)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/c49b37a2c0e7bede60a71ad7322e3f12c337a3da"
+          "url": "https://github.com/cursor/plugins/commit/c49b37a2c0e7bede60a71ad7322e3f12c337a3da",
+          "body": "* fix(pstack): create-verification-skill readiness means the app is usable\n\nA port that answers is not a ready app. One measured case had a database\nsocket up at 3 s and init done at 19 s, so a generated verification skill\ncould start driving 16 s early.\n\n- Launch: reach a usable state from an empty data dir, and readiness means\n  that state. Drop \"a port answering\" from the ready examples.\n- Step 3: a journey the seed data cannot satisfy reports a failure with the\n  reason in that feature's Gotchas instead of being weakened.\n- Step 4: setup a stand-in did that the real target will not stays\n  unverified until a run on the real target covers it.\n\n\n* fix(pstack): plain wording for create-verification-skill readiness rules"
         }
       ]
     },
@@ -1062,7 +1120,8 @@
           "title": "feat(pstack): add Agent Plugins v1 root manifest (#576)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/e5a02f8fb0409c2db7eb06eae9078b235a2b5009"
+          "url": "https://github.com/cursor/plugins/commit/e5a02f8fb0409c2db7eb06eae9078b235a2b5009",
+          "body": "Add a root plugin.json that targets the Agent Plugins 1.0.0 schema, so\nclients that read that format can find pstack's skills. The version\nmatches .cursor-plugin/plugin.json. Cursor keeps reading\n.cursor-plugin/plugin.json first."
         },
         {
           "sha": "2bd5dd4f22ef958435082c417c027079f8f4ddb7",
@@ -1070,7 +1129,8 @@
           "title": "fix(pstack): make the /poteto-mode chat the runner, poteto-agent a delegate (#575)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/2bd5dd4f22ef958435082c417c027079f8f4ddb7"
+          "url": "https://github.com/cursor/plugins/commit/2bd5dd4f22ef958435082c417c027079f8f4ddb7",
+          "body": "poteto-agent described itself as the routing target for /poteto-mode, so\na parent chat could spawn one poteto-agent to run the whole playbook. A\nsubagent spawned that way is nested and has no Task tool, so it cannot\nfan out how, why, Comment Sicko, or code delegates, and its todo list\ndoes not reach the chat.\n\nThe chat that receives /poteto-mode now runs the playbook. poteto-agent\nis the wrapper for delegates spawned during the run.\n\nFixes #357"
         },
         {
           "sha": "cf9a111eaf1eda5724abb607ef4c446ced843d65",
@@ -1078,7 +1138,8 @@
           "title": "fix(pstack): worktree-audit checks MERGED against the default branch, not origin/main (#574)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/cf9a111eaf1eda5724abb607ef4c446ced843d65"
+          "url": "https://github.com/cursor/plugins/commit/cf9a111eaf1eda5724abb607ef4c446ced843d65",
+          "body": "* fix(pstack): worktree-audit checks MERGED against the default branch\n\nworktree-audit.sh compared every worktree against a literal origin/main,\nso in a repo whose default branch is master a merged branch showed\nMERGED=no and landed in the review bucket.\n\nWithout -b the base is origin/HEAD, then origin/main, then origin/master,\nwith the choice on stderr. -b|--base <ref> sets it when PRs target another\nbranch. The fetch targets the chosen base. worktree-audit.sh [repo-path]\nkeeps working.\n\n\n* fix(pstack): worktree-audit fetches the base before checking it exists\n\nThe base-ref check ran before the fetch, so -b origin/release exited 1\nwith \"base ref not found\" when that branch was not fetched yet, and the\nfetch that would create it never ran. Fetch first, then check.\n\nThe fetch uses an explicit refspec. A plain `git fetch origin release`\ndoes not create origin/release in a single-branch clone.\n\n\n* fix(pstack): worktree-audit handles -h/--help and names the base in the header\n\nBefore, -h and --help went to cd. -h/--help now prints the usage block,\nan unknown option exits 2, and the table header prints `# base: <ref>`."
         },
         {
           "sha": "bc697d0a5a163cec979e362b601e36f5616083fd",
@@ -1086,7 +1147,8 @@
           "title": "fix(pstack): drop \"Must always apply.\" from unslop description (#572)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/bc697d0a5a163cec979e362b601e36f5616083fd"
+          "url": "https://github.com/cursor/plugins/commit/bc697d0a5a163cec979e362b601e36f5616083fd",
+          "body": "unslop sets disable-model-invocation: true, so the skill never runs on\nits own. \"Must always apply.\" in the description contradicts that, and\nagents read it as a command.\n\nFixes #308"
         },
         {
           "sha": "ff8f83da30af53de945acd0e1dc10a7b21a3187f",
@@ -1094,7 +1156,8 @@
           "title": "fix(watch-pr): paginate review threads instead of reading only the first 100 (#484)",
           "author": "Yi-111-a",
           "authorUrl": "https://github.com/Yi-111-a",
-          "url": "https://github.com/cursor/plugins/commit/ff8f83da30af53de945acd0e1dc10a7b21a3187f"
+          "url": "https://github.com/cursor/plugins/commit/ff8f83da30af53de945acd0e1dc10a7b21a3187f",
+          "body": "The reviewThreads query requested reviewThreads(first: 100) with no\npageInfo and no cursor, and the reader issued it once. On a PR with more\nthan 100 review threads every thread past the first page was invisible,\nso an unresolved thread beyond page 1 never blocked the readiness\ndecision and the PR was reported ready with no unresolved threads.\n\nPaginate like the check-rollup query already does for contexts: add\n and pageInfo to the query, return one page from the reader, and\nloop in resolveReviewThreads until hasNextPage is false.\n\nSplitting the parser into parseReviewThreadPage and buildReviewThreads\nkeeps the Bugbot pass count global: it is derived from every thread in\nthe response, so accumulating raw pages first preserves the existing\ncount instead of computing it per page.\n\nFixes #471"
         },
         {
           "sha": "87c810326a9a1dc727651b7d9bbfc5a116d68582",
@@ -1118,7 +1181,8 @@
           "title": "refactor(pstack): cut unneeded sections from seven skills (#571)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/08bd59b37834550f5e8fa0bb5e8852204a7534cf"
+          "url": "https://github.com/cursor/plugins/commit/08bd59b37834550f5e8fa0bb5e8852204a7534cf",
+          "body": "Remove sections the agent already follows without the text: restated\nrules, generic search steps, evidence checklists, and return-format\nblocks. Each cut was checked against the skill's behavior before and\nafter removal, and cuts that changed behavior were kept out.\n\nTouches how, poteto-mode, why, and four principles (encode lessons\nin structure, laziness protocol, exhaust the design space, guard the\ncontext window). Bump pstack to 0.15.19."
         }
       ]
     },
@@ -1142,7 +1206,8 @@
           "title": "feat(pstack): show /ketchup decisions as before/after visuals (#570)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/ea32d9562a1c9f077d7cdd3be53d07383eb18866"
+          "url": "https://github.com/cursor/plugins/commit/ea32d9562a1c9f077d7cdd3be53d07383eb18866",
+          "body": "Give each /ketchup action item a side-by-side before and after:\nscreenshots or video when the change is visible, otherwise a table,\ndiff, or diagram. Make a visual from what the agent already has when\nnone exists, and say so plainly when it cannot, so it never invents\nan artifact. Prefer visuals to dense prose in general.\n\nBump pstack to 0.15.18."
         }
       ]
     },
@@ -1168,7 +1233,10 @@
           "title": "feat(pstack): add /ketchup skill (#539)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/978ca6e9c0e012047cd5058b8e829240336e704e"
+          "url": "https://github.com/cursor/plugins/commit/978ca6e9c0e012047cd5058b8e829240336e704e",
+          "skillsAdded": [
+            "/ketchup"
+          ]
         }
       ]
     },
@@ -1264,7 +1332,8 @@
           "title": "docs(pstack): refresh guide for /correct, checklist, prompting tips (#508)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/2cbf58508f40de470d7490b55c51d71241928fa2"
+          "url": "https://github.com/cursor/plugins/commit/2cbf58508f40de470d7490b55c51d71241928fa2",
+          "body": "* docs(pstack): teach prompting and supervision habits in guide pages 2-4\n\nPage 2 gains what to put in and leave out of a prompt, the restate-first\nhabit for noisy reports, and cloud subagents for parallel work. Page 3\nadds the Investigation playbook, /teach on the agent's own trade-offs,\nand /recall before new input. Page 4 adds prototyping instead of\ndebating, README-first design, and plans written after the design\nsettles.\n\n\n* docs(pstack): teach verification-first habits and /benchmark-checklist\n\nPage 1 urges new users to accept the verification skill and adds cost\ncontrols. Page 5 links the perf playbooks to /benchmark-checklist and\nadds the runtime and trace forensics playbooks. Page 6 adds artifacts as\nproof, a /benchmark-checklist section, verify-skill prompts, the control\nCLI traits, and daily maintenance. Page 8 links the checklist from\nExplain the Number and expands Build the Lever.\n\n\n* docs(pstack): add trust-first loops, Projects, and automations to page 7\n\nAdds the four checks a loop must pass before it runs alone, the Pause\nsafely playbook, a section on running many Cursor Projects with\ncloud subagents and poteto-mode, and loops that start themselves via\nthe dormant benny automation pack.\n\n\n* docs(pstack): teach /correct, skill eval habits, and /make-bot-ui on page 9\n\nAdds the fix-the-environment ranking and a /correct section, start-small\nadvice, the update-and-eval prompt for skill edits, and a short\n/make-bot-ui section. Page 8 links Encode Lessons in Structure to\n/correct.\n\n\n* docs(pstack): expand /poteto-help, recipes, and pitfalls\n\nThe guide index now explains what /poteto-help does and does not do,\nand the page summaries name the new content. Page 10 adds recipes for\nrestating a report, prototyping, planning, repro with proof,\n/benchmark-checklist, /correct, and /poteto-help, plus pitfalls for each\nhabit.\n\n\n* docs(pstack): describe Pause safely triggers as the playbook does\n\nThe playbook fires on any explicit pause, going offline, or a restart,\nnot one exact phrase.\n\n\n* chore(pstack): bump version to 0.15.13"
         }
       ]
     },
@@ -1312,7 +1381,8 @@
           "title": "fix(pstack): make /poteto-help typed-only (#506)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/00b52d954a99ff67802cad428ff19218659f76fd"
+          "url": "https://github.com/cursor/plugins/commit/00b52d954a99ff67802cad428ff19218659f76fd",
+          "body": "## Why\n`/poteto-help` loaded from its description, so that description sat in the skill list of every session. This PR makes the skill typed-only, like every other pstack skill except `/setup-pstack`. It reverses the description-loading choice in #502.\n\n## What changed\n- `pstack/skills/poteto-help/SKILL.md` sets `disable-model-invocation: true`. The description now tells the user to type `/poteto-help` with a question.\n- The README row and two lines in the skill body said that `/poteto-help` loads by itself. Now the README says that it runs only when typed, and the skill says that only `/setup-pstack` loads from the user's words.\n- Bump pstack to 0.15.11.\n\n## Scope\n- `/setup-pstack` still loads from its description.\n- The rest of the skill body does not change.\n\n## Tradeoffs\n- A user who asks how to use pstack without the command no longer gets this skill. The README and the guide index still tell new users to type `/poteto-help`.\n\n## Blast Radius\nThe skill list in every session loses one description. #502 measured it at 72 tokens. Typed use does not change.\n\n## Verification\n- A check script passes 11 of 11 on this branch. On main, it fails the 6 checks that this PR targets. It also runs `quick-validate.mjs`, `lint-skill-frontmatter.mjs`, and `scripts/validate-plugins.mjs`.\n- In the Cursor CLI, with the skill installed in a scratch project, the old skill loaded on 5 of 7 runs of pstack help questions. The new skill loaded on 0 of 7. A typed `/poteto-help` question still loaded the new skill, and the answer followed its rules."
         }
       ]
     },
@@ -1338,7 +1408,10 @@
           "title": "feat(pstack): add /poteto-help skill (#502)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/4e5b1cf2ccb0ea3716f08c8ee0a5856b5ab93536"
+          "url": "https://github.com/cursor/plugins/commit/4e5b1cf2ccb0ea3716f08c8ee0a5856b5ab93536",
+          "skillsAdded": [
+            "/poteto-help"
+          ]
         }
       ]
     },
@@ -1363,7 +1436,8 @@
           "title": "refactor(pstack): use bare performance mantras in perf-issue step 2 (#496)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/e43c7ee26e0038c6c1fa8380dd34ce86ff94cb2a"
+          "url": "https://github.com/cursor/plugins/commit/e43c7ee26e0038c6c1fa8380dd34ce86ff94cb2a",
+          "body": "* refactor(pstack): use bare performance mantras in perf-issue step 2\n\n\n* fix(pstack): borrow only the mantra order in hillclimb step 4"
         }
       ]
     },
@@ -1387,7 +1461,8 @@
           "title": "feat(pstack): make /architect designs resist agent mistakes (#495)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/a58628271271837ef5f386adca29c0812683a19a"
+          "url": "https://github.com/cursor/plugins/commit/a58628271271837ef5f386adca29c0812683a19a",
+          "body": "* feat(pstack): judge architect candidates as an agent contributor would change them\n\n\n* feat(pstack): add split ownership, two ways, importable internals, and hand-synced list red flags\n\n\n* chore(pstack): bump to 0.15.8"
         }
       ]
     },
@@ -1413,7 +1488,11 @@
           "title": "feat(pstack): add /correct skill (#494)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/9511e60321f7e533a187d62854a3d53a53752874"
+          "url": "https://github.com/cursor/plugins/commit/9511e60321f7e533a187d62854a3d53a53752874",
+          "body": "* feat(pstack): add /correct skill (0.15.7)\n\n/correct turns mistakes the operator keeps correcting into repo changes\nthat make each one impossible. It mines history for mistake classes,\nfixes each at the highest level that works, and keeps a table that pairs\neach rule with what enforces it.\n\n\n* docs(pstack): use the operator's short form for the /correct description",
+          "skillsAdded": [
+            "/correct"
+          ]
         }
       ]
     },
@@ -1441,7 +1520,11 @@
           "title": "feat(pstack): port explain-the-number, fresh subagents, hourly autopilot tick, PR headings, schema-first cast (0.15.6)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/23e4138daa01c42d4969f7a5465f82704e64f798"
+          "url": "https://github.com/cursor/plugins/commit/23e4138daa01c42d4969f7a5465f82704e64f798",
+          "body": "- Add the principle-explain-the-number and benchmark-checklist skills, and wire them into poteto-mode, perf-issue, hillclimb, the README, and the guide.\n- Spawn fresh subagents by default, explain AskQuestion alternatives in plain words, and respawn swarm workers.\n- Move the autopilot tick to /loop 1h, drop /goal, and push after every verifiable unit.\n- Use the ## PR body headings and the built-in PR tool rule in opening-a-pr.\n- Use a schema-first Zod example in place of the hand-validated cast.\n- Bump pstack to 0.15.6.",
+          "skillsAdded": [
+            "/benchmark-checklist"
+          ]
         }
       ]
     },
@@ -1466,7 +1549,8 @@
           "title": "fix(pstack): resolve rule conflicts and read the model rule the same way (#422)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/12d587dfb20741cafc376c42c696c5f6e2a64487"
+          "url": "https://github.com/cursor/plugins/commit/12d587dfb20741cafc376c42c696c5f6e2a64487",
+          "body": "Let an Autopilot-full owner rebase and push with a lease inside its babysit, keep the decision-log audit append-only, and let autopilot owners babysit their own PRs. Every routed skill reads its line in `pstack-models.mdc` the same way, plan live lanes run on the `swarm workers` model, and setup-pstack drops retired role lines. Bump pstack to 0.15.5."
         }
       ]
     },
@@ -1490,7 +1574,8 @@
           "title": "docs(pstack): cut 19 more instructions Opus 5.5 does not need (#419)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/b0b9c7a0baf8b6aa1d00bf77d4101e577d4ba411"
+          "url": "https://github.com/cursor/plugins/commit/b0b9c7a0baf8b6aa1d00bf77d4101e577d4ba411",
+          "body": "Cut 19 more instructions that Opus 5.5 follows without the text, in interrogate, reflect, tdd, four principles, figure-it-out, and the feature, bug-fix, and refactoring playbooks. Bump pstack to 0.15.4."
         },
         {
           "sha": "b42effe0aa50f59c693d7e2924714e015e00bf7c",
@@ -1498,7 +1583,8 @@
           "title": "fix(pstack): scrub old model names from public upgrade help (#416)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/b42effe0aa50f59c693d7e2924714e015e00bf7c"
+          "url": "https://github.com/cursor/plugins/commit/b42effe0aa50f59c693d7e2924714e015e00bf7c",
+          "body": "Replace the pre-0.15.3 model list in the pstack upgrade help with \"the old default models\"."
         }
       ]
     },
@@ -1523,7 +1609,8 @@
           "title": "feat(pstack): port skill updates and default to Opus 5.5 and Grok 4.7 (#414)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/70b2dc8b4b85c8d5648624ca40d692c421fff32f"
+          "url": "https://github.com/cursor/plugins/commit/70b2dc8b4b85c8d5648624ca40d692c421fff32f",
+          "body": "Ports internal skill updates: Opus 5.5 / Grok 4.7 defaults, autopilot verification rounds, upgrade help for old model pins, and merge-prep CI wait."
         },
         {
           "sha": "5bf2b1544db739998121a306340631963c2ff3de",
@@ -1531,7 +1618,8 @@
           "title": "feat(pstack): setup-pstack budget ask (max/xhigh/high/medium) (#366)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/5bf2b1544db739998121a306340631963c2ff3de"
+          "url": "https://github.com/cursor/plugins/commit/5bf2b1544db739998121a306340631963c2ff3de",
+          "body": "* feat(pstack): setup-pstack budget ask (max/xhigh/high/medium)\n\nStep 3 of /setup-pstack asks for a budget first (unlimited, large,\nmedium, small), rewrites the effort token of every real slug in the\nworking table to the budget's target, clamps to the detected set within\nthe same family, and then shows the roles for confirmation. Step 2 reads\nthe recorded budget line and step 5 writes it. No version bump.\n\n\n* docs(pstack): mention the setup-pstack budget in README and setup guide\n\n\n* refactor(pstack): tighten setup-pstack step 3 to three short parts\n\nDrop the four-by-four example table, the repeated family and fast\nexplanations, and the re-run essay. Keep the four budget labels, one\nremap rule with a one-line example, the confirm paragraph, and the\nbudget line in the written rule.\n\n\n* fix(pstack): setup-pstack step 3 rebuilds before the budget, keeps aliases, records the chosen budget\n\nBugbot on #366. The working table is built from the defaults first, on\nevery run, so unlimited on a re-run restores the default efforts. The\ncarry-over set names alias roles. Step 5 says the budget line holds the\nchosen label and target effort."
         },
         {
           "sha": "889ec4b68fa5aab0e867dad71ec3fdf386ae48f3",
@@ -1539,7 +1627,8 @@
           "title": "fix(pstack): bug-fix/perf/hillclimb defaults to grok 4.6 (#365)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/889ec4b68fa5aab0e867dad71ec3fdf386ae48f3"
+          "url": "https://github.com/cursor/plugins/commit/889ec4b68fa5aab0e867dad71ec3fdf386ae48f3",
+          "body": "* fix(pstack): bug-fix/perf/hillclimb defaults to grok 4.6\n\nPoint the three code-delegate roles at grok-4.6-fast-xhigh, the slug feature and refactoring already use. The setup-pstack rule template and the playbook default annotations now agree. Judgment, prose, hardest tasks, explainers, synthesizers, and panels stay on Fable 5.1.\n\n\n* chore(pstack): bump to 0.15.3\n\n\n* docs(pstack): README blurb names the code roles on grok\n\nThe get-started paragraph said precisely-specified code goes to fable 5.1 and only fast mechanical code goes to grok. Bug fix, perf, and hillclimb now default to grok with feature and refactoring, so the blurb lists the five code roles on grok and keeps the hardest changes, prose, and judgment on fable.\n\n\n* Revert \"chore(pstack): bump to 0.15.3\"\n\nThis reverts commit aeef9b7e22f55003e3e766d2eec3b6d99f88b6f5."
         }
       ]
     },
@@ -1563,7 +1652,8 @@
           "title": "fix(pstack): operator-neutral pronouns + in-chat status tick (#362)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/f5bdd6826fd0a0d9cbc4347134c3a74a200b9d9d"
+          "url": "https://github.com/cursor/plugins/commit/f5bdd6826fd0a0d9cbc4347134c3a74a200b9d9d",
+          "body": "* fix(pstack): operator-neutral pronouns + in-chat status tick\n\nThe autopilot playbooks and the multi-phase plan refer to the human\noperator as she, her, and herself. Replace each with the operator, or\nwith they where the paragraph has no owner to confuse it with.\n\nThe audit tick prompt in the plan skeleton now reads post a status\nmessage to the operator in chat instead of send the operator a status\nmessage, so a root posts status in the chat it runs in rather than to a\nnamed person or channel.\n\n\n* chore(pstack): bump to 0.15.2"
         }
       ]
     },
@@ -1587,7 +1677,8 @@
           "title": "pstack: every claim carries its evidence or its label (#341)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/f8abeddd1862dc73704e3d719dd73df0d51b8c71"
+          "url": "https://github.com/cursor/plugins/commit/f8abeddd1862dc73704e3d719dd73df0d51b8c71",
+          "body": "* pstack: every claim carries its evidence or its label\n\nAdd one bullet to the end of the Writing the reply list in the mode\nskill. Agents state predictions and unseen causes as fact. The bullet\nrequires each claim to carry its evidence or its label (measured,\ninferred, or guess) in the same sentence, and forbids handing the human\na check the agent could run.\n\n* chore(pstack): bump to 0.15.1"
         }
       ]
     },
@@ -1613,7 +1704,8 @@
           "title": "chore(pstack): bump to 0.15.0 and sync README/docs counts (#333)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/71ed0d1076fec562c1b74ee353121a8d00f75382"
+          "url": "https://github.com/cursor/plugins/commit/71ed0d1076fec562c1b74ee353121a8d00f75382",
+          "body": "* chore(pstack): bump plugin version to 0.15.0\n\n\n* docs(pstack): sync playbook count and table to twenty-three\n\nThe tree ships 23 playbooks, and the README table omitted opening-a-pr.\nAdd the row and change the two README counts and the guide's front-door\ncount from twenty-two to twenty-three.\n\n\n* docs(pstack): fix principle count in guide index and 08 heading\n\nThe guide index and the 08 heading still said 21 while the tree and the\n08 body list 23 principles."
         },
         {
           "sha": "d7cde2b84eadbcd6fd890302c876f4436ccb6d82",
@@ -1621,7 +1713,8 @@
           "title": "pstack: replace semicolons, em dashes, and connector colons in skill prose with periods or commas (#331)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/d7cde2b84eadbcd6fd890302c876f4436ccb6d82"
+          "url": "https://github.com/cursor/plugins/commit/d7cde2b84eadbcd6fd890302c876f4436ccb6d82",
+          "body": "Punctuation and single-word swaps only. No sentence added or deleted, no\nrestructuring, no new text.\n\n- 65 markdown files under pstack/skills. 220 changed lines, every changed\n  line pairs with one base line.\n- 272 rewrites. 239 semicolons (224 became a period plus a capital, 15 became\n  a comma). 29 connector colons (28 became a period, 1 became a comma).\n  1 em dash before a list became a colon. 3 word swaps (`public surface` and\n  `smaller surface area` to `API`, `echo the scaffolding` to `echo the\n  structure`).\n- Label colons, colons before a list or an example, template strings such as\n  `file:line`, and the literal `TL;DR` stay.\n- Heading, numbered-step, fenced-block, and line counts are unchanged in\n  every file. No frontmatter, code span, or fenced block changes.\n- o200k tokens of the pstack/skills markdown tree 87,747 before, 87,766\n  after (+19), because a period plus a capital tokenizes one token longer\n  than a semicolon in a few places."
         },
         {
           "sha": "e8d856f0273b42ebafe0ec3546bd645709e7c1b0",
@@ -1629,7 +1722,8 @@
           "title": "pstack: density and mannered-prose pass across the skills, two new principle leaves (#329)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/e8d856f0273b42ebafe0ec3546bd645709e7c1b0"
+          "url": "https://github.com/cursor/plugins/commit/e8d856f0273b42ebafe0ec3546bd645709e7c1b0",
+          "body": "* docs(pstack): port the September skill audit cuts from the internal tree\n\nPort of the 2026-09-01 to 2026-09-07 audit program on the internal skill\ntree. Deletion-only density cuts and the mannered prose pass applied\nwherever the OSS sentence is the same sentence. Two new principle leaves,\nAttack the Premise and Test Behavior Not Implementation, with their index\nlines. Critique mode removed from how and its callers. PR-body briefing\nrules in opening-a-pr and technical-writing. Model pins stay on the\nsetup-pstack role mechanism. No internal path, slug, or name added.\n\n* docs(pstack): restore the autopilot chooser rule that multi-phase-plan cites\n\nmulti-phase-plan step 4 picks between autopilot-full and autopilot-stack\n\"per the rule at the end of playbooks/autopilot-stack.md\". The density\npass removed that paragraph and left the pointer dangling. Restore the\nparagraph verbatim. The chooser is a rule, not a restatement, and no\nother file states it.\n\nAddresses the Bugbot finding on PR #329."
         }
       ]
     },
@@ -1653,7 +1747,8 @@
           "title": "fix(pstack): shrink logo under 512KiB (#309)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/7314f723a487ec406b6369fe5865ba034cfed166"
+          "url": "https://github.com/cursor/plugins/commit/7314f723a487ec406b6369fe5865ba034cfed166",
+          "body": "* fix(pstack): shrink logo under 512KiB\n\n* chore(pstack): bump to 0.14.8\n\n* fix(pstack): use 512x512 logo under 512KiB"
         }
       ]
     },
@@ -1677,7 +1772,8 @@
           "title": "feat(pstack): add plugin logo (#303)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/efa2a531985e0a8084d36ff3cf87233be8a9f34b"
+          "url": "https://github.com/cursor/plugins/commit/efa2a531985e0a8084d36ff3cf87233be8a9f34b",
+          "body": "* feat(pstack): reference plugin logo and bump to 0.14.7\n\nAdd \"logo\": \"assets/logo.png\" to the pstack manifest, matching the\nrelative-path style used by google-calendar and thermos, and bump the\npatch version 0.14.6 -> 0.14.7.\n\nThe pstack/assets/logo.png file itself is added in a follow-up commit;\nthe image attachment did not reach the agent VM in this run.\n\n\n* feat(pstack): add plugin logo.png"
         }
       ]
     },
@@ -1704,7 +1800,8 @@
           "title": "docs(pstack): port forge-neutral playbooks and Fable 5.1 defaults",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/23a56e2dac2efd54788056db8eced26e371d7b5e"
+          "url": "https://github.com/cursor/plugins/commit/23a56e2dac2efd54788056db8eced26e371d7b5e",
+          "body": "* docs(pstack): make PR playbooks forge-neutral\n\n\n* docs(pstack): prefer schemas at TypeScript boundaries\n\n\n* chore(pstack): route solo defaults to Fable 5.1\n\n\n* fix(pstack): split forge watch stop conditions\n\n\n* fix(pstack): wait for GitHub merge completion"
         },
         {
           "sha": "73f8be4873ea4ba2b7378243a036d3360c69e04d",
@@ -1844,7 +1941,8 @@
           "title": "docs(pstack): bring guide current with new skills and playbooks (#188)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/424829e3e0f7e5a8b9181412ca04e84e026a0c02"
+          "url": "https://github.com/cursor/plugins/commit/424829e3e0f7e5a8b9181412ca04e84e026a0c02",
+          "body": "* docs(pstack): complete the poteto-mode route map\n\nThe guide's route paragraph predates the autopilot playbooks, so a\nreader browsing routes never learns a PR queue can run on autopilot.\nAdd that route, and give worktree cleanup a prompt in the section\nthat tells readers to fan out worktrees in the first place.\n\n\n* docs(pstack): teach /no-comments and Comment Sicko in the cleanup chapter\n\nThe cleanup habit covered /deslop and /unslop but not the comment\npass, so readers never met Comment Sicko or the constraint-encoding\noffer. Add the before-review step and state the deslop / unslop /\nno-comments division of labor.\n\n\n* docs(pstack): cover Babysit and Shipping after the PR opens\n\nThe chapter ended at opening the PR and a note claiming pstack\nbundles no PR monitoring. That note is stale: Babysit ships with the\nwatch-pr watcher and Shipping lands verified stacks through Graphite\nmerge-when-ready. Replace it with the two playbooks, their prompts,\nand the merge-ready versus land distinction.\n\n\n* docs(pstack): teach the autopilots and orchestrate in the overnight chapter\n\nThe chapter covered one task per night and nothing bigger, so the\nqueue and program playbooks had no home in the guide. Add\nautopilot-full, autopilot-stack, and orchestrate with prompts and\nthe rule for choosing between them.\n\n\n* docs(pstack): introduce /technical-writing and /bro in the later chapters\n\nBoth skills shipped without a guide mention. /technical-writing sits\nwith skill authoring, where readers already write prose that agents\nand humans consume. /bro joins the recipes as the one-word prompt for\na jargon-free restatement.\n\n\n* docs(pstack): technical-writing pass over the new guide prose\n\nFixes traced to the skill's rules. Split sentences carrying two or\nthree thoughts (STE). Moved 'only' next to what it changes and gave\nthe merge-ready heading a real subject instead of 'it' (Global\nEnglish). One name per thing: uncommitted work, Autopilot-full,\nverdict instead of say-so. Replaced unglossed jargon with plain\nwords: 'drains completions' and 'merge frontier' now say what the\ncoordinator does, 'the real surface' is now 'proves the behavior\nlive'."
         }
       ]
     },
@@ -1872,7 +1970,11 @@
           "title": "pstack: add bro, babysit/shipping/orchestrate/worktree-cleanup, and catch-up ports (0.14.0) (#187)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/99559f2f52047978602ef365589275831e76af07"
+          "url": "https://github.com/cursor/plugins/commit/99559f2f52047978602ef365589275831e76af07",
+          "body": "* pstack: add /bro, restate the last message in plain language\n\n* poteto-mode: add babysit, shipping, orchestrate, and worktree-cleanup playbooks\n\nShips the watch-pr status watcher, the orch coordinator CLI, and\nworktree-audit.sh under scripts/, plus a Bugbot triage rubric under\nreferences/. Wires the new playbooks into the mode's triggers and\ncatalog, and repoints autopilot babysit references at the bundled\nplaybooks.\n\n* pstack: catch-up edits to unslop, automate-me, type-system-discipline, poteto-agent\n\nunslop gains the cross-project swap test, more banned metaphor nouns,\nand plainer rule titles. automate-me learns nested personal-category\nmode skills. principle-type-system-discipline states the define-errors-\nout-of-existence rule. poteto-agent defaults to background execution.\n\n* pstack 0.14.0: README and guide updates for the new skill and playbooks\n\n* fix(pstack): queued babysit stops on WAITING/merge-queue, not READY\n\nQueued watch-pr never emits READY; a green frontier is non-terminal\nWAITING with reason merge-queue. The playbook wrongly told agents to\nwait for READY, which hangs drive with the default timeout.\n\n* Port Comment Sicko foreign-gotcha tip and no-comments step 5\n\nCatch up to the merged tip: our-code surprises die with MUST KILL\nreshape, foreign/unowned keeps survive, step 5 simplified. Sanitize\nhow/why and principle paths for the public plugin.\n\n* Fix capitalization after principle path sanitize",
+          "skillsAdded": [
+            "/bro"
+          ]
         }
       ]
     },
@@ -1901,7 +2003,12 @@
           "title": "pstack: add autopilot playbooks, /no-comments, Comment Sicko, and /technical-writing (0.13.0) (#185)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/b047069f4f3a73e87dd1f11f7913386d25876b91"
+          "url": "https://github.com/cursor/plugins/commit/b047069f4f3a73e87dd1f11f7913386d25876b91",
+          "body": "* pstack: add autopilot and writing workflows\n\n\n* pstack: tighten autopilot handoff rules\n\n\n* pstack: restore tip-faithful Sicko/no-comments and full autopilot ports\n\nPrior commit reconstructed these from secondary metadata. Restore from\nthe real tip/main sources with only public-path edits.\n\n* pstack: fix Comment Sicko spawn path and add /no-comments to Opening a PR\n\nSpawn Comment Sicko by subagent_type alone; the hardcoded\n.cursor/agents/ path does not exist on plugin installs. Add the\n/no-comments pass to the Opening a PR playbook so the Before review\ntrigger holds outside the autopilot playbooks.",
+          "skillsAdded": [
+            "/no-comments",
+            "/technical-writing"
+          ]
         }
       ]
     },
@@ -1951,7 +2058,10 @@
           "title": "Add swarm skill to pstack",
           "author": "cursoragent",
           "authorUrl": "https://github.com/cursoragent",
-          "url": "https://github.com/cursor/plugins/commit/b79f8ca89e36b8d4f2d51e51a77a83ef7d5b5c3a"
+          "url": "https://github.com/cursor/plugins/commit/b79f8ca89e36b8d4f2d51e51a77a83ef7d5b5c3a",
+          "skillsAdded": [
+            "/swarm"
+          ]
         }
       ]
     },
@@ -1985,7 +2095,8 @@
           "title": "Add feature map reference to create-verification-skill (#178)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/4483dcd246c3212ff38890bd53977c16d7b54fb7"
+          "url": "https://github.com/cursor/plugins/commit/4483dcd246c3212ff38890bd53977c16d7b54fb7",
+          "body": "<!-- CURSOR_AGENT_PR_BODY_BEGIN -->\n## Summary\n- add a maintained Notes feature-map index with baseline, driving, proof, and entry-contract guidance\n- add complete browser and CLI recipes for note creation and search\n- point `create-verification-skill` at the reference and bump pstack to 0.11.14\n\n## Testing\n- `npm install --no-save ajv ajv-formats && node scripts/validate-plugins.mjs`\n- `git diff --check origin/main...HEAD`\n- verified both feature files have the four required H2s in order and start their driving sections with `Preconditions:`\n- verified the reference contains no internal names or em dashes\n<!-- CURSOR_AGENT_PR_BODY_END -->\n\n<div><a href=\"https://cursor.com/agents/bc-16f55275-7fb3-4f64-a1d9-b115f1ad4b5a\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cursor.com/assets/images/open-in-web-dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://cursor.com/assets/images/open-in-web-light.png\"><img alt=\"Open in Web\" width=\"114\" height=\"28\" src=\"https://cursor.com/assets/images/open-in-web-dark.png\"></picture></a>&nbsp;<a href=\"https://cursor.com/background-agent?bcId=bc-16f55275-7fb3-4f64-a1d9-b115f1ad4b5a\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://cursor.com/assets/images/open-in-cursor-light.png\"><img alt=\"Open in Cursor\" width=\"131\" height=\"28\" src=\"https://cursor.com/assets/images/open-in-cursor-dark.png\"></picture></a>&nbsp;</div>"
         }
       ]
     },
@@ -2033,7 +2144,8 @@
           "title": "feat(pstack): teach constructive type modeling (#174)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/91be0f994b5de7a75f4d6f2b3b00958126d9195e"
+          "url": "https://github.com/cursor/plugins/commit/91be0f994b5de7a75f4d6f2b3b00958126d9195e",
+          "body": "* feat(pstack): add constructive type modeling guidance\n\n\n* docs(pstack): keep range duration unbranded"
         }
       ]
     },
@@ -2057,7 +2169,8 @@
           "title": "Clarify ownership of autonomous run discoveries (#170)",
           "author": "poteto",
           "authorUrl": "https://github.com/poteto",
-          "url": "https://github.com/cursor/plugins/commit/ba7b5907843e1e21ec692418c180e1f912cbf7d3"
+          "url": "https://github.com/cursor/plugins/commit/ba7b5907843e1e21ec692418c180e1f912cbf7d3",
+          "body": "* Clarify ownership of autonomous run discoveries\n\n\n* Reorder autonomous run discovery handling"
         }
       ]
     },

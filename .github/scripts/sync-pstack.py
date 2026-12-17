@@ -343,6 +343,8 @@ def build_release_record(ver, rel_commits, curated_notes):
                 "author": c.get("author", ""),
                 "authorUrl": c.get("authorUrl", ""),
                 "url": c.get("url", ""),
+                **({"body": c["body"]} if c.get("body") else {}),
+                **({"skillsAdded": c["skillsAdded"]} if c.get("skillsAdded") else {}),
             }
             for c in rel_commits
         ],

@@ -82,11 +82,13 @@ def safe_json_for_script(obj):
 
 def update_index_releases(changelog):
     releases = changelog.get("releases", [])
-    latest_version = changelog.get("latestVersion") or (releases[0]["version"] if releases else "")
+    numbered_releases = [r for r in releases if r.get("version") and r.get("version") != "next"]
+    latest_version = changelog.get("latestVersion") or (numbered_releases[0]["version"] if numbered_releases else "")
+    latest_rel = next((r for r in numbered_releases if r.get("version") == latest_version), numbered_releases[0] if numbered_releases else None)
     meta = {
         "latestVersion": latest_version,
         "lastUpdatedAt": changelog.get("lastUpdatedAt", ""),
-        "totalReleases": len(releases),
+        "totalReleases": len(numbered_releases),
     }
     # Keep top 25 releases inline in index.html with only the fields the UI uses
     compact_releases = [
@@ -140,7 +142,7 @@ def update_index_releases(changelog):
             updated,
             count=1,
         )
-        latest_date = format_pretty_date(releases[0].get("date", "")) if releases else ""
+        latest_date = format_pretty_date(latest_rel.get("date", "")) if latest_rel else ""
         status_text = f"Latest upstream release: v{escape(latest_version)}" + (f" · {escape(latest_date)}" if latest_date else "")
         updated = re.sub(
             r'(<span id="hero-status">)[^<]*(</span>)',
@@ -636,8 +638,18 @@ document.addEventListener("click", async e => {{
   const btn = e.target.closest("[data-copy]");
   if(!btn) return;
   const txt = btn.getAttribute("data-copy");
-  try{{ await navigator.clipboard.writeText(txt); }}catch{{}}
-  showToast("Copied " + txt);
+  let copied = false;
+  if(navigator.clipboard && navigator.clipboard.writeText){{
+    try{{ await navigator.clipboard.writeText(txt); copied = true; }}catch{{}}
+  }}
+  if(!copied){{
+    const ta = document.createElement("textarea");
+    ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try{{ copied = document.execCommand("copy") === true; }}catch{{ copied = false; }}
+    ta.remove();
+  }}
+  showToast(copied ? "Copied " + txt : "Copy blocked — select manually");
 }});
 
 function applyFilter(){{
@@ -663,41 +675,71 @@ $$("#ch-pills .pill").forEach(b => {{
 }});
 $("#ch-q").addEventListener("input", applyFilter);
 
-// Populate compare selector
+// Populate compare selector using only numbered releases (exclude unreleased "next")
+const NUMBERED_RELEASES = RELEASES.filter(r => r.version && r.version !== "next");
 const sel = $("#compare-from");
 const ph = document.createElement("option");
 ph.value = ""; ph.textContent = "Pick your version…";
 sel.appendChild(ph);
-RELEASES.slice(1).forEach(r => {{
+NUMBERED_RELEASES.slice(1).forEach(r => {{
   const o = document.createElement("option");
   o.value = r.version;
   o.textContent = "v" + r.version + " (" + (r.date || "").slice(0, 10) + ")";
   sel.appendChild(o);
 }});
 
+function revealVersion(ver){{
+  const target = document.getElementById("v" + ver);
+  if(target && target.hidden){{
+    activeCat = "all";
+    $("#ch-q").value = "";
+    $$("#ch-pills .pill").forEach(x => x.classList.toggle("on", x.dataset.cat === "all"));
+    applyFilter();
+  }}
+}}
+
 function renderCompare(ver){{
   const out = $("#compare-output");
   const clearBtn = $("#compare-clear");
   if(!ver){{ out.hidden = true; clearBtn.hidden = true; return; }}
-  const idx = RELEASES.findIndex(r => r.version === ver);
+  const idx = NUMBERED_RELEASES.findIndex(r => r.version === ver);
   if(idx <= 0){{ out.hidden = true; clearBtn.hidden = true; return; }}
   clearBtn.hidden = false;
-  const slice = RELEASES.slice(0, idx);
+  const slice = NUMBERED_RELEASES.slice(0, idx);
   const skills = [];
   slice.forEach(r => (r.newSkills || []).forEach(s => {{ if(!skills.includes(s)) skills.push(s); }}));
   const box = document.createElement("div");
   box.className = "compare-box";
   const st = document.createElement("div");
   st.className = "compare-stats";
-  st.innerHTML = "<strong>" + slice.length + " versions</strong> since <code>v" + ver + "</code>" +
-    (skills.length ? " · <strong>" + skills.length + " new skills</strong> (" + skills.map(s => "<code>" + s + "</code>").join(", ") + ")" : "");
+  const vStrong = document.createElement("strong");
+  vStrong.textContent = slice.length + (slice.length === 1 ? " version" : " versions");
+  const vCode = document.createElement("code");
+  vCode.textContent = "v" + ver;
+  st.append(vStrong, document.createTextNode(" since "), vCode);
+  if(skills.length){{
+    st.append(document.createTextNode(" · "));
+    const sStrong = document.createElement("strong");
+    sStrong.textContent = skills.length + (skills.length === 1 ? " new skill" : " new skills");
+    st.append(sStrong, document.createTextNode(" ("));
+    skills.forEach((s, i) => {{
+      if(i > 0) st.append(document.createTextNode(", "));
+      const sc = document.createElement("code");
+      sc.textContent = s;
+      st.append(sc);
+    }});
+    st.append(document.createTextNode(")"));
+  }}
   box.appendChild(st);
   const ul = document.createElement("ul");
   ul.className = "compare-list";
   slice.forEach(r => {{
     const li = document.createElement("li");
     const cv = document.createElement("span"); cv.className = "cv"; cv.textContent = "v" + r.version;
-    const a = document.createElement("a"); a.href = "#v" + r.version; a.textContent = r.headline;
+    const a = document.createElement("a");
+    a.href = "#v" + r.version;
+    a.textContent = r.headline;
+    a.addEventListener("click", () => revealVersion(r.version));
     li.append(cv, a);
     ul.appendChild(li);
   }});

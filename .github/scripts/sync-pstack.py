@@ -488,7 +488,47 @@ def main():
         print("No entries available.")
         sys.exit(0)
 
-    releases = build_releases(combined, curated_notes)
+    new_releases = build_releases(combined, curated_notes)
+    # Preserve previously archived releases whose commits aged out of the rolling MAX_ENTRIES window
+    # (and avoid shrinking commit lists on older versions when commits fall off the tail).
+    old_by_ver = {
+        r["version"]: r
+        for r in old.get("releases", [])
+        if r.get("version") and r.get("version") != "next"
+    }
+    merged_releases = {}
+    for r in new_releases:
+        ver = r["version"]
+        prev = old_by_ver.get(ver)
+        if prev and len(prev.get("commits", [])) > len(r.get("commits", [])):
+            # Keep the fuller commit list from the archived release while refreshing curated notes
+            preserved = dict(prev)
+            curated = curated_notes.get(ver, {})
+            for field in ("headline", "summary", "tags", "newSkills", "tryPrompt", "bullets"):
+                if field in curated:
+                    preserved[field] = curated[field]
+            merged_releases[ver] = preserved
+        else:
+            merged_releases[ver] = r
+
+    for ver, prev in old_by_ver.items():
+        if ver not in merged_releases:
+            preserved = dict(prev)
+            curated = curated_notes.get(ver, {})
+            for field in ("headline", "summary", "tags", "newSkills", "tryPrompt", "bullets"):
+                if field in curated:
+                    preserved[field] = curated[field]
+            merged_releases[ver] = preserved
+
+    releases = sorted(
+        merged_releases.values(),
+        key=lambda r: (
+            1 if r["version"] == "next" else 0,
+            parse_version_tuple(r["version"]) if r["version"] != "next" else (9999, 9999, 9999),
+            r.get("date", ""),
+        ),
+        reverse=True,
+    )
     latest_version = next((r["version"] for r in releases if r["version"] != "next"), "")
     latest = combined[0]
 

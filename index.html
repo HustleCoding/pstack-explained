@@ -461,7 +461,7 @@ section:last-of-type{border-bottom:0}
 .dialog{
   background:var(--surface); color:var(--ink); border:1px solid var(--line);
   border-radius:12px; max-width:560px; width:100%; padding:24px;
-  position:relative; max-height:640px; overflow:auto;
+  position:relative; max-height:calc(100% - 40px); overflow:auto;
   box-shadow:0 16px 40px rgba(0,0,0,.16);
 }
 .dialog-cat{
@@ -564,8 +564,9 @@ footer p{margin:0 0 8px}
   .more-row{flex-direction:column; align-items:stretch}
   .more-row .btn-link{justify-content:center}
 
-  .overlay{padding:12px; align-items:flex-end}
-  .dialog{padding:20px 18px; border-radius:14px; max-height:560px}
+  .overlay{padding:12px; align-items:center}
+  .dialog{padding:20px 18px; border-radius:14px; max-height:calc(100% - 24px)}
+  .search-hits{max-height:260px}
 }
 </style>
 </head>
@@ -1354,14 +1355,20 @@ function showToast(msg){
 }
 
 async function copyText(text, btn){
-  try{
-    await navigator.clipboard.writeText(text);
-  }catch{
+  let copied = false;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    try{ await navigator.clipboard.writeText(text); copied = true; }catch{}
+  }
+  if(!copied){
     const ta = document.createElement("textarea");
     ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
     document.body.appendChild(ta); ta.select();
-    try{ document.execCommand("copy"); }catch{}
+    try{ copied = document.execCommand("copy") === true; }catch{ copied = false; }
     ta.remove();
+  }
+  if(!copied){
+    showToast("Copy blocked — select manually");
+    return;
   }
   showToast("Copied to clipboard");
   if(btn){
@@ -1376,27 +1383,32 @@ async function copyText(text, btn){
 }
 
 /* ---------- Releases & Version Comparator ---------- */
+function getNumberedReleases(){
+  return RELEASES.filter(r => r.version && r.version !== "next");
+}
+
 function renderReleasesSection(){
-  const latest = RELEASES_META.latestVersion || (RELEASES[0] && RELEASES[0].version) || "";
-  const latestRel = RELEASES.find(r => r.version === latest) || RELEASES[0];
+  const numbered = getNumberedReleases();
+  const latest = RELEASES_META.latestVersion || (numbered[0] && numbered[0].version) || "";
+  const latestRel = numbered.find(r => r.version === latest) || numbered[0];
   if(latest){
     $("#latest-pill").textContent = "v" + latest;
     $("#compare-to").textContent = "v" + latest;
     $("#hero-status").textContent = "Latest upstream release: v" + latest + (latestRel ? " · " + fmtDate(latestRel.date) : "");
   }
-  const total = RELEASES_META.totalReleases || RELEASES.length;
+  const total = RELEASES_META.totalReleases || numbered.length;
   $("#all-releases-link").textContent = `All ${total} releases →`;
   if(RELEASES_META.lastUpdatedAt){
     $("#sync-note").textContent = `Synced ${fmtDate(RELEASES_META.lastUpdatedAt)} from cursor/plugins/pstack.`;
   }
 
-  // Populate compare dropdown
+  // Populate compare dropdown using only numbered releases (excluding unreleased "next")
   const sel = $("#compare-from");
   sel.innerHTML = "";
   const ph = el("option", "", "Pick your version…");
   ph.value = "";
   sel.appendChild(ph);
-  RELEASES.slice(1, 30).forEach(r => {
+  numbered.slice(1, 30).forEach(r => {
     const opt = el("option", "", `v${r.version} (${fmtDate(r.date)})`);
     opt.value = r.version;
     sel.appendChild(opt);
@@ -1430,14 +1442,15 @@ function renderCompare(){
     clearBtn.hidden = true;
     return;
   }
-  const idx = RELEASES.findIndex(r => r.version === state.compareFrom);
+  const numbered = getNumberedReleases();
+  const idx = numbered.findIndex(r => r.version === state.compareFrom);
   if(idx <= 0){
     out.hidden = true;
     clearBtn.hidden = true;
     return;
   }
   clearBtn.hidden = false;
-  const slice = RELEASES.slice(0, idx);
+  const slice = numbered.slice(0, idx);
   const newSkills = [];
   slice.forEach(r => (r.newSkills || []).forEach(s => { if(!newSkills.includes(s)) newSkills.push(s); }));
 
@@ -1445,8 +1458,17 @@ function renderCompare(){
   out.innerHTML = "";
   const box = el("div", "compare-box");
   const stats = el("div", "compare-stats");
-  stats.innerHTML = `<strong>${slice.length} ${slice.length === 1 ? "version" : "versions"}</strong> since <code>v${state.compareFrom}</code>` +
-    (newSkills.length ? ` · <strong>${newSkills.length} new ${newSkills.length === 1 ? "skill" : "skills"}</strong>` : "");
+  stats.append(
+    el("strong", "", `${slice.length} ${slice.length === 1 ? "version" : "versions"}`),
+    document.createTextNode(" since "),
+    el("code", "", "v" + state.compareFrom)
+  );
+  if(newSkills.length){
+    stats.append(
+      document.createTextNode(" · "),
+      el("strong", "", `${newSkills.length} new ${newSkills.length === 1 ? "skill" : "skills"}`)
+    );
+  }
   box.appendChild(stats);
 
   if(newSkills.length){
@@ -1547,12 +1569,21 @@ function renderReleasesList(){
 }
 
 /* ---------- Task Router ---------- */
+function escapeRegExp(s){ return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+
+function matchesKeyword(text, kw){
+  if(/^[a-z0-9]+$/i.test(kw)){
+    return new RegExp("\\b" + escapeRegExp(kw) + "\\b", "i").test(text);
+  }
+  return text.includes(kw);
+}
+
 function scorePlaybooks(text){
   const t = text.toLowerCase();
   if(!t.trim()) return [];
   const out = [];
   for(const id in KEYWORDS){
-    const hits = KEYWORDS[id].filter(k => t.includes(k));
+    const hits = KEYWORDS[id].filter(k => matchesKeyword(t, k));
     if(hits.length) out.push({ id, hits, score: hits.length });
   }
   out.sort((a, b) => b.score - a.score);
@@ -1823,6 +1854,15 @@ function addPromptField(parent, label, text){
   parent.appendChild(f);
 }
 
+function slug(n){
+  return String(n || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
+function setHash(h){
+  if(location.hash === h) return;
+  history.replaceState(null, "", h || location.pathname + location.search);
+}
+
 function openDialog(kind, data){
   const cat = $("#dcat"), title = $("#dtitle"), body = $("#dbody");
   body.innerHTML = "";
@@ -1847,6 +1887,7 @@ function openDialog(kind, data){
       f.appendChild(row);
       body.appendChild(f);
     }
+    setHash("#pb-" + data.id);
   } else if(kind === "skill"){
     cat.textContent = "Skill";
     title.textContent = data.cmd;
@@ -1867,12 +1908,14 @@ function openDialog(kind, data){
       f.appendChild(row);
       body.appendChild(f);
     }
+    setHash("#sk-" + data.cmd.replace(/^\//, ""));
   } else if(kind === "principle"){
     cat.textContent = data.group + " principle";
     title.textContent = data.n;
     addField(body, "Applies when", data.applies);
     addField(body, "Rule", data.rule);
     if(data.steer) addPromptField(body, "Say this to steer", data.steer);
+    setHash("#pr-" + slug(data.n));
   }
   $("#overlay").classList.add("open");
   document.body.style.overflow = "hidden";
@@ -1882,6 +1925,25 @@ function openDialog(kind, data){
 function closeDialog(){
   $("#overlay").classList.remove("open");
   document.body.style.overflow = "";
+  if(/^#(pb|sk|pr)-/.test(location.hash)) setHash("#reference");
+}
+
+function openFromHash(){
+  const h = decodeURIComponent(location.hash || "");
+  if(h.startsWith("#pb-")){
+    const p = PLAYBOOKS.find(x => x.id === h.slice(4));
+    if(p){ switchRefTab("playbooks"); openDialog("playbook", p); }
+  } else if(h.startsWith("#sk-")){
+    const s = SKILLS.find(x => x.cmd.replace(/^\//, "") === h.slice(4));
+    if(s){ switchRefTab("skills"); openDialog("skill", s); }
+  } else if(h.startsWith("#pr-")){
+    const p = PRINCIPLES.find(x => slug(x.n) === h.slice(4));
+    if(p){
+      const g = GROUPS.find(x => x.key === p.g);
+      switchRefTab("principles");
+      openDialog("principle", { ...p, group: g ? g.label : p.g });
+    }
+  }
 }
 
 /* ---------- Global Quick Search ---------- */
@@ -2049,6 +2111,8 @@ function init(){
       openSearch();
     }
   });
+  window.addEventListener("hashchange", openFromHash);
+  if(/^#(pb|sk|pr)-/.test(location.hash)) openFromHash();
 }
 
 init();
